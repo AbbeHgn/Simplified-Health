@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/source-sans-3";
+
+:root {
+  --cream: #faf6ef;
+  --paper: #fffdf8;
+  --ink: #2b2620;
+  --ink-soft: #5c544a;
+  --ink-faint: #8a8176;
+  --line: #e9e1d3;
+  --terracotta: #c2643f;
+  --terracotta-deep: #a2502f;
+  --sage: #6f8f6a;
+  --sage-soft: #e6eee2;
+  --sky: #5f7f99;
+  --sky-soft: #e3ebf2;
+  --plum: #8a6a8f;
+  --plum-soft: #efe6f0;
+  --honey: #c99a3a;
+  --honey-soft: #f6ecd5;
+  --rose-soft: #f5e3dc;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-plum: var(--plum);
+  --color-plum-soft: var(--plum-soft);
+  --color-honey: var(--honey);
+  --color-honey-soft: var(--honey-soft);
+  --color-rose-soft: var(--rose-soft);
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3 Variable", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--honey-soft);
+}
+
+/* Article body, rendered from markdown */
+.prose-cozy {
+  max-width: 68ch;
+}
+.prose-cozy h2 {
+  font-size: 1.6rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose-cozy h3 {
+  font-size: 1.25rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.prose-cozy p {
+  margin-bottom: 1.1rem;
+}
+.prose-cozy ul,
+.prose-cozy ol {
+  margin: 0 0 1.1rem 1.4rem;
+}
+.prose-cozy ul {
+  list-style: disc;
+}
+.prose-cozy ol {
+  list-style: decimal;
+}
+.prose-cozy li {
+  margin-bottom: 0.35rem;
+}
+.prose-cozy a {
+  color: var(--terracotta-deep);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--terracotta) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.prose-cozy a:hover {
+  text-decoration-color: var(--terracotta);
+}
+.prose-cozy strong {
+  font-weight: 650;
+}
+.prose-cozy blockquote {
+  border-left: 3px solid var(--honey);
+  background: var(--honey-soft);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  margin: 1.25rem 0;
+  color: var(--ink-soft);
+}
+.prose-cozy blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose-cozy hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
