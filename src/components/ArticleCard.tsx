@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { Article } from "@/lib/articles";
-import { formatDate } from "@/lib/articles";
+import type { ArticleCardData } from "@/lib/articles";
+import { formatDate } from "@/lib/article-format";
 import { getTopic } from "@/content/topics";
 import EvidenceBadge from "./EvidenceBadge";
 
@@ -8,7 +8,7 @@ export default function ArticleCard({
   article,
   showTopic = true,
 }: {
-  article: Article;
+  article: ArticleCardData;
   showTopic?: boolean;
 }) {
   const topic = getTopic(article.topic);
@@ -34,7 +34,9 @@ export default function ArticleCard({
       <p className="text-ink-soft mb-4">{article.summary}</p>
       <div className="flex flex-wrap items-center gap-3">
         <EvidenceBadge evidence={article.evidence} />
-        <span className="text-sm text-ink-faint">{article.studyType}</span>
+        <span className="text-sm text-ink-faint">
+          {article.studyType} · {article.readingMinutes} min read
+        </span>
       </div>
     </article>
   );

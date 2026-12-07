@@ -3,23 +3,60 @@
 @import "@fontsource-variable/source-sans-3";
 
 :root {
+  color-scheme: light;
   --cream: #faf6ef;
   --paper: #fffdf8;
   --ink: #2b2620;
   --ink-soft: #5c544a;
-  --ink-faint: #8a8176;
+  --ink-faint: #756c61;
   --line: #e9e1d3;
   --terracotta: #c2643f;
   --terracotta-deep: #a2502f;
+  --button: #a2502f;
+  --button-hover: #8a4226;
   --sage: #6f8f6a;
+  --sage-deep: #47663f;
   --sage-soft: #e6eee2;
   --sky: #5f7f99;
+  --sky-deep: #3d5f7c;
   --sky-soft: #e3ebf2;
   --plum: #8a6a8f;
+  --plum-deep: #6b4c72;
   --plum-soft: #efe6f0;
   --honey: #c99a3a;
+  --honey-deep: #7d5a12;
   --honey-soft: #f6ecd5;
   --rose-soft: #f5e3dc;
+}
+
+/* A warm dark theme for people whose device is set to dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --cream: #1c1915;
+    --paper: #26221d;
+    --ink: #f1eadf;
+    --ink-soft: #cdc3b5;
+    --ink-faint: #a59b8d;
+    --line: #3d362e;
+    --terracotta: #e08a66;
+    --terracotta-deep: #eba283;
+    --button: #b3562f;
+    --button-hover: #c2643f;
+    --sage: #8fb089;
+    --sage-deep: #b1d0ab;
+    --sage-soft: #263326;
+    --sky: #86a8c4;
+    --sky-deep: #abcae3;
+    --sky-soft: #22303b;
+    --plum: #b594bb;
+    --plum-deep: #d4b7da;
+    --plum-soft: #33283a;
+    --honey: #d9ae52;
+    --honey-deep: #e9c777;
+    --honey-soft: #3a2f18;
+    --rose-soft: #3d2a22;
+  }
 }
 
 @theme inline {
@@ -31,13 +68,19 @@
   --color-line: var(--line);
   --color-terracotta: var(--terracotta);
   --color-terracotta-deep: var(--terracotta-deep);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
   --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
   --color-sage-soft: var(--sage-soft);
   --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
   --color-sky-soft: var(--sky-soft);
   --color-plum: var(--plum);
+  --color-plum-deep: var(--plum-deep);
   --color-plum-soft: var(--plum-soft);
   --color-honey: var(--honey);
+  --color-honey-deep: var(--honey-deep);
   --color-honey-soft: var(--honey-soft);
   --color-rose-soft: var(--rose-soft);
   --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
@@ -47,6 +90,26 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* A clear outline for people who move around with the keyboard */
+:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 body {
@@ -130,4 +193,31 @@ h4 {
   border: 0;
   border-top: 1px solid var(--line);
   margin: 2rem 0;
+}
+
+/* Printing a workout plan: paper-friendly, no site chrome */
+@media print {
+  :root {
+    --cream: #ffffff;
+    --paper: #ffffff;
+    --ink: #000000;
+    --ink-soft: #222222;
+    --ink-faint: #444444;
+    --line: #bbbbbb;
+  }
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: none !important;
+  }
 }

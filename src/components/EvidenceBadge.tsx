@@ -1,4 +1,4 @@
-import { evidenceLabel, type Evidence } from "@/lib/articles";
+import { evidenceLabel, type Evidence } from "@/lib/article-format";
 
 export default function EvidenceBadge({
   evidence,

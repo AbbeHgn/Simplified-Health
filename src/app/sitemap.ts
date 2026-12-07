@@ -1,0 +1,28 @@
+import type { MetadataRoute } from "next";
+import { topics } from "@/content/topics";
+import { getAllArticles, getArticlesByTopic } from "@/lib/articles";
+import { presets } from "@/lib/workouts/plan";
+import { site } from "@/lib/site";
+
+/* Dates come from the articles, not the clock, so this file is built once per deploy. */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const articles = getAllArticles();
+  const newest = articles[0]?.date;
+  const page = (path: string, lastModified?: string, priority = 0.6) => ({
+    url: `${site.url}${path}`,
+    lastModified,
+    priority,
+  });
+
+  return [
+    page("/", newest, 1),
+    page("/research", newest, 0.9),
+    page("/workouts", undefined, 0.9),
+    page("/workouts/plan-finder", undefined, 0.8),
+    ...presets.map((p) => page(`/workouts/${p.slug}`, undefined, 0.7)),
+    ...topics.map((t) => page(`/topics/${t.slug}`, getArticlesByTopic(t.slug)[0]?.date, 0.8)),
+    ...articles.map((a) => page(`/articles/${a.slug}`, a.date, 0.7)),
+    page("/glossary", undefined, 0.5),
+    page("/about", undefined, 0.4),
+  ];
+}

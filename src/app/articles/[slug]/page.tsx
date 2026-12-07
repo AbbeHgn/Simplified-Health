@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllArticles, getArticle, getArticlesByTopic, formatDate } from "@/lib/articles";
+import { getAllArticles, getArticle, getArticlesByTopic, formatDate, toCardData } from "@/lib/articles";
 import { getTopic } from "@/content/topics";
 import { getTerm } from "@/content/glossary";
 import EvidenceBadge from "@/components/EvidenceBadge";
 import ArticleCard from "@/components/ArticleCard";
+import { site } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.slug }));
@@ -15,7 +16,19 @@ export async function generateMetadata({ params }: PageProps<"/articles/[slug]">
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  return { title: article.title, description: article.summary };
+  return {
+    title: article.title,
+    description: article.summary,
+    alternates: { canonical: `/articles/${article.slug}` },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.summary,
+      url: `/articles/${article.slug}`,
+      publishedTime: article.date,
+      section: getTopic(article.topic)?.name,
+    },
+  };
 }
 
 export default async function ArticlePage({ params }: PageProps<"/articles/[slug]">) {
@@ -28,8 +41,31 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
     .filter((a) => a.slug !== article.slug)
     .slice(0, 2);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.summary,
+    datePublished: article.date,
+    articleSection: topic?.name,
+    inLanguage: "en",
+    mainEntityOfPage: `${site.url}/articles/${article.slug}`,
+    author: { "@type": "Organization", name: site.name, url: site.url },
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    isBasedOn: {
+      "@type": "ScholarlyArticle",
+      name: article.source.title,
+      url: article.source.url,
+      isPartOf: { "@type": "Periodical", name: article.source.journal },
+    },
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-5">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <article className="py-12">
         <header className="max-w-3xl mb-10">
           <div className="flex flex-wrap items-center gap-2 text-base text-ink-faint mb-4">
@@ -43,6 +79,8 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
             )}
             <span aria-hidden>·</span>
             <time dateTime={article.date}>{formatDate(article.date)}</time>
+            <span aria-hidden>·</span>
+            <span>{article.readingMinutes} min read</span>
           </div>
           <h1 className="text-3xl md:text-4xl mb-5">{article.title}</h1>
           <p className="text-xl text-ink-soft mb-6">{article.summary}</p>
@@ -82,6 +120,17 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
               </a>
             </section>
 
+            {article.generated && (
+              <p className="mt-6 rounded-2xl bg-sky-soft px-5 py-4 text-base text-ink max-w-3xl">
+                <span className="font-semibold">How this was written:</span> an AI model read the
+                original study and wrote this summary in plain language, following{" "}
+                <Link href="/about" className="underline underline-offset-4">
+                  our rules for accuracy and evidence ratings
+                </Link>
+                . Check the original if a decision depends on it.
+              </p>
+            )}
+
             <p className="mt-8 text-sm text-ink-faint max-w-3xl">
               This is a plain-language explanation of published research, not medical advice. Studies
               describe groups of people; your situation may differ. Talk to a doctor before changing
@@ -116,7 +165,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
           <h2 className="text-2xl mb-6">More on {topic?.name.toLowerCase()}</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {related.map((a) => (
-              <ArticleCard key={a.slug} article={a} showTopic={false} />
+              <ArticleCard key={a.slug} article={toCardData(a)} showTopic={false} />
             ))}
           </div>
         </section>

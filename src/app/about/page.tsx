@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About",
   description: "How Simplified Health picks studies, where they come from, and how we rate the evidence.",
+  alternates: { canonical: "/about" },
 };
 
 const sources = [
@@ -125,6 +126,24 @@ export default function AboutPage() {
               hopes.
             </li>
           </ul>
+
+          <h2>Who writes the summaries</h2>
+          <p>
+            New studies are found automatically every day. An AI model reads each one and writes the
+            summary, under strict rules: stick to what the paper says, give real numbers, rate the
+            evidence honestly and skip anything it cannot explain accurately. Summaries written this
+            way carry a note at the bottom, and every one links to the original so you can check.
+          </p>
+
+          <h2>How the workout plans are made</h2>
+          <p>
+            The <Link href="/workouts">workout plans</Link> are built from fixed rules taken from the
+            research: train each muscle at least twice a week, aim for around ten hard sets per
+            muscle, stop a little short of failure, and eat enough protein. The{" "}
+            <Link href="/workouts/plan-finder">plan finder</Link> applies those rules to your goal,
+            schedule and equipment. It runs in your browser. Your answers are not sent to us or
+            stored on a server.
+          </p>
 
           <h2>Copyright and honesty</h2>
           <p>

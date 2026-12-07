@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="text-xl text-ink-soft mb-8">It may have moved, or the link was mistyped.</p>
       <Link
         href="/"
-        className="rounded-full bg-terracotta px-6 py-3 font-semibold text-white hover:bg-terracotta-deep"
+        className="rounded-full bg-button px-6 py-3 font-semibold text-white hover:bg-button-hover"
       >
         Back to the start
       </Link>

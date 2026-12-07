@@ -30,7 +30,7 @@ export const topics: Topic[] = [
     description:
       "What studies say about diet, movement and everyday habits that protect your heart and blood vessels over the long run.",
     tint: "bg-plum-soft",
-    accent: "text-plum",
+    accent: "text-plum-deep",
   },
   {
     slug: "brain-foods",
@@ -40,7 +40,7 @@ export const topics: Topic[] = [
     description:
       "Research on diets, nutrients and habits linked to memory, focus and a healthy brain as you get older. Including the studies that found nothing.",
     tint: "bg-sky-soft",
-    accent: "text-sky",
+    accent: "text-sky-deep",
   },
   {
     slug: "sleep",
@@ -50,7 +50,7 @@ export const topics: Topic[] = [
     description:
       "What the science says about sleep length, caffeine, recovery and why a bad night affects your body more than you might think.",
     tint: "bg-sage-soft",
-    accent: "text-sage",
+    accent: "text-sage-deep",
   },
 ];
 
