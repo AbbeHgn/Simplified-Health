@@ -12,7 +12,7 @@ export const site: {
   url: "https://simplified-health.vercel.app",
   tagline: "Health and fitness science, without the long words.",
   description:
-    "New health and fitness research, explained in plain words. Muscle growth, heart health, brain foods and sleep, plus workout plans built on the studies. Every summary links to the original.",
+    "New health and fitness research, explained in plain words. Training, nutrition, sleep, heart, brain and longevity, plus workout plans built on the studies. Every summary links to the original.",
   contactEmail: "",
   owner: "Albin Hagensen",
 };

@@ -61,11 +61,11 @@ const EXCLUDE_PATTERNS = [
 
 /** Clinical framing in the title: strong sign it isn't everyday-health reading. */
 const CLINICAL_TITLE =
-  /\b(patients?|surgery|surgical|post-?operative|rehabilitation|cancer|chemotherapy|tumou?r|stroke|infarction|PCI|resynchroni[sz]ation|heart failure|transplant|dialysis|ICU|multiple sclerosis|parkinson|palsy|schizophrenia|bipolar|epilepsy|autism|apn(o)?ea|pharmacolog\w*|drug|gene|genom\w*|genetic|biomarkers?|machine learning|deep learning|artificial intelligence|prediction|children|adolescents?|pregnan\w*|infants?|neonatal|injur\w*|fracture|pain|osteoarthritis|wound|cost-\w+|cost effectiveness|economic|workers|caregivers|nurses|staff|air pollution)\b/i;
+  /\b(patients?|surgery|surgical|post-?operative|rehabilitation|cancer|chemotherapy|tumou?r|stroke|infarction|PCI|resynchroni[sz]ation|heart failure|transplant|dialysis|ICU|multiple sclerosis|parkinson|palsy|schizophrenia|bipolar|epilepsy|autism|apn(o)?ea|pharmacolog\w*|drug|gene|genom\w*|genetic|biomarkers?|machine learning|deep learning|artificial intelligence|prediction|children|adolescents?|pregnan\w*|infants?|neonatal|injur\w*|fracture|pain|osteoarthritis|wound|cost-\w+|cost effectiveness|economic|workers|caregivers|nurses|staff|air pollution|diabetes mellitus|type [12] diabetes|liver disease|steatotic|kidney disease|lung disease|pulmonary|COPD|asthma|HIV|arthritis|fibromyalgia|herniation|polycystic|depressive disorder|PTSD)\b/i;
 
 /** Everyday-health framing in the title: food, movement, sleep, supplements. */
 const LIFESTYLE_TITLE =
-  /\b(diet\w*|nutrition\w*|foods?|eating|intake|exercise|training|physical activity|walking|running|sleep\w*|protein|supplement\w*|creatine|caffeine|coffee|fasting|meals?|vegetables?|fruits?|fib(re|er)|olive oil|nuts|mediterranean|plant-based|omega-3|vitamin\w*|magnesium|steps|napping|insomnia|circadian)\b/i;
+  /\b(diet\w*|nutrition\w*|foods?|eating|intake|exercise|training|physical activity|walking|running|sleep\w*|protein|supplement\w*|creatine|caffeine|coffee|fasting|meals?|vegetables?|fruits?|fib(re|er)|olive oil|nuts|mediterranean|plant-based|omega-3|vitamin\w*|magnesium|steps|napping|insomnia|circadian|aerobic|endurance|interval|HIIT|cycling|yoga|tai chi|meditation|mindfulness|breath\w*|sauna|weight loss|calori\w*|energy restriction|low-carbohydrate|ketogenic|probiotics?|fish oil|ultra-processed|whole grains?|sedentary|fitness|strength)\b/i;
 
 export function scoreCandidate(c: Candidate): { score: number; reasons: string[] } {
   const reasons: string[] = [];
@@ -131,9 +131,11 @@ export function rankCandidates(all: Candidate[], seen: SeenRegistry): Ranked[] {
   const done = publishedPmids();
   const counts = articleCountsByTopic();
 
-  // The same paper can match several topic searches; keep the first occurrence.
+  // The same paper can match several topic searches; file it under the section
+  // that has the fewest summaries so far, so new sections fill up.
+  const thinFirst = [...all].sort((a, b) => (counts[a.topic] ?? 0) - (counts[b.topic] ?? 0));
   const unique = new Map<string, Candidate>();
-  for (const c of all) if (!unique.has(c.pmid)) unique.set(c.pmid, c);
+  for (const c of thinFirst) if (!unique.has(c.pmid)) unique.set(c.pmid, c);
 
   const scored = [...unique.values()]
     .filter((c) => !done.has(c.pmid) && !seen[c.pmid])

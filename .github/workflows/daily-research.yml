@@ -15,7 +15,7 @@ on:
         type: string
         default: "2"
       recheck:
-        description: "Instead of new articles: fact-check the summaries already on the site"
+        description: "Instead of new articles: fact-check the summaries already on the site and rewrite any that fail"
         type: boolean
         default: false
 
@@ -44,7 +44,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.recheck }}" = "true" ]; then
-            npm run recheck
+            npm run recheck -- --fix
             exit 0
           fi
           ARGS="--max ${{ github.event.inputs.max || '2' }}"
@@ -64,7 +64,7 @@ jobs:
             exit 0
           fi
           if [ "${{ github.event.inputs.recheck }}" = "true" ]; then
-            git commit -m "Record accuracy checks for $(date -u +%Y-%m-%d)"
+            git commit -m "Re-check and correct existing summaries, $(date -u +%Y-%m-%d)"
           else
             git commit -m "Add research summaries for $(date -u +%Y-%m-%d)"
           fi

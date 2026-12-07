@@ -17,7 +17,9 @@ Then open http://localhost:3000.
 
 - Articles live in `src/content/articles/*.md`. The file name becomes the URL (`/articles/<file-name>`).
 - Each article has a front-matter block (title, summary, topic, date, evidence rating, study type, source link, glossary terms, takeaways) and a markdown body with the sections **What they studied**, **What they found**, **How strong is this evidence?** and **What it means for you**.
-- Topics are defined in `src/content/topics.ts`, glossary terms in `src/content/glossary.ts`.
+- Topics are defined in `src/content/topics.ts` (nine sections: muscle growth, heart health, brain foods, sleep, longevity, nutrition and supplements, fat loss, cardio and fitness, stress and mood), glossary terms in `src/content/glossary.ts`.
+- To add a topic: add it to `topics.ts`, give it a search in `scripts/pipeline/config.ts` and a list of videos in `src/content/videos.ts`.
+- Videos on topic pages are listed in `src/content/videos.ts`. They play through YouTube's privacy-enhanced player and nothing is loaded from YouTube until a visitor presses play. Only add videos from public health bodies, universities or similar, and check that the id works.
 - Evidence ratings: `strong`, `moderate`, `early`, `mixed`. See `/about` for what each means.
 
 ## Workouts
@@ -29,7 +31,7 @@ Then open http://localhost:3000.
 ## Trust and checks
 
 - Every pipeline summary is checked by a second, independent Claude call (`scripts/pipeline/verify.ts`) that compares each claim with the study. A summary that fails is rewritten once; if it fails again it is not published. Passing summaries get an `accuracyCheck` stamp in their front matter, shown at the bottom of the article.
-- `npm run recheck` (or the "recheck" option when running the workflow by hand) runs the same check on summaries already on the site.
+- `npm run recheck` runs the same check on summaries already on the site. `npm run recheck -- --fix` (what the "recheck" option does when running the workflow by hand) also rewrites the ones that fail, keeps the new version only if it passes, and adds a dated note under `corrections` in the front matter, which is shown at the bottom of the article.
 - A person can mark a summary as read by adding `reviewed: { by: "Name", date: "YYYY-MM-DD" }` to its front matter.
 - `/how-we-work`, `/privacy` and `/terms` explain the process and rules. The public contact address is `contactEmail` in `src/lib/site.ts`.
 

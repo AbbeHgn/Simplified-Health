@@ -58,7 +58,7 @@ Return the body of each section without the heading; the site adds the headings.
 - mixed: studies disagree, or a well-run trial didn't confirm earlier hopes.
 
 ## When to mark a study unsuitable
-Set suitable=false if: it is about a specific disease treatment or drug rather than everyday health, fitness, food or sleep; it is in animals or cells; it is a protocol, editorial, or case report; it needs clinical context a layperson can't act on; the abstract is too thin to summarise honestly; you are not confident you understand the result; or it does not genuinely fit the section you are given (for example, the brain-foods section is about food, nutrients and everyday habits such as exercise and sleep, not computer brain-training programmes or therapies).
+Set suitable=false if: it is about a specific disease treatment or drug rather than everyday health, fitness, food or sleep; it is in animals or cells; it is a protocol, editorial, or case report; it needs clinical context a layperson can't act on; the abstract is too thin to summarise honestly; you are not confident you understand the result; or it does not genuinely fit the section you are given. Section notes: brain-foods is about food, nutrients and everyday habits such as exercise and sleep, not computer brain-training programmes or therapies. fat-loss covers food, exercise and habits, not weight-loss medication or surgery. stress-mood covers everyday habits for stress and mood in the general population, not treatment of diagnosed mental illness. longevity covers habits and fitness linked to living longer and staying capable, not anti-ageing drugs.
 
 ## Topic
 The article belongs to one of these site sections: ${topics.map((t) => `${t.slug} (${t.name})`).join(", ")}. Write for the section you are given.
@@ -148,6 +148,7 @@ export function renderMarkdown(
   a: ArticleOutputType,
   date: string,
   check?: { date: string; claims: number },
+  corrections: { date: string; note: string }[] = [],
 ): string {
   const fm = [
     "---",
@@ -168,6 +169,9 @@ export function renderMarkdown(
     ...a.takeaways.map((t) => `  - ${yamlString(t)}`),
     "generated: true",
     ...(check ? ["accuracyCheck:", `  date: "${check.date}"`, `  claims: ${check.claims}`] : []),
+    ...(corrections.length
+      ? ["corrections:", ...corrections.flatMap((c) => [`  - date: "${c.date}"`, `    note: ${yamlString(c.note)}`])]
+      : []),
     "---",
   ].join("\n");
 

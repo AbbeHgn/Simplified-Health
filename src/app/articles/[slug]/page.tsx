@@ -164,6 +164,19 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
               </p>
             </section>
 
+            {article.corrections.length > 0 && (
+              <section className="mt-6 rounded-2xl border border-line bg-paper px-5 py-4 text-base max-w-3xl">
+                <h2 className="font-sans text-base font-semibold mb-2">Changes to this summary</h2>
+                <ul className="space-y-1.5 text-ink-soft">
+                  {article.corrections.map((c) => (
+                    <li key={`${c.date}-${c.note}`}>
+                      <span className="font-semibold text-ink">{formatDate(c.date)}:</span> {c.note}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <p className="mt-8 text-sm text-ink-faint max-w-3xl">
               This is a plain-language explanation of published research, not medical advice. Studies
               describe groups of people; your situation may differ. Talk to a doctor before changing

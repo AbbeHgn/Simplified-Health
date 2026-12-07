@@ -59,11 +59,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <nav
             aria-label="Topics"
-            className="mx-auto max-w-5xl px-5 pb-3 flex flex-wrap gap-x-5 gap-y-1 text-base text-ink-soft"
+            className="mx-auto max-w-5xl px-5 pb-3 flex gap-x-4 gap-y-1 text-[0.95rem] text-ink-soft overflow-x-auto md:flex-wrap md:overflow-visible"
           >
             {topics.map((t) => (
               <Link key={t.slug} href={`/topics/${t.slug}`} className="hover:text-ink whitespace-nowrap">
-                <span aria-hidden>{t.emoji}</span> {t.name}
+                <span aria-hidden>{t.emoji}</span> {t.shortName ?? t.name}
               </Link>
             ))}
           </nav>

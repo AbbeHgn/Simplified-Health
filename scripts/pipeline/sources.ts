@@ -1,5 +1,5 @@
 import type { TopicSlug } from "../../src/content/topics";
-import { lookbackDays, topicQueries, wantedPubTypes } from "./config";
+import { lookbackDays, lookbackDaysByTopic, topicQueries, wantedPubTypes } from "./config";
 
 export type Candidate = {
   topic: TopicSlug;
@@ -39,9 +39,16 @@ function isoDate(d: Date): string {
 }
 
 async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return (await res.json()) as T;
+  // Europe PMC sometimes answers with a 500 or 503 for a moment. Try a few times before giving up.
+  let lastError = "";
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, attempt * 3000));
+    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    if (res.ok) return (await res.json()) as T;
+    lastError = `${res.status} ${res.statusText} for ${url}`;
+    if (res.status < 500 && res.status !== 429) break;
+  }
+  throw new Error(lastError);
 }
 
 /**
@@ -50,7 +57,8 @@ async function getJson<T>(url: string): Promise<T> {
  */
 export async function searchTopic(topic: TopicSlug, pageSize = 25): Promise<Candidate[]> {
   const to = new Date();
-  const from = new Date(to.getTime() - lookbackDays * 24 * 60 * 60 * 1000);
+  const days = lookbackDaysByTopic[topic] ?? lookbackDays;
+  const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000);
   const pubTypeClause = wantedPubTypes.map((t) => `PUB_TYPE:"${t}"`).join(" OR ");
   const query = [
     topicQueries[topic],

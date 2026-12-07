@@ -175,6 +175,48 @@ export const glossary: GlossaryTerm[] = [
     plain:
       "Death from any reason. Studies use it because it is the hardest outcome to argue with: it doesn't matter why someone died, only whether the group lived longer.",
   },
+  {
+    slug: "vo2-max",
+    term: "VO2 max",
+    plain: "The most oxygen your body can use during hard exercise. It is the standard measure of aerobic fitness, and a higher number is linked to living longer.",
+    example: "Brisk hill walking, running and interval training all raise VO2 max over time.",
+  },
+  {
+    slug: "zone-2",
+    term: "Zone 2 training",
+    plain: "Easy, steady cardio at a pace where you can still hold a conversation. It builds endurance without wearing you out.",
+  },
+  {
+    slug: "hiit",
+    term: "High-intensity interval training (HIIT)",
+    plain: "Short bursts of hard effort with rests in between. It improves fitness in less time than steady exercise, but feels much harder.",
+    example: "Four rounds of four minutes hard cycling, with three easy minutes between each.",
+  },
+  {
+    slug: "calorie-deficit",
+    term: "Calorie deficit",
+    plain: "Eating less energy than your body uses. It is the condition every weight-loss diet has to create, whatever its rules are.",
+  },
+  {
+    slug: "intermittent-fasting",
+    term: "Intermittent fasting",
+    plain: "Eating only during certain hours or on certain days, such as within an eight-hour window. Studies compare it with simply eating less all day.",
+  },
+  {
+    slug: "body-mass-index",
+    term: "Body mass index (BMI)",
+    plain: "Your weight in kilos divided by your height in metres squared. A rough screening number for groups of people. It can't tell muscle from fat.",
+  },
+  {
+    slug: "healthspan",
+    term: "Healthspan",
+    plain: "The years of life spent in good health and able to do what you want, as opposed to lifespan, which is simply how long you live.",
+  },
+  {
+    slug: "cortisol",
+    term: "Cortisol",
+    plain: "A hormone your body releases under stress and when you wake up. Researchers often measure it as a sign of how stressed the body is.",
+  },
 ];
 
 export function getTerm(slug: string): GlossaryTerm | undefined {

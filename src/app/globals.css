@@ -27,6 +27,14 @@
   --honey-deep: #7d5a12;
   --honey-soft: #f6ecd5;
   --rose-soft: #f5e3dc;
+  --olive-deep: #55611f;
+  --olive-soft: #edf0d8;
+  --coral-deep: #9a4636;
+  --coral-soft: #f8e4dc;
+  --teal-deep: #2c6763;
+  --teal-soft: #dcefec;
+  --slate-deep: #4a5a6e;
+  --slate-soft: #e6eaf0;
 }
 
 /* A warm dark theme for people whose device is set to dark mode */
@@ -56,6 +64,14 @@
     --honey-deep: #e9c777;
     --honey-soft: #3a2f18;
     --rose-soft: #3d2a22;
+    --olive-deep: #cbd68f;
+    --olive-soft: #2e3219;
+    --coral-deep: #f0a999;
+    --coral-soft: #40261f;
+    --teal-deep: #9fd3ce;
+    --teal-soft: #1c3331;
+    --slate-deep: #b9c7d9;
+    --slate-soft: #272e38;
   }
 }
 
@@ -83,6 +99,14 @@
   --color-honey-deep: var(--honey-deep);
   --color-honey-soft: var(--honey-soft);
   --color-rose-soft: var(--rose-soft);
+  --color-olive-deep: var(--olive-deep);
+  --color-olive-soft: var(--olive-soft);
+  --color-coral-deep: var(--coral-deep);
+  --color-coral-soft: var(--coral-soft);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-soft: var(--teal-soft);
+  --color-slate-deep: var(--slate-deep);
+  --color-slate-soft: var(--slate-soft);
   --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Source Sans 3 Variable", system-ui, -apple-system, "Segoe UI",
     sans-serif;

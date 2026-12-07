@@ -35,6 +35,8 @@ export type Article = {
   accuracyCheck?: { date: string; claims: number };
   /** Set when a person has read the summary against the study */
   reviewed?: { by: string; date: string };
+  /** Dated notes on what was changed after publication */
+  corrections: { date: string; note: string }[];
   /** Rough reading time in minutes */
   readingMinutes: number;
   bodyHtml: string;
@@ -63,6 +65,7 @@ function parseArticle(filename: string): Article {
     generated: data.generated === true,
     accuracyCheck: data.accuracyCheck,
     reviewed: data.reviewed,
+    corrections: Array.isArray(data.corrections) ? data.corrections : [],
     readingMinutes: Math.max(1, Math.round(words / 220)),
     bodyHtml,
   };

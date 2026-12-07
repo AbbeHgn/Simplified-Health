@@ -26,8 +26,8 @@ export default function HomePage() {
           Health and fitness science, without the long words.
         </h1>
         <p className="text-xl text-ink-soft mb-8 max-w-2xl">
-          We read new studies on muscle, heart, brain and sleep, and rewrite them in everyday
-          language. What was tested, what they found, how much to trust it, and what it means for
+          We read new studies on training, food, sleep, heart, brain and living longer, and rewrite
+          them in everyday language. What was tested, what they found, how much to trust it, and what it means for
           you. Every summary links to the original study.
         </p>
         <div className="flex flex-wrap gap-3">
@@ -48,7 +48,7 @@ export default function HomePage() {
 
       <section className="pb-16">
         <h2 className="text-2xl mb-6">Pick a topic</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map((t) => (
             <TopicCard key={t.slug} topic={t} count={getArticlesByTopic(t.slug).length} />
           ))}
