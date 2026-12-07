@@ -4,7 +4,10 @@ import matter from "gray-matter";
 import { marked } from "marked";
 import type { TopicSlug } from "@/content/topics";
 
-export type Evidence = "strong" | "moderate" | "early" | "mixed";
+import type { Evidence } from "./article-format";
+
+export { evidenceLabel, formatDate } from "./article-format";
+export type { Evidence } from "./article-format";
 
 export type Article = {
   slug: string;
@@ -26,6 +29,10 @@ export type Article = {
   terms: string[];
   /** Short list of practical takeaways */
   takeaways: string[];
+  /** True when the summary was written by AI in the daily pipeline */
+  generated: boolean;
+  /** Rough reading time in minutes */
+  readingMinutes: number;
   bodyHtml: string;
 };
 
@@ -36,6 +43,8 @@ function parseArticle(filename: string): Article {
   const raw = fs.readFileSync(path.join(ARTICLES_DIR, filename), "utf8");
   const { data, content } = matter(raw);
   const bodyHtml = marked.parse(content, { async: false }) as string;
+  const takeaways: string[] = data.takeaways ?? [];
+  const words = `${data.summary} ${takeaways.join(" ")} ${content}`.split(/\s+/).filter(Boolean).length;
   return {
     slug,
     title: data.title,
@@ -46,7 +55,9 @@ function parseArticle(filename: string): Article {
     studyType: data.studyType,
     source: data.source,
     terms: data.terms ?? [],
-    takeaways: data.takeaways ?? [],
+    takeaways,
+    generated: data.generated === true,
+    readingMinutes: Math.max(1, Math.round(words / 220)),
     bodyHtml,
   };
 }
@@ -70,34 +81,21 @@ export function getArticlesByTopic(topic: TopicSlug): Article[] {
   return getAllArticles().filter((a) => a.topic === topic);
 }
 
-export const evidenceLabel: Record<Evidence, { label: string; hint: string; className: string }> = {
-  strong: {
-    label: "Strong evidence",
-    hint: "Large trials or a meta-analysis of many good studies.",
-    className: "bg-sage-soft text-sage",
-  },
-  moderate: {
-    label: "Moderate evidence",
-    hint: "Good studies, but fewer of them or with some limits.",
-    className: "bg-sky-soft text-sky",
-  },
-  early: {
-    label: "Early evidence",
-    hint: "A small or single study. Interesting, not settled.",
-    className: "bg-honey-soft text-honey",
-  },
-  mixed: {
-    label: "Mixed evidence",
-    hint: "Studies disagree, or a big trial didn't confirm earlier hopes.",
-    className: "bg-plum-soft text-plum",
-  },
-};
+/** The parts of an article a card needs. Small enough to hand to the browser. */
+export type ArticleCardData = Pick<
+  Article,
+  "slug" | "title" | "summary" | "topic" | "date" | "evidence" | "studyType" | "readingMinutes"
+>;
 
-export function formatDate(iso: string): string {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+export function toCardData(a: Article): ArticleCardData {
+  return {
+    slug: a.slug,
+    title: a.title,
+    summary: a.summary,
+    topic: a.topic,
+    date: a.date,
+    evidence: a.evidence,
+    studyType: a.studyType,
+    readingMinutes: a.readingMinutes,
+  };
 }

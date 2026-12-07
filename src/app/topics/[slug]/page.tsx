@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { topics, getTopic } from "@/content/topics";
-import { getArticlesByTopic } from "@/lib/articles";
+import { getArticlesByTopic, toCardData } from "@/lib/articles";
 import ArticleCard from "@/components/ArticleCard";
 
 export function generateStaticParams() {
@@ -12,7 +13,11 @@ export async function generateMetadata({ params }: PageProps<"/topics/[slug]">):
   const { slug } = await params;
   const topic = getTopic(slug);
   if (!topic) return {};
-  return { title: topic.name, description: topic.description };
+  return {
+    title: topic.name,
+    description: topic.description,
+    alternates: { canonical: `/topics/${topic.slug}` },
+  };
 }
 
 export default async function TopicPage({ params }: PageProps<"/topics/[slug]">) {
@@ -40,11 +45,29 @@ export default async function TopicPage({ params }: PageProps<"/topics/[slug]">)
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
             {articles.map((a) => (
-              <ArticleCard key={a.slug} article={a} showTopic={false} />
+              <ArticleCard key={a.slug} article={toCardData(a)} showTopic={false} />
             ))}
           </div>
         )}
       </section>
+
+      {topic.slug === "muscle-growth" && (
+        <section className="rounded-3xl border border-line bg-paper p-6 md:p-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="max-w-2xl mr-auto">
+            <h2 className="text-2xl mb-2">Put it into practice</h2>
+            <p className="text-ink-soft">
+              See these findings turned into a training week, or answer six questions and get a plan
+              that fits yours.
+            </p>
+          </div>
+          <Link
+            href="/workouts"
+            className="rounded-full bg-button px-6 py-3 font-semibold text-white hover:bg-button-hover"
+          >
+            Browse workout plans
+          </Link>
+        </section>
+      )}
     </div>
   );
 }

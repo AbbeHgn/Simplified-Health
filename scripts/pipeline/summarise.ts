@@ -58,7 +58,7 @@ Return the body of each section without the heading; the site adds the headings.
 - mixed: studies disagree, or a well-run trial didn't confirm earlier hopes.
 
 ## When to mark a study unsuitable
-Set suitable=false if: it is about a specific disease treatment or drug rather than everyday health, fitness, food or sleep; it is in animals or cells; it is a protocol, editorial, or case report; it needs clinical context a layperson can't act on; the abstract is too thin to summarise honestly; or you are not confident you understand the result.
+Set suitable=false if: it is about a specific disease treatment or drug rather than everyday health, fitness, food or sleep; it is in animals or cells; it is a protocol, editorial, or case report; it needs clinical context a layperson can't act on; the abstract is too thin to summarise honestly; you are not confident you understand the result; or it does not genuinely fit the section you are given (for example, the brain-foods section is about food, nutrients and everyday habits such as exercise and sleep, not computer brain-training programmes or therapies).
 
 ## Topic
 The article belongs to one of these site sections: ${topics.map((t) => `${t.slug} (${t.name})`).join(", ")}. Write for the section you are given.
@@ -114,13 +114,15 @@ export async function summarise(
 }
 
 export function slugify(title: string): string {
-  return title
+  const slug = title
     .toLowerCase()
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 70)
-    .replace(/-+$/g, "");
+    .replace(/^-+|-+$/g, "");
+  if (slug.length <= 70) return slug;
+  // Cut at a word boundary so the address never ends mid-word.
+  const cut = slug.slice(0, 70);
+  return cut.slice(0, cut.lastIndexOf("-"));
 }
 
 function yamlString(s: string): string {

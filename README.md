@@ -20,6 +20,12 @@ Then open http://localhost:3000.
 - Topics are defined in `src/content/topics.ts`, glossary terms in `src/content/glossary.ts`.
 - Evidence ratings: `strong`, `moderate`, `early`, `mixed`. See `/about` for what each means.
 
+## Workouts
+
+- `/workouts` shows a plan of the week (it changes every Monday), ready-made plans by goal and the basics for busy people.
+- `/workouts/plan-finder` asks six questions and builds a personal plan in the visitor's browser. Answers are kept in that browser only; nothing is sent to a server, and no AI call is made, so it costs nothing to run.
+- The rules live in `src/lib/workouts/`: `exercises.ts` (exercise library per equipment type), `plan.ts` (weekly splits, sets, reps, rest, protein and step targets, safety notes, the studies each rule comes from, and the ready-made plans).
+
 ## Daily research pipeline
 
 Every morning a GitHub Action (`.github/workflows/daily-research.yml`) runs `npm run research`, which:

@@ -4,6 +4,7 @@ import { glossary } from "@/content/glossary";
 export const metadata: Metadata = {
   title: "Glossary",
   description: "Research jargon explained in plain words: meta-analysis, placebo, hypertrophy, confounder and more.",
+  alternates: { canonical: "/glossary" },
 };
 
 export default function GlossaryPage() {

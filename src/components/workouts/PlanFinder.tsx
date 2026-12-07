@@ -1,0 +1,542 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import PlanView from "./PlanView";
+import PrintButton from "./PrintButton";
+import {
+  buildPlan,
+  equipmentHint,
+  equipmentLabel,
+  goalHint,
+  goalLabel,
+  isValidInput,
+  levelHint,
+  levelLabel,
+  options,
+} from "@/lib/workouts/plan";
+import type { Days, Equipment, Goal, Level, Minutes, PlanInput } from "@/lib/workouts/types";
+
+/* ------------------------------------------------------------------ */
+/* Answers are kept in this browser only, so a returning visitor finds  */
+/* their plan again. Nothing is sent to a server.                       */
+/* ------------------------------------------------------------------ */
+
+const STORAGE_KEY = "simplified-health:plan-answers:v1";
+const CHANGE_EVENT = "simplified-health:plan-answers";
+
+type Units = "metric" | "imperial";
+
+type Answers = {
+  goal: Goal;
+  days: Days;
+  level: Level;
+  minutes: Minutes;
+  equipment: Equipment;
+  units: Units;
+  weight: string;
+  heightCm: string;
+  heightFt: string;
+  heightIn: string;
+  age: string;
+};
+
+const defaults: Answers = {
+  goal: "muscle",
+  days: 3,
+  level: "beginner",
+  minutes: 45,
+  equipment: "gym",
+  units: "metric",
+  weight: "",
+  heightCm: "",
+  heightFt: "",
+  heightIn: "",
+  age: "",
+};
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CHANGE_EVENT, callback);
+  };
+}
+
+function readStored(): string | null {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeStored(value: Answers | null) {
+  try {
+    if (value) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    else window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Private browsing can block storage. The plan still shows, it just isn't remembered.
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+function parseStored(raw: string | null): Answers | null {
+  if (!raw) return null;
+  try {
+    const parsed = { ...defaults, ...(JSON.parse(raw) as Partial<Answers>) };
+    return isValidInput(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Turning what was typed into numbers                                 */
+/* ------------------------------------------------------------------ */
+
+function num(text: string): number | undefined {
+  const cleaned = text.trim().replace(",", ".");
+  if (cleaned === "") return undefined;
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+type Errors = { weight?: string; height?: string; age?: string };
+
+function toInput(a: Answers): { input: PlanInput; errors: Errors } {
+  const errors: Errors = {};
+  const input: PlanInput = {
+    goal: a.goal,
+    days: a.days,
+    level: a.level,
+    minutes: a.minutes,
+    equipment: a.equipment,
+  };
+
+  const w = num(a.weight);
+  if (w !== undefined) {
+    const kg = a.units === "metric" ? w : w * 0.45359237;
+    if (Number.isNaN(kg) || kg < 30 || kg > 300) {
+      errors.weight =
+        a.units === "metric"
+          ? "Please enter a weight between 30 and 300 kg, or leave it empty."
+          : "Please enter a weight between 66 and 660 lb, or leave it empty.";
+    } else {
+      input.weightKg = kg;
+    }
+  }
+
+  let cm: number | undefined;
+  if (a.units === "metric") {
+    cm = num(a.heightCm);
+  } else {
+    const ft = num(a.heightFt);
+    const inches = num(a.heightIn);
+    if (ft !== undefined || inches !== undefined) cm = ((ft ?? 0) * 12 + (inches ?? 0)) * 2.54;
+  }
+  if (cm !== undefined) {
+    if (Number.isNaN(cm) || cm < 120 || cm > 230) {
+      errors.height =
+        a.units === "metric"
+          ? "Please enter a height between 120 and 230 cm, or leave it empty."
+          : "Please enter a height between 4 ft and 7 ft 6 in, or leave it empty.";
+    } else {
+      input.heightCm = cm;
+    }
+  }
+
+  const age = num(a.age);
+  if (age !== undefined) {
+    if (Number.isNaN(age) || age > 100 || age < 0) {
+      errors.age = "Please enter an age up to 100, or leave it empty.";
+    } else if (age < 13) {
+      errors.age = "These plans are written for ages 13 and up.";
+    } else {
+      input.age = Math.floor(age);
+    }
+  }
+
+  return { input, errors };
+}
+
+/* ------------------------------------------------------------------ */
+/* Form pieces                                                         */
+/* ------------------------------------------------------------------ */
+
+function Question({
+  step,
+  title,
+  hint,
+  children,
+}: {
+  step: number;
+  title: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="mb-3">
+        <span className="font-serif text-xl font-semibold text-ink">
+          <span className="text-ink-faint mr-2">{step}.</span>
+          {title}
+        </span>
+        {hint && <span className="block text-base text-ink-soft">{hint}</span>}
+      </legend>
+      {children}
+    </fieldset>
+  );
+}
+
+function Choice({
+  name,
+  checked,
+  onChange,
+  label,
+  hint,
+  compact = false,
+}: {
+  name: string;
+  checked: boolean;
+  onChange: () => void;
+  label: string;
+  hint?: string;
+  compact?: boolean;
+}) {
+  return (
+    <label
+      className={`relative flex cursor-pointer flex-col rounded-2xl border bg-paper transition
+        ${compact ? "px-4 py-2.5 text-center" : "p-4"}
+        ${checked ? "border-terracotta bg-rose-soft shadow-sm" : "border-line hover:border-ink-faint"}
+        has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-terracotta`}
+    >
+      <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
+      <span className="font-semibold text-ink">{label}</span>
+      {hint && <span className="text-base text-ink-soft">{hint}</span>}
+    </label>
+  );
+}
+
+function TextField({
+  id,
+  label,
+  suffix,
+  value,
+  onChange,
+  error,
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  suffix: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="block font-semibold text-ink mb-1">
+        {label}
+      </label>
+      <div className="flex items-center gap-2">
+        <input
+          id={id}
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          value={value}
+          placeholder={placeholder}
+          onChange={(e) => onChange(e.target.value)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className={`w-24 rounded-xl border bg-paper px-3 py-2 text-ink placeholder:text-ink-faint/70 ${
+            error ? "border-terracotta" : "border-line"
+          }`}
+        />
+        <span className="text-ink-soft">{suffix}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* The plan finder                                                     */
+/* ------------------------------------------------------------------ */
+
+export default function PlanFinder() {
+  const storedRaw = useSyncExternalStore(subscribe, readStored, () => null);
+  const saved = useMemo(() => parseStored(storedRaw), [storedRaw]);
+
+  const [draft, setDraft] = useState<Answers>(defaults);
+  const [editing, setEditing] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const [scrollTick, setScrollTick] = useState(0);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const showPlan = saved !== null && !editing;
+  const plan = useMemo(() => (saved ? buildPlan(toInput(saved).input) : null), [saved]);
+
+  // After the plan is made, or the form reopened, bring it into view.
+  useEffect(() => {
+    if (scrollTick === 0) return;
+    const el = showPlan ? resultRef.current : formRef.current;
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "start" });
+  }, [scrollTick, showPlan]);
+
+  const set = <K extends keyof Answers>(key: K, value: Answers[K]) =>
+    setDraft((d) => ({ ...d, [key]: value }));
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const result = toInput(draft);
+    setErrors(result.errors);
+    if (Object.keys(result.errors).length > 0) return;
+    writeStored(draft);
+    setEditing(false);
+    setScrollTick((t) => t + 1);
+  }
+
+  function changeAnswers() {
+    if (saved) setDraft(saved);
+    setEditing(true);
+    setScrollTick((t) => t + 1);
+  }
+
+  function startOver() {
+    writeStored(null);
+    setDraft(defaults);
+    setErrors({});
+    setEditing(false);
+    setScrollTick((t) => t + 1);
+  }
+
+  if (showPlan && plan) {
+    return (
+      <div ref={resultRef} tabIndex={-1} className="scroll-mt-6 outline-none">
+        <div className="no-print mb-8 flex flex-wrap items-center gap-3 rounded-2xl bg-sage-soft p-4 md:px-6">
+          <p className="mr-auto text-ink">
+            <span className="font-semibold">Here is your plan.</span> It&apos;s saved in this browser,
+            so you&apos;ll find it here next time.
+          </p>
+          <button
+            type="button"
+            onClick={changeAnswers}
+            className="rounded-full bg-button px-5 py-2 text-base font-semibold text-white hover:bg-button-hover"
+          >
+            Change my answers
+          </button>
+          <PrintButton />
+          <button
+            type="button"
+            onClick={startOver}
+            className="rounded-full px-3 py-2 text-base font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
+          >
+            Start over
+          </button>
+        </div>
+        <PlanView plan={plan} />
+      </div>
+    );
+  }
+
+  const errorList = Object.values(errors);
+
+  return (
+    <form
+      ref={formRef}
+      tabIndex={-1}
+      onSubmit={submit}
+      noValidate
+      className="scroll-mt-6 space-y-10 rounded-3xl border border-line bg-paper/60 p-5 outline-none md:p-8"
+    >
+      <Question step={1} title="What is your main goal?">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {options.goals.map((g) => (
+            <Choice
+              key={g}
+              name="goal"
+              checked={draft.goal === g}
+              onChange={() => set("goal", g)}
+              label={goalLabel[g]}
+              hint={goalHint[g]}
+            />
+          ))}
+        </div>
+      </Question>
+
+      <Question
+        step={2}
+        title="How many days a week can you train?"
+        hint="Pick what you can keep up in a normal week, not your best week."
+      >
+        <div className="grid grid-cols-5 gap-2 max-w-md">
+          {options.dayOptions.map((d) => (
+            <Choice
+              key={d}
+              name="days"
+              compact
+              checked={draft.days === d}
+              onChange={() => set("days", d)}
+              label={String(d)}
+            />
+          ))}
+        </div>
+      </Question>
+
+      <Question step={3} title="How experienced are you with strength training?">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {options.levels.map((l) => (
+            <Choice
+              key={l}
+              name="level"
+              checked={draft.level === l}
+              onChange={() => set("level", l)}
+              label={levelLabel[l]}
+              hint={levelHint[l]}
+            />
+          ))}
+        </div>
+      </Question>
+
+      <Question step={4} title="How long can each session be?">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 max-w-xl">
+          {options.minuteOptions.map((m) => (
+            <Choice
+              key={m}
+              name="minutes"
+              compact
+              checked={draft.minutes === m}
+              onChange={() => set("minutes", m)}
+              label={`${m} min`}
+            />
+          ))}
+        </div>
+      </Question>
+
+      <Question step={5} title="What can you train with?">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {options.equipments.map((eq) => (
+            <Choice
+              key={eq}
+              name="equipment"
+              checked={draft.equipment === eq}
+              onChange={() => set("equipment", eq)}
+              label={equipmentLabel[eq]}
+              hint={equipmentHint[eq]}
+            />
+          ))}
+        </div>
+      </Question>
+
+      <Question
+        step={6}
+        title="A little about you (optional)"
+        hint="Your weight and height set your protein target. Your age adjusts the step goal and safety notes. Skip anything you'd rather not share."
+      >
+        <div className="mb-4 inline-flex rounded-full border border-line bg-paper p-1 text-base">
+          {(["metric", "imperial"] as const).map((u) => (
+            <label
+              key={u}
+              className={`cursor-pointer rounded-full px-4 py-1 font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-terracotta ${
+                draft.units === u ? "bg-button text-white" : "text-ink-soft hover:text-ink"
+              }`}
+            >
+              <input
+                type="radio"
+                name="units"
+                className="sr-only"
+                checked={draft.units === u}
+                onChange={() => set("units", u)}
+              />
+              {u === "metric" ? "kg / cm" : "lb / ft"}
+            </label>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-x-8 gap-y-4">
+          <TextField
+            id="weight"
+            label="Weight"
+            suffix={draft.units === "metric" ? "kg" : "lb"}
+            value={draft.weight}
+            onChange={(v) => set("weight", v)}
+            error={errors.weight}
+          />
+          {draft.units === "metric" ? (
+            <TextField
+              id="height-cm"
+              label="Height"
+              suffix="cm"
+              value={draft.heightCm}
+              onChange={(v) => set("heightCm", v)}
+              error={errors.height}
+            />
+          ) : (
+            <div className="flex items-end gap-3">
+              <TextField
+                id="height-ft"
+                label="Height"
+                suffix="ft"
+                value={draft.heightFt}
+                onChange={(v) => set("heightFt", v)}
+                error={errors.height}
+              />
+              <TextField
+                id="height-in"
+                label="Inches"
+                suffix="in"
+                value={draft.heightIn}
+                onChange={(v) => set("heightIn", v)}
+                error={errors.height}
+              />
+            </div>
+          )}
+          <TextField
+            id="age"
+            label="Age"
+            suffix="years"
+            value={draft.age}
+            onChange={(v) => set("age", v)}
+            error={errors.age}
+          />
+        </div>
+        {errorList.length > 0 && (
+          <ul role="alert" className="mt-4 space-y-1 text-base font-semibold text-terracotta-deep">
+            {errors.weight && <li id="weight-error">{errors.weight}</li>}
+            {errors.height && (
+              <li id={draft.units === "metric" ? "height-cm-error" : "height-ft-error"}>{errors.height}</li>
+            )}
+            {errors.age && <li id="age-error">{errors.age}</li>}
+          </ul>
+        )}
+      </Question>
+
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
+        <button
+          type="submit"
+          className="rounded-full bg-button px-7 py-3 font-semibold text-white hover:bg-button-hover"
+        >
+          Show my plan
+        </button>
+        {saved && (
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(false);
+              setScrollTick((t) => t + 1);
+            }}
+            className="font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
+          >
+            Keep my current plan
+          </button>
+        )}
+        <p className="basis-full text-base text-ink-faint">
+          Your answers stay in your browser. Nothing is sent to us or stored on a server.
+        </p>
+      </div>
+    </form>
+  );
+}
