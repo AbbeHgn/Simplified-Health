@@ -20,7 +20,24 @@ Then open http://localhost:3000.
 - Topics are defined in `src/content/topics.ts`, glossary terms in `src/content/glossary.ts`.
 - Evidence ratings: `strong`, `moderate`, `early`, `mixed`. See `/about` for what each means.
 
-The daily AI pipeline (Step 2 of the plan) will write new markdown files into `src/content/articles/` in the same format.
+## Daily research pipeline
+
+Every morning a GitHub Action (`.github/workflows/daily-research.yml`) runs `npm run research`, which:
+
+1. Searches [Europe PMC](https://europepmc.org/) (it indexes PubMed/MEDLINE plus open-access full text, so it covers the British Journal of Sports Medicine, European Journal of Applied Physiology, Muscles and the Journal of Muscle Research and Cell Motility) for meta-analyses, systematic reviews and randomised trials from the last two weeks, one search per topic.
+2. Filters out animal and cell studies, protocols, editorials and anything already on the site, then ranks what's left (meta-analyses first, then open access, trusted journals, detailed abstracts).
+3. Asks Claude to write a summary in the site's format from the abstract (and the full text when it's open access). Claude can also mark a study as unsuitable for a general audience, in which case it is skipped.
+4. Writes the markdown file into `src/content/articles/`, records the paper in `src/content/seen.json` so it's never picked twice, checks the site still builds, and commits to `main`. Vercel then deploys automatically.
+
+Code lives in `scripts/pipeline/`. Useful commands:
+
+```bash
+npm run research -- --dry-run     # list candidates, no Claude calls, nothing written
+npm run research -- --max 1       # publish at most one article
+npm run research -- --topic sleep # one topic only
+```
+
+The pipeline needs an `ANTHROPIC_API_KEY` (as a GitHub Actions secret, or in your shell for local runs). A dry run needs no key. Cost is roughly a few cents per article.
 
 ## Stack
 

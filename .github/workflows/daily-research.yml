@@ -1,0 +1,59 @@
+name: Daily research
+
+on:
+  schedule:
+    # Every day at 06:00 UTC (07:00 or 08:00 in Sweden)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list candidates, don't call Claude or publish"
+        type: boolean
+        default: false
+      max:
+        description: "Maximum new articles to publish"
+        type: string
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch, rank and summarise new studies
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ARGS="--max ${{ github.event.inputs.max || '2' }}"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          npm run research -- $ARGS
+
+      - name: Check the site still builds
+        run: npm run build
+
+      - name: Commit new articles
+        run: |
+          git config user.name "simplified-health-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add src/content
+          if git diff --cached --quiet; then
+            echo "No new articles today."
+            exit 0
+          fi
+          git commit -m "Add research summaries for $(date -u +%Y-%m-%d)"
+          git push
