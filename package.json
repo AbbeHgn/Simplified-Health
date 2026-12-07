@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "research": "tsx scripts/pipeline/run.ts"
+    "research": "tsx scripts/pipeline/run.ts",
+    "recheck": "tsx scripts/pipeline/recheck.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

@@ -70,6 +70,8 @@ export async function summarise(
   client: Anthropic,
   candidate: Candidate,
   fullText: string | null,
+  /** Set on a second attempt: the earlier draft and what the fact-checker found wrong with it. */
+  revision?: { draft: string; issues: string[] },
 ): Promise<ArticleOutputType> {
   const userContent = [
     `Section: ${candidate.topic}`,
@@ -81,6 +83,18 @@ export async function summarise(
     "## Abstract",
     candidate.abstract,
     fullText ? "\n## Full text (open access)\n" + fullText : "\n(Full text not available; work from the abstract only and say so in the evidence section if it limits you.)",
+    ...(revision
+      ? [
+          "",
+          "## Your earlier draft",
+          revision.draft,
+          "",
+          "## Problems an independent fact-checker found in that draft",
+          ...revision.issues.map((i) => `- ${i}`),
+          "",
+          "Write the summary again with every one of these problems fixed. Remove any claim you cannot support from the source above.",
+        ]
+      : []),
   ].join("\n");
 
   const response = await client.messages.parse({
@@ -129,7 +143,12 @@ function yamlString(s: string): string {
   return JSON.stringify(s);
 }
 
-export function renderMarkdown(c: Candidate, a: ArticleOutputType, date: string): string {
+export function renderMarkdown(
+  c: Candidate,
+  a: ArticleOutputType,
+  date: string,
+  check?: { date: string; claims: number },
+): string {
   const fm = [
     "---",
     `title: ${yamlString(a.title)}`,
@@ -148,6 +167,7 @@ export function renderMarkdown(c: Candidate, a: ArticleOutputType, date: string)
     "takeaways:",
     ...a.takeaways.map((t) => `  - ${yamlString(t)}`),
     "generated: true",
+    ...(check ? ["accuracyCheck:", `  date: "${check.date}"`, `  claims: ${check.claims}`] : []),
     "---",
   ].join("\n");
 

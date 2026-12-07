@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -82,6 +83,37 @@ export default function AboutPage() {
         </p>
       </header>
 
+      <section className="mb-12 max-w-3xl rounded-3xl bg-rose-soft p-6 md:p-8">
+        <h2 className="text-2xl mb-3">Who is behind this</h2>
+        <p className="mb-3">
+          Hi, I&apos;m {site.owner}. I have trained since I was 16, and I care about longevity, muscle
+          growth and staying healthy in general.
+        </p>
+        <p className="mb-3">
+          I built this site because I was tired of watching 30-minute videos to understand one new
+          idea about training. I would rather read what the research found, in a few minutes, and get
+          on with my day. If that sounds like you, this site is for you too.
+        </p>
+        <p className="text-ink-soft">
+          I am not a doctor or a scientist. That is exactly why every summary links to the original
+          study and shows how it was checked, and why you can read{" "}
+          <Link href="/how-we-work" className="underline underline-offset-4">
+            how the whole thing works
+          </Link>
+          .
+          {site.contactEmail && (
+            <>
+              {" "}
+              You can reach me at{" "}
+              <a href={`mailto:${site.contactEmail}`} className="underline underline-offset-4">
+                {site.contactEmail}
+              </a>
+              .
+            </>
+          )}
+        </p>
+      </section>
+
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <section className="prose-cozy">
           <h2>How each summary is written</h2>
@@ -127,22 +159,12 @@ export default function AboutPage() {
             </li>
           </ul>
 
-          <h2>Who writes the summaries</h2>
+          <h2>Who writes and checks the summaries</h2>
           <p>
-            New studies are found automatically every day. An AI model reads each one and writes the
-            summary, under strict rules: stick to what the paper says, give real numbers, rate the
-            evidence honestly and skip anything it cannot explain accurately. Summaries written this
-            way carry a note at the bottom, and every one links to the original so you can check.
-          </p>
-
-          <h2>How the workout plans are made</h2>
-          <p>
-            The <Link href="/workouts">workout plans</Link> are built from fixed rules taken from the
-            research: train each muscle at least twice a week, aim for around ten hard sets per
-            muscle, stop a little short of failure, and eat enough protein. The{" "}
-            <Link href="/workouts/plan-finder">plan finder</Link> applies those rules to your goal,
-            schedule and equipment. It runs in your browser. Your answers are not sent to us or
-            stored on a server.
+            An AI model writes each summary from the study, and a second, independent AI pass checks
+            every number against the source before anything is published. Each summary shows what
+            checks it has had. The full process, including how we fix mistakes and who pays for the
+            site, is on <Link href="/how-we-work">how we work</Link>.
           </p>
 
           <h2>Copyright and honesty</h2>

@@ -116,11 +116,18 @@ export default function HomePage() {
       </section>
 
       <section className="mt-12 rounded-3xl bg-paper border border-line p-8 md:p-10 max-w-3xl">
-        <h2 className="text-2xl mb-3">A calm newsletter is on the way</h2>
-        <p className="text-ink-soft">
-          Soon you&apos;ll be able to get the best new findings by email, once a week. No daily
-          blasts, no tricks, one click to leave. Check back here shortly.
+        <h2 className="text-2xl mb-3">Only have time once a week?</h2>
+        <p className="text-ink-soft mb-5">
+          The weekly roundup puts each week&apos;s new studies on one page, with the one thing worth
+          remembering from each. A calm email version is on the way: once a week, no tricks, one
+          click to leave.
         </p>
+        <Link
+          href="/weekly"
+          className="inline-block rounded-full border border-line bg-cream px-6 py-3 font-semibold text-ink hover:border-ink-faint"
+        >
+          Read this week&apos;s roundup
+        </Link>
       </section>
     </div>
   );

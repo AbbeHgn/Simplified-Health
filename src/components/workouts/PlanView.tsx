@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Plan, PlannedDay } from "@/lib/workouts/types";
 import { equipmentLabel, goalLabel, levelLabel } from "@/lib/workouts/plan";
+import { demoSearchUrl, guides } from "@/lib/workouts/guides";
 
 function DayCard({ day, index }: { day: PlannedDay; index: number }) {
   return (
@@ -24,6 +25,33 @@ function DayCard({ day, index }: { day: PlannedDay; index: number }) {
                 {ex.name}
               </p>
               <p className="text-base text-ink-soft sm:ml-6">{ex.cue}</p>
+              {guides[ex.name] && (
+                <details className="no-print group text-base sm:ml-6 mt-1">
+                  <summary className="cursor-pointer font-semibold text-terracotta-deep underline underline-offset-4 decoration-terracotta/40 marker:text-terracotta">
+                    How to do it
+                  </summary>
+                  <div className="mt-2 space-y-2 rounded-xl bg-cream p-3 text-ink-soft">
+                    <p>
+                      <span className="font-semibold text-ink">Set up: </span>
+                      {guides[ex.name].setup}
+                    </p>
+                    <p>
+                      <span className="font-semibold text-ink">Common mistake: </span>
+                      {guides[ex.name].mistake}
+                    </p>
+                    <p>
+                      <a
+                        href={demoSearchUrl(ex.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-terracotta-deep underline underline-offset-4"
+                      >
+                        Watch it done (video search) ↗
+                      </a>
+                    </p>
+                  </div>
+                </details>
+              )}
             </div>
             <p className="text-base sm:text-right whitespace-nowrap sm:ml-0 ml-0">
               <span className="font-semibold text-ink">
@@ -127,7 +155,12 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
         <p className="text-ink-soft mb-5 max-w-3xl">
           The weekdays are a suggestion. Move them to fit your life, and start each session with five
           minutes of easy movement and a light set of the first exercise. &ldquo;3 × 8–12&rdquo; means
-          three sets of 8 to 12 repetitions.
+          three sets of 8 to 12 repetitions. New to an exercise? Open &ldquo;How to do it&rdquo;
+          under its name, or see the{" "}
+          <Link href="/workouts/exercises" className="underline underline-offset-4">
+            full exercise guide
+          </Link>
+          .
         </p>
         <div className="grid gap-5 lg:grid-cols-2">
           {plan.days.map((d, i) => (

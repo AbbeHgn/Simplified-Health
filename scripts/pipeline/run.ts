@@ -6,6 +6,10 @@
  *   npm run research -- --max 1      # publish at most 1 article
  *   npm run research -- --topic sleep
  *
+ * Every summary is written by one Claude call and then checked claim by claim
+ * against the study by a second, independent call. A summary that fails is
+ * rewritten once; if it fails again it is not published.
+ *
  * Needs ANTHROPIC_API_KEY unless --dry-run.
  */
 import fs from "node:fs";
@@ -16,6 +20,7 @@ import { defaultMaxArticles } from "./config";
 import { fetchOpenAccessFullText, searchTopic, type Candidate } from "./sources";
 import { loadSeen, rankCandidates, saveSeen } from "./select";
 import { renderMarkdown, slugify, summarise } from "./summarise";
+import { checkSummary, describeIssues, summaryAsText } from "./verify";
 
 const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
 
@@ -68,16 +73,39 @@ async function main() {
       const fullText = c.isOpenAccess && c.pmcid ? await fetchOpenAccessFullText(c.pmcid) : null;
       console.log(fullText ? `  using open-access full text (${fullText.length} chars)` : "  abstract only");
 
-      const out = await summarise(client, c, fullText);
+      let out = await summarise(client, c, fullText);
       if (!out.suitable) {
         console.log(`  skipped: ${out.unsuitable_reason}`);
         seen[c.pmid] = { status: "skipped", date: today, reason: out.unsuitable_reason, title: c.title };
         continue;
       }
 
+      // Second pass: an independent check of every claim against the study.
+      const source = { title: c.title, journal: c.journal, year: c.year, abstract: c.abstract, fullText };
+      let check = await checkSummary(client, source, summaryAsText(out));
+      console.log(`  fact-check: ${check.overall}, ${check.claims.length} claims checked`);
+      if (check.overall !== "accurate") {
+        const issues = describeIssues(check);
+        for (const i of issues) console.log(`    - ${i}`);
+        out = await summarise(client, c, fullText, { draft: summaryAsText(out), issues });
+        if (!out.suitable) {
+          console.log(`  skipped after revision: ${out.unsuitable_reason}`);
+          seen[c.pmid] = { status: "skipped", date: today, reason: out.unsuitable_reason, title: c.title };
+          continue;
+        }
+        check = await checkSummary(client, source, summaryAsText(out));
+        console.log(`  fact-check after rewrite: ${check.overall}, ${check.claims.length} claims checked`);
+        if (check.overall === "serious_issues") {
+          const reason = `Failed the accuracy check twice: ${describeIssues(check).join(" | ")}`;
+          console.log(`  not published. ${reason}`);
+          seen[c.pmid] = { status: "skipped", date: today, reason, title: c.title };
+          continue;
+        }
+      }
+
       let slug = slugify(out.title);
       if (fs.existsSync(path.join(ARTICLES_DIR, `${slug}.md`))) slug = `${slug}-${c.pmid}`;
-      fs.writeFileSync(path.join(ARTICLES_DIR, `${slug}.md`), renderMarkdown(c, out, today));
+      fs.writeFileSync(path.join(ARTICLES_DIR, `${slug}.md`), renderMarkdown(c, out, today, { date: today, claims: check.claims.length }));
       seen[c.pmid] = { status: "published", date: today, slug, title: c.title };
       published++;
       console.log(`  published: /articles/${slug} (${out.evidence})`);

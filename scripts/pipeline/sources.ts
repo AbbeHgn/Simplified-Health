@@ -87,6 +87,26 @@ export async function searchTopic(topic: TopicSlug, pageSize = 25): Promise<Cand
     }));
 }
 
+/** Look up one study by its PubMed id. Used to re-check summaries already on the site. */
+export async function fetchByPmid(
+  pmid: string,
+): Promise<{ title: string; journal: string; year: number; abstract: string; pmcid?: string; isOpenAccess: boolean } | null> {
+  const url =
+    `${EUROPE_PMC}/search?query=${encodeURIComponent(`EXT_ID:${pmid} AND SRC:MED`)}` +
+    `&format=json&resultType=core&pageSize=1`;
+  const data = await getJson<{ resultList?: { result?: EuropePmcResult[] } }>(url);
+  const r = data.resultList?.result?.[0];
+  if (!r?.title || !r.abstractText) return null;
+  return {
+    title: r.title.replace(/\.$/, ""),
+    journal: r.journalInfo?.journal?.title ?? "Unknown journal",
+    year: r.journalInfo?.yearOfPublication ?? 0,
+    abstract: r.abstractText,
+    pmcid: r.pmcid,
+    isOpenAccess: r.isOpenAccess === "Y",
+  };
+}
+
 /**
  * For open-access papers, fetch the full text from Europe PMC and reduce it to
  * plain text. Returns null when no full text is available.
