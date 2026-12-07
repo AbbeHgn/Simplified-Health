@@ -31,6 +31,10 @@ export type Article = {
   takeaways: string[];
   /** True when the summary was written by AI in the daily pipeline */
   generated: boolean;
+  /** Set when an independent AI pass has compared every claim with the study */
+  accuracyCheck?: { date: string; claims: number };
+  /** Set when a person has read the summary against the study */
+  reviewed?: { by: string; date: string };
   /** Rough reading time in minutes */
   readingMinutes: number;
   bodyHtml: string;
@@ -57,6 +61,8 @@ function parseArticle(filename: string): Article {
     terms: data.terms ?? [],
     takeaways,
     generated: data.generated === true,
+    accuracyCheck: data.accuracyCheck,
+    reviewed: data.reviewed,
     readingMinutes: Math.max(1, Math.round(words / 220)),
     bodyHtml,
   };

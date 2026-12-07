@@ -26,6 +26,13 @@ Then open http://localhost:3000.
 - `/workouts/plan-finder` asks six questions and builds a personal plan in the visitor's browser. Answers are kept in that browser only; nothing is sent to a server, and no AI call is made, so it costs nothing to run.
 - The rules live in `src/lib/workouts/`: `exercises.ts` (exercise library per equipment type), `plan.ts` (weekly splits, sets, reps, rest, protein and step targets, safety notes, the studies each rule comes from, and the ready-made plans).
 
+## Trust and checks
+
+- Every pipeline summary is checked by a second, independent Claude call (`scripts/pipeline/verify.ts`) that compares each claim with the study. A summary that fails is rewritten once; if it fails again it is not published. Passing summaries get an `accuracyCheck` stamp in their front matter, shown at the bottom of the article.
+- `npm run recheck` (or the "recheck" option when running the workflow by hand) runs the same check on summaries already on the site.
+- A person can mark a summary as read by adding `reviewed: { by: "Name", date: "YYYY-MM-DD" }` to its front matter.
+- `/how-we-work`, `/privacy` and `/terms` explain the process and rules. The public contact address is `contactEmail` in `src/lib/site.ts`.
+
 ## Daily research pipeline
 
 Every morning a GitHub Action (`.github/workflows/daily-research.yml`) runs `npm run research`, which:

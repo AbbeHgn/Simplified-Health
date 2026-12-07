@@ -98,6 +98,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/weekly" className="hover:text-ink">
+                    Weekly roundup
+                  </Link>
+                </li>
+                <li>
                   <Link href="/glossary" className="hover:text-ink">
                     Glossary
                   </Link>
@@ -122,6 +127,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     Basics for busy people
                   </Link>
                 </li>
+                <li>
+                  <Link href="/workouts/exercises" className="hover:text-ink">
+                    Exercise guide
+                  </Link>
+                </li>
               </ul>
               <p className="font-semibold text-ink mt-5 mb-2">Follow</p>
               <ul className="space-y-1">
@@ -138,11 +148,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 This site explains research. It is not medical advice. Talk to a doctor before
                 changing medication, diet or training because of something you read here.
               </p>
-              <p className="mt-3">
-                <Link href="/about" className="underline underline-offset-4 hover:text-ink">
-                  How we pick and summarise studies
-                </Link>
-              </p>
+              <ul className="mt-3 space-y-1">
+                <li>
+                  <Link href="/how-we-work" className="underline underline-offset-4 hover:text-ink">
+                    How we work and fix mistakes
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">
+                    Privacy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="underline underline-offset-4 hover:text-ink">
+                    Terms of use
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
         </footer>

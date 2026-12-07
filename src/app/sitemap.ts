@@ -23,6 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...topics.map((t) => page(`/topics/${t.slug}`, getArticlesByTopic(t.slug)[0]?.date, 0.8)),
     ...articles.map((a) => page(`/articles/${a.slug}`, a.date, 0.7)),
     page("/glossary", undefined, 0.5),
+    page("/weekly", newest, 0.8),
+    page("/workouts/exercises", undefined, 0.6),
     page("/about", undefined, 0.4),
+    page("/how-we-work", undefined, 0.4),
+    page("/privacy", undefined, 0.2),
+    page("/terms", undefined, 0.2),
   ];
 }

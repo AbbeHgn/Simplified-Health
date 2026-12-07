@@ -120,16 +120,49 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
               </a>
             </section>
 
-            {article.generated && (
-              <p className="mt-6 rounded-2xl bg-sky-soft px-5 py-4 text-base text-ink max-w-3xl">
-                <span className="font-semibold">How this was written:</span> an AI model read the
-                original study and wrote this summary in plain language, following{" "}
-                <Link href="/about" className="underline underline-offset-4">
-                  our rules for accuracy and evidence ratings
+            <section className="mt-6 rounded-2xl bg-sky-soft px-5 py-4 text-base text-ink max-w-3xl">
+              <h2 className="font-sans text-base font-semibold mb-2">How this summary was made</h2>
+              <ul className="space-y-1.5">
+                <li className="flex gap-2">
+                  <span aria-hidden>✍️</span>
+                  <span>Written by an AI model from the original study, in our own words.</span>
+                </li>
+                {article.accuracyCheck ? (
+                  <li className="flex gap-2">
+                    <span aria-hidden>🔎</span>
+                    <span>
+                      Accuracy check passed on {formatDate(article.accuracyCheck.date)}: a second,
+                      independent AI pass compared {article.accuracyCheck.claims} claims and numbers
+                      with the study.
+                    </span>
+                  </li>
+                ) : (
+                  <li className="flex gap-2">
+                    <span aria-hidden>🔎</span>
+                    <span>The independent accuracy check has not been run on this summary yet.</span>
+                  </li>
+                )}
+                {article.reviewed ? (
+                  <li className="flex gap-2">
+                    <span aria-hidden>👤</span>
+                    <span>
+                      Read against the study by {article.reviewed.by} on{" "}
+                      {formatDate(article.reviewed.date)}.
+                    </span>
+                  </li>
+                ) : (
+                  <li className="flex gap-2">
+                    <span aria-hidden>👤</span>
+                    <span>Not yet checked by a person.</span>
+                  </li>
+                )}
+              </ul>
+              <p className="mt-3">
+                <Link href="/how-we-work" className="font-semibold underline underline-offset-4">
+                  How we work and how to report a mistake
                 </Link>
-                . Check the original if a decision depends on it.
               </p>
-            )}
+            </section>
 
             <p className="mt-8 text-sm text-ink-faint max-w-3xl">
               This is a plain-language explanation of published research, not medical advice. Studies
