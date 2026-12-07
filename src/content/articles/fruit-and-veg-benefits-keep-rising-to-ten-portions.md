@@ -1,51 +1,81 @@
 ---
-title: "Fruit and veg: the benefits kept rising up to 10 portions a day"
-summary: "Combining 95 studies on millions of people, researchers found that heart disease, stroke and early death kept falling as fruit and vegetable intake rose, with the lowest risk around 800 g (about 10 portions) a day."
+title: "Eating more fruit and veg linked to lower heart risk, up to about 10 portions a day"
+summary: "Pooling 95 long-term studies, researchers found people who ate more fruit and vegetables had lower rates of heart disease, stroke and early death. Lower risk was seen up to about 800 g a day, with the biggest drops at lower intakes."
 topic: heart-health
 date: "2026-11-30"
 evidence: moderate
 studyType: "Meta-analysis of 95 observational studies"
 source:
-  title: "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality: a systematic review and dose-response meta-analysis of prospective studies"
-  journal: "International Journal of Epidemiology"
+  title: "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies"
+  journal: "International journal of epidemiology"
   year: 2017
   url: "https://pubmed.ncbi.nlm.nih.gov/28338764/"
 terms:
-  - observational-study
   - meta-analysis
+  - observational-study
   - dose-response
+  - relative-vs-absolute-risk
   - confounder
-  - all-cause-mortality
 takeaways:
-  - "Every extra 200 g of fruit and veg a day (about 2.5 portions) was linked to roughly 8% lower risk of heart disease and 10% lower risk of dying early."
-  - "The benefit kept growing up to about 800 g a day, which is twice the usual '5 a day' advice."
-  - "These are observational studies, so they show a link, not proof. But the link is very consistent."
+  - "Each extra 200 g of fruit and veg a day (about 2.5 portions) was linked to about 8% lower relative risk of heart disease and 10% lower relative risk of early death."
+  - "Most of the lower risk appeared at the first few portions, but for heart disease, stroke and early death it kept falling up to about 800 g a day, twice the common 400 g advice."
+  - "The link with cancer was much weaker and levelled off at around 600 g a day."
+  - "These studies show a link, not proof that fruit and veg caused the lower risk, though most studies pointed the same way."
+generated: true
+accuracyCheck:
+  date: "2026-12-07"
+  claims: 29
+corrections:
+  - date: "2026-12-07"
+    note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
 ---
 
 ## What they studied
 
-Researchers pooled **95 studies** that followed large groups of people for years, recording what they ate and what happened to their health. Together these studies covered roughly two million people.
+Researchers searched for every long-term study that recorded how much fruit and vegetables people ate and then followed them to see who developed heart disease, stroke, cancer, or died from any cause. They found **95 studies** (reported in 142 papers). Most came from Europe (44), the USA (26), Asia (20) and Australia (5).
 
-They looked for a **dose-response** pattern: as fruit and vegetable intake went up, did risk go down, and did it ever stop going down?
+Each separate analysis included between about **227,000 and 2.1 million people**. The researchers combined the results in a **meta-analysis**, a way of pooling many studies into one bigger answer.
+
+They looked for a **dose-response** pattern: as people ate more, did risk keep going down, and at what amount did it stop? They also looked at specific types of fruit and vegetables. One portion was counted as 80 g.
 
 ## What they found
 
-For each extra **200 g a day** of fruit and vegetables combined (roughly 2.5 portions), the risk of:
+For each extra **200 g a day** of fruit and vegetables combined, the relative risk was lower by about:
 
-- **Heart disease** fell by about 8%
-- **Stroke** fell by about 16%
-- **Cardiovascular disease overall** fell by about 8%
-- **Cancer** fell by about 3%
-- **Death from any cause** fell by about 10%
+- **8%** for coronary heart disease
+- **16%** for stroke
+- **8%** for cardiovascular disease overall (heart disease and stroke together)
+- **3%** for cancer
+- **10%** for death from any cause
 
-The protective link kept strengthening up to about **800 g a day**, where the risk of early death was around 30% lower than in people eating almost none. Beyond 800 g there wasn't enough data to say.
+The drop in risk was steepest at lower intakes. Compared with eating almost none (0 to 40 g a day):
 
-Apples and pears, citrus fruit, green leafy vegetables, cruciferous vegetables (broccoli, cabbage) and salads showed some of the strongest links.
+- At **500 g a day**, risk of early death was 27% lower and stroke risk 28% lower.
+- At **800 g a day** (about 10 portions), risk of early death was 31% lower, stroke 33% lower and heart disease 24% lower. 800 g was near the top of what people in these studies ate.
+- For cancer, risk was about 14% lower at 550 to 600 g a day, with little further change above that.
+
+These are **relative** risks. They tell you how much lower the risk was compared with another group, not how many people out of 100 were affected. The paper does not give those absolute numbers, so we can't say how big the real-world difference is for one person.
+
+Some types were linked with lower risk of heart disease or early death, including apples and pears, citrus fruit, green leafy vegetables and salads, and cruciferous vegetables (the cabbage family). Berries, potatoes and fruit juice were also linked with lower risk of early death. **Tinned fruit** was linked with *higher* risk of cardiovascular disease and early death. The authors warn there were few studies on single types, so these results are less certain.
 
 ## How strong is this evidence?
 
-Moderate. The sheer size and consistency are impressive, but these are **observational studies**. People who eat ten portions of vegetables a day also tend to smoke less, move more and earn more, and researchers can only partly adjust for that. The true effect may be smaller than the numbers suggest. On the other hand, the pattern matches what trials like PREDIMED found when diet was actually changed.
+Moderate. This is a large, careful review. Most of the included studies were rated high quality, and the results held up when the researchers removed one study at a time or tested for missing studies.
+
+But there are real limits:
+
+- **These are observational studies.** They show a link, not cause and effect. People who eat lots of fruit and veg also tend to smoke less, be less overweight, be more active, and drink less alcohol and eat less red and processed meat. These are **confounders**. Many studies adjusted for them, but some hidden differences may remain.
+- **Studies varied.** Results were very similar across studies for heart disease, but differed more for stroke, cancer and especially early death. Most studies found lower risk; they disagreed mainly on how much lower.
+- **Diet is hard to measure.** People's reports of what they eat are rough, and diets change over time. The authors note that this kind of error usually makes links look *weaker*, so the true link could be stronger than reported, not only weaker.
+- **Missing regions.** There were no long-term studies from Africa, West Asia, or South and Latin America.
+- **Big death estimates rely on assumptions.** The paper estimates up to 7.8 million deaths worldwide in 2013 linked to eating less than 800 g a day, but only if the link is truly causal.
 
 ## What it means for you
 
-Five a day is a floor, not a ceiling. If you already hit it, this research suggests there's more to gain from going higher. Practically: add a vegetable to every meal, keep fruit where you can see it, and count frozen and tinned (in water, not syrup) as fully valid. Potatoes and fruit juice weren't counted here, so they don't get you there.
+This review supports the long-standing advice to eat plenty of fruit and vegetables. In these studies, people who ate more had lower rates of heart disease, stroke and early death, and lower risk was seen at intakes well above the 400 g ('5 a day') many countries recommend.
+
+The biggest differences were between people eating very little and people eating a moderate amount. So if your intake is low, that is where these findings suggest the largest difference in risk. Going higher, up to about 800 g a day, was still linked with somewhat lower risk for heart disease, stroke and early death, but not clearly for cancer.
+
+A variety of fruit and vegetables showed links with lower risk. Tinned fruit was the exception, linked with higher risk, though the evidence on single types is limited.
+
+Keep in mind that these numbers are relative, come from observational studies, and can't prove that eating more fruit and veg is what lowered the risk. If you have a health condition or follow a special diet, talk to your doctor or a dietitian before making big changes.

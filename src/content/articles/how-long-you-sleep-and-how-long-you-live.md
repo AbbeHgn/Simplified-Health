@@ -1,10 +1,10 @@
 ---
-title: "How long you sleep is linked to how long you live, in both directions"
-summary: "Pooling 16 studies on 1.4 million people, researchers found that both short sleepers (under 6 to 7 hours) and long sleepers (over 8 to 9 hours) died earlier than people sleeping around 7 to 8 hours."
+title: "Both short and long sleep were linked to a higher risk of death in 1.4 million people"
+summary: "A review pooling 16 studies of nearly 1.4 million people found that both short sleepers and long sleepers had a higher risk of dying during follow-up than people with in-between sleep. The studies can't show that sleep length itself was the cause."
 topic: sleep
 date: "2026-12-01"
 evidence: moderate
-studyType: "Meta-analysis of 16 observational studies, 1.38 million people"
+studyType: "Meta-analysis of 16 observational studies (27 groups), 1.38 million people"
 source:
   title: "Sleep duration and all-cause mortality: a systematic review and meta-analysis of prospective studies"
   journal: "Sleep"
@@ -14,34 +14,59 @@ terms:
   - meta-analysis
   - observational-study
   - all-cause-mortality
+  - relative-vs-absolute-risk
   - confounder
 takeaways:
-  - "Short sleepers had about 12% higher risk of dying during the studies than people sleeping 7 to 8 hours."
-  - "Long sleepers had about 30% higher risk, but that's probably because illness makes people sleep more, not because sleep is harmful."
-  - "The sweet spot in the data was around 7 to 8 hours a night."
+  - "People who reported short sleep had about a 12% higher relative risk of dying during the studies than the comparison group."
+  - "People who reported long sleep had about a 30% higher relative risk of dying during the studies."
+  - "The abstract does not say how many hours counted as short, long or normal, so this study can't give you an ideal number of hours."
+  - "These are links seen in observational data, not proof that changing your sleep would change your risk."
+generated: true
+accuracyCheck:
+  date: "2026-12-07"
+  claims: 18
+corrections:
+  - date: "2026-12-07"
+    note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
 ---
 
 ## What they studied
 
-Researchers combined **16 large studies** that asked people how long they usually slept, then followed them for years, in some cases decades, and recorded who died. Altogether the studies covered about **1.38 million people** and more than 100,000 deaths.
+Researchers searched medical databases for studies that asked people how long they usually slept. The studies then followed those people over time and recorded deaths from any cause. To be included, a study had to follow people for more than 3 years.
 
-Each study compared "normal" sleepers (usually 7 to 8 hours) with short sleepers (typically under 6 or 7 hours) and long sleepers (typically over 8 or 9 hours).
+They found **16 studies**, which together held **27 separate groups** of people. In total there were **1,382,999 men and women** and **112,566 deaths**. Follow-up lasted from **4 to 25 years**.
+
+People reported their sleep on a questionnaire. Deaths were confirmed from death certificates. The researchers combined the results to compare short sleepers and long sleepers with a middle group. The abstract does not say how many hours each group slept.
 
 ## What they found
 
-A **U-shaped curve**. Compared with normal sleepers:
+Compared with the middle group:
 
-- **Short sleepers** were about **12% more likely** to die during follow-up
-- **Long sleepers** were about **30% more likely** to die during follow-up
+- **Short sleepers** had a **12% higher relative risk** of dying during follow-up (relative risk 1.12, likely range 1.06 to 1.18).
+- **Long sleepers** had a **30% higher relative risk** of dying during follow-up (relative risk 1.30, likely range 1.22 to 1.38).
 
-The pattern was similar for men and women and across countries.
+Both results were statistically significant, which means they were unlikely to be due to chance alone. The researchers found no sign that missing, unpublished studies had skewed the results.
+
+But the results **varied between studies** for both short and long sleep. For long sleep this variation was large.
+
+A note on the numbers: these are *relative* risks. A 12% higher risk means 12% more than the comparison group's own risk, not 12 extra deaths per 100 people. The abstract does not give the actual number of deaths in each group, so we can't say how big the difference is in real terms.
 
 ## How strong is this evidence?
 
-Moderate. The size is huge and the finding has been repeated many times since. But these are **observational** studies, with two big limitations.
+Moderate. This review is very large and covers many years of follow-up. It found no sign of publication bias. That gives some confidence that the links are real in these populations.
 
-First, people reported their own sleep, which is notoriously inaccurate. Second, and most important for the long-sleep finding: illness, depression and poor fitness all make people sleep more. So long sleep is very likely a *sign* of poor health rather than a cause of it. The short-sleep link is more plausible as a cause, since we know short sleep raises blood pressure, blood sugar and appetite in lab studies.
+There are important limits, though:
+
+- **Observational studies only.** They show a link, not cause and effect. Other factors, such as health, age or lifestyle, could explain part or all of the link. This review did not test why short or long sleep was linked to death.
+- **Self-reported sleep.** People estimated their own sleep on a questionnaire, rather than having it measured.
+- **Results varied between studies**, especially for long sleep. So the combined figures are averages over quite different results.
+- **Unclear definitions.** The abstract does not say what counted as short, long or normal sleep. These may have differed between studies.
+- **Abstract only.** We worked from the summary, not the full paper. So we can't report details such as the hour cut-offs, subgroup results or which factors each study adjusted for.
 
 ## What it means for you
 
-Don't aim for less than 7 hours on purpose, and if you consistently need far more than 9 hours and still feel tired, that's worth mentioning to a doctor, not because sleep is dangerous but because something else may be going on. For most adults, **7 to 8 hours** of actual sleep (not time in bed) is a good target, and this is one of the most consistent findings in all of health research.
+This review adds to the evidence that sleep length and health are connected. People at both ends, sleeping notably less or more than most, had a higher risk of dying over the following years.
+
+What it can't tell you is the best number of hours to sleep, because the abstract doesn't define the groups. It also can't tell you whether changing your sleep would change your risk. Something else may explain why short and long sleepers fared worse.
+
+A reasonable reading is that sleep is worth paying attention to as part of everyday health. If your sleep has changed a lot, or you're worried about how much you sleep, talking to a doctor is a sensible step. Don't read this study as proof that a set number of hours will help you live longer.

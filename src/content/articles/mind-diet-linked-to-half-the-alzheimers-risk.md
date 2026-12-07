@@ -1,47 +1,78 @@
 ---
-title: "The study that linked the MIND diet to half the Alzheimer's risk"
-summary: "Following 923 older adults for about four and a half years, researchers found those who ate most like the MIND diet developed Alzheimer's at roughly half the rate of those who ate least like it. Promising, but observational."
+title: "Eating closer to the MIND diet was linked to lower Alzheimer's rates in older adults"
+summary: "In 923 older adults followed for about 4.5 years, those whose diets most matched the MIND diet developed Alzheimer's at about half the rate of those whose diets matched it least. It shows a link, not proof that the diet caused it."
 topic: brain-foods
 date: "2026-11-25"
-evidence: moderate
-studyType: "Observational cohort study, 923 people, ~4.5 years"
+evidence: early
+studyType: "Observational cohort study, 923 people, about 4.5 years"
 source:
   title: "MIND diet associated with reduced incidence of Alzheimer's disease"
-  journal: "Alzheimer's & Dementia"
+  journal: "Alzheimer's & dementia : the journal of the Alzheimer's Association"
   year: 2015
   url: "https://pubmed.ncbi.nlm.nih.gov/25681666/"
 terms:
   - observational-study
   - cohort
   - confounder
-  - neurodegenerative
+  - relative-vs-absolute-risk
+  - mediterranean-diet
 takeaways:
-  - "People whose diets most resembled the MIND diet had about a 53% lower rate of Alzheimer's than those whose diets least resembled it."
-  - "Even moderate adherence was linked to about 35% lower risk."
-  - "This study can't prove the diet caused the difference. A later trial that tested it directly found no clear benefit over three years."
+  - "People whose diets most resembled the MIND diet had about a 53% lower rate of Alzheimer's than those whose diets resembled it least."
+  - "Even middling adherence to the MIND diet was linked to about a 35% lower rate."
+  - "For the Mediterranean and DASH diets, only the people who followed them most closely showed a lower rate."
+  - "This kind of study shows a link, not cause and effect, so the results need testing in trials."
+generated: true
+accuracyCheck:
+  date: "2026-12-07"
+  claims: 19
+corrections:
+  - date: "2026-12-07"
+    note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
 ---
 
 ## What they studied
 
-This is the study that made the MIND diet famous. Researchers in Chicago followed **923 adults aged 58 to 98** who were part of a long-running ageing project. Each person filled in detailed food questionnaires, and the team scored how closely their diet matched the MIND pattern (lots of leafy greens, berries, nuts, beans, whole grains, fish, olive oil; little butter, cheese, red meat, fried food and pastries).
+Researchers followed **923 adults aged 58 to 98** for an average of **4.5 years**. They wanted to see who went on to develop Alzheimer's disease, the most common type of dementia.
 
-They then watched who developed Alzheimer's disease over an average of **4.5 years**.
+At the start, each person filled in a food questionnaire about how often they ate different foods. The team used the answers to score how closely each person's eating matched three eating patterns:
+
+- the **MIND diet**, which mixes ideas from the other two
+- the **Mediterranean diet**
+- the **DASH diet**, an eating pattern first designed to help lower blood pressure
+
+For each diet, people were split into three equal groups (thirds), from lowest to highest score. The researchers then compared Alzheimer's rates between the groups.
 
 ## What they found
 
-Compared with people in the lowest third for MIND-diet adherence:
+After adjusting for other factors, compared with people in the lowest third for each diet:
 
-- People in the **highest third** developed Alzheimer's at about **53% lower** rate
-- People in the **middle third** at about **35% lower** rate
+- **MIND diet, highest third:** about **53% lower** rate of Alzheimer's
+- **MIND diet, middle third:** about **35% lower** rate
+- **Mediterranean diet, highest third:** about **54% lower** rate
+- **DASH diet, highest third:** about **39% lower** rate
 
-That middle result was the surprising part: you didn't need to follow the diet perfectly to see a link.
+For the Mediterranean and DASH diets, only the highest third showed a clear link. The MIND diet was the only one where the middle group also had a lower rate. So for MIND, a link appeared even when people did not follow it very closely.
+
+These are **relative** differences. They compare one group with another. They do not tell you how many people in each group actually got Alzheimer's. The abstract does not give those **absolute** numbers, so we can't say how big the real-world difference is for any one person.
 
 ## How strong is this evidence?
 
-Moderate. It's a well-designed **cohort study** with careful diagnosis of Alzheimer's, and the pattern made biological sense. But it's observational. People who eat lots of berries and leafy greens differ from those who don't in income, education, exercise and many other ways, and no amount of statistical adjustment can fully remove those **confounders**.
+Early. This is a single **observational** study of 923 people. That means the researchers watched what people already ate. They did not ask anyone to change their diet.
 
-Importantly, when the diet was finally tested in a randomised trial (published in 2023, summarised [here](/articles/mind-diet-trial-found-no-extra-brain-benefit)), it did not beat a control diet over three years. That's a good example of why observational findings need confirming.
+This matters. People who eat in a certain way often differ in other ways too, such as income, education, exercise or general health. These other factors are called **confounders**. The researchers adjusted for some factors, but the abstract does not say which ones, and adjustment can never remove every confounder.
+
+Other limits:
+
+- Diet was measured with a questionnaire. People don't always remember or report their eating accurately.
+- The follow-up was fairly short, about 4.5 years, for a disease that develops slowly.
+- The ranges of uncertainty around the results were wide. For example, the middle MIND group's result was close to showing no difference at all.
+- The study only looked at older adults, so it may not apply to younger people.
+- We worked from the short abstract only. It does not describe who the participants were, where they lived, or how Alzheimer's was diagnosed, so we can't judge those details.
 
 ## What it means for you
 
-The MIND diet is still a sensible, pleasant way to eat, and it's good for your heart. Just hold the brain claims loosely. The honest summary of the evidence today is: eating this way *might* help your brain, probably doesn't hurt, and definitely isn't a guarantee.
+This study found that older adults whose eating most matched the MIND, Mediterranean or DASH patterns had lower rates of Alzheimer's over a few years. For the MIND diet, a link showed up even with moderate adherence.
+
+That is interesting, but it does not prove that changing your diet will protect your brain. A study like this can only show a link. Only trials that ask people to change how they eat can test whether the diet itself makes the difference.
+
+If you already enjoy eating along these lines, this study gives no reason to stop. But treat the brain claims as a possibility, not a promise. If you are worried about your memory, talk to a doctor.

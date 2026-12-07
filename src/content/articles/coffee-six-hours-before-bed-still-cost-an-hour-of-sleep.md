@@ -1,47 +1,76 @@
 ---
-title: "Coffee six hours before bed still cost people an hour of sleep"
-summary: "In a small lab study, a strong dose of caffeine taken as early as six hours before bedtime cut measured sleep by more than an hour, and people mostly didn't notice."
+title: "Caffeine taken six hours before bed still disrupted sleep in a home study"
+summary: "A 400 mg dose of caffeine disturbed sleep compared with a dummy dose, whether it was taken at bedtime, 3 hours before or 6 hours before. Even at 6 hours, total sleep time went down."
 topic: sleep
 date: "2026-11-27"
 evidence: early
-studyType: "Small randomised crossover trial, 12 people"
+studyType: "Placebo-controlled study of caffeine timing, sleep measured at home"
 source:
   title: "Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed"
-  journal: "Journal of Clinical Sleep Medicine"
+  journal: "Journal of clinical sleep medicine : JCSM : official publication of the American Academy of Sleep Medicine"
   year: 2013
   url: "https://pubmed.ncbi.nlm.nih.gov/24235903/"
 terms:
-  - randomised-controlled-trial
   - placebo
-  - double-blind
+  - statistically-significant
   - sample-size
-  - sleep-efficiency
 takeaways:
-  - "400 mg of caffeine (roughly two to three cups of coffee) taken 6 hours before bed reduced total sleep by over an hour on a sleep monitor."
-  - "At 6 hours before bed, people didn't report feeling that their sleep was worse. The monitor disagreed."
-  - "Only 12 people were studied, so treat this as a strong hint, not a rule. But the hint is: stop caffeine earlier than you think."
+  - "A 400 mg dose of caffeine disturbed sleep even when taken 6 hours before bed."
+  - "Caffeine at bedtime and 3 hours before bed also disturbed sleep compared with a dummy dose."
+  - "The researchers say this supports the common advice to avoid a lot of caffeine for at least 6 hours before bed."
+  - "This was a single study, and only one fairly large dose was tested, so it does not tell us about smaller amounts."
+generated: true
+accuracyCheck:
+  date: "2026-12-07"
+  claims: 15
+corrections:
+  - date: "2026-12-07"
+    note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
 ---
 
 ## What they studied
 
-Twelve healthy adults who normally slept well took part over several weeks. On different nights they took a **400 mg caffeine pill** (about the amount in two to three cups of brewed coffee) either **right at bedtime, 3 hours before, or 6 hours before**. On other nights they took an identical-looking **placebo**. Neither they nor the researchers knew which was which until the end (**double-blind**).
+Common sleep advice says to avoid caffeine late in the day. But the researchers point out that few studies had tested this in people's own homes, or compared different times of day.
 
-Sleep was tracked two ways: with a home sleep monitor that records actual sleep, and with a diary where people rated their own sleep.
+In this study, people took a fixed dose of **400 mg of caffeine**, which the researchers describe as a moderate dose. It was given at one of three times:
+
+- right at their usual bedtime
+- 3 hours before bedtime
+- 6 hours before bedtime
+
+These were compared with a **placebo**, a dummy dose with no caffeine.
+
+Sleep was measured in two ways at home: people reported their own sleep, and a portable sleep monitor (a small device that has been checked against standard sleep tests) recorded their sleep.
+
+We only had the short summary of the paper, not the full report. That summary does not say how many people took part, who they were, or how long the study lasted.
 
 ## What they found
 
-Caffeine disrupted sleep at every timing, including 6 hours before bed:
+- Caffeine disturbed sleep at **all three times**: at bedtime, 3 hours before and 6 hours before.
+- Each of these effects was **statistically significant** compared with the placebo. This means the differences were unlikely to be due to chance alone.
+- Even when caffeine was taken **6 hours before bed**, total sleep time went down. The researchers judged the size of this drop to be important.
 
-- Measured **total sleep time dropped by more than an hour** when caffeine was taken 6 hours before bed, compared with placebo.
-- Caffeine at 0 and 3 hours before bed was worse still.
-- People **noticed** the harm from caffeine taken at bedtime and 3 hours before, but at **6 hours before they mostly reported sleeping fine**, even though the monitor showed they hadn't.
-
-That last point is the useful one: your own sense of how caffeine affects you may be wrong.
+The summary does not give the actual number of minutes of sleep lost. It also does not say whether one timing was worse than another.
 
 ## How strong is this evidence?
 
-Early. The design is excellent (randomised, placebo-controlled, double-blind, each person compared with themselves), but **12 people** is a very small **sample size**, and 400 mg is a hefty single dose. People vary a lot in how fast they clear caffeine, depending on genes, age, smoking and some medications. So your personal cut-off could be earlier or later.
+Early. This is a single study, and we could only read its short summary, not the full paper. That limits what we can say.
+
+**Strengths:**
+- It compared caffeine with a placebo, which helps show the caffeine itself caused the effect.
+- Sleep was measured in people's own homes, which is closer to real life than a sleep lab.
+- It used both people's own reports and a sleep monitor.
+
+**Limits:**
+- The summary does not give the **sample size** (how many people took part) or describe who they were, so we cannot judge who the results apply to.
+- The summary does not give the size of the sleep loss in numbers.
+- Only one dose, 400 mg, was tested. We cannot tell from this study what smaller amounts would do.
+- Caffeine was not tested at times earlier than 6 hours before bed, so we don't know where the effect stops.
 
 ## What it means for you
 
-If you want to protect your sleep, a safe rule from this study is **no caffeine within 6 hours of bedtime**, and some researchers now suggest 8 or more. If you go to bed at 11 pm, that means your last coffee, strong tea, energy drink or pre-workout should be by about 3 to 5 pm. Don't trust the feeling that it "doesn't affect you"; the participants here felt the same way.
+This study backs up a familiar piece of sleep advice: avoid a large amount of caffeine for **at least 6 hours** before bed. For example, if you usually go to bed at 11 pm, that would mean having your last big dose of caffeine by about 5 pm.
+
+It is worth knowing that caffeine taken in the late afternoon may still affect your sleep at night, even though it feels like a long time ago.
+
+Keep in mind what this study can't tell you. It tested one fairly large dose of caffeine, so it does not show how smaller amounts affect sleep. It also did not test times earlier than 6 hours before bed. If you are struggling with sleep, looking at when you have caffeine is a simple thing to try, and a doctor can help if problems continue.

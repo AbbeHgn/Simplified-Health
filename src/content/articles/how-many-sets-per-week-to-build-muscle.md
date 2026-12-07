@@ -1,50 +1,66 @@
 ---
-title: "How many sets a week does it take to build muscle?"
-summary: "Pooling 15 studies, researchers found that more weekly sets meant more muscle growth, and that 10 or more hard sets per muscle per week roughly doubled the gains of doing fewer than 5."
+title: "More weekly sets per muscle linked to more muscle growth, pooled data from 15 studies suggest"
+summary: "Combining 15 studies, researchers found that doing more sets per muscle each week went along with more muscle growth. Each extra weekly set added a small amount, and higher-volume groups grew a bit more than lower-volume ones."
 topic: muscle-growth
 date: "2026-12-05"
-evidence: strong
-studyType: "Systematic review and meta-analysis of 15 studies"
+evidence: moderate
+studyType: "Systematic review and meta-analysis of 15 studies (34 training groups)"
 source:
   title: "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis"
-  journal: "Journal of Sports Sciences"
+  journal: "Journal of sports sciences"
   year: 2017
   url: "https://pubmed.ncbi.nlm.nih.gov/27433992/"
 terms:
   - meta-analysis
+  - dose-response
   - training-volume
   - hypertrophy
-  - dose-response
+  - effect-size
 takeaways:
-  - "More weekly sets per muscle led to more muscle growth, in a fairly steady line."
-  - "Doing 10 or more sets per muscle per week gave about twice the growth of doing fewer than 5."
-  - "You don't need to do it all in one session. Spreading sets over the week counts the same."
+  - "Across 15 studies, more weekly sets per muscle went along with more muscle growth."
+  - "Each extra weekly set was linked to only a small extra gain, about 0.37% more growth."
+  - "Within studies, higher-volume groups gained about 3.9% more than lower-volume groups."
+  - "The study cannot tell us how many sets is best, or where the benefit stops."
+generated: true
+accuracyCheck:
+  date: "2026-12-07"
+  claims: 11
+corrections:
+  - date: "2026-12-07"
+    note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
 ---
 
 ## What they studied
 
-Researchers gathered every good study they could find that compared **how many sets** people did for a muscle each week with **how much that muscle grew**. They found 15 studies that fit, then combined the results to look for a pattern.
+The researchers searched for published studies on resistance training, such as lifting weights, and looked at how many **sets** people did for a muscle each week. They then checked how much that muscle grew.
 
-"Sets" here means hard sets of an exercise, taken close to the point where you couldn't do another clean rep. "Growth" was measured directly, using scans or ultrasound, not guessed from strength.
+They found 15 studies that fit, with 34 separate training groups in total. They combined the results with a statistical method called meta-regression, which looks for a pattern across many groups at once.
+
+They looked at weekly sets in three ways: as a simple number, as "lower" versus "higher" volume within each study, and in three bands (fewer than 5, 5 to 9, and 10 or more sets per muscle per week).
 
 ## What they found
 
-There was a clear **dose-response** pattern: each extra set per week added, on average, about 0.4% more muscle size over the course of a study. That sounds tiny, but it adds up.
+Overall, more weekly sets went along with more muscle growth. This is called a **dose-response** pattern: more of something, more of the effect.
 
-Grouped roughly:
-
-- **Fewer than 5 sets per muscle per week:** about 5.4% growth
-- **5 to 9 sets:** about 6.6% growth
-- **10 or more sets:** about 9.8% growth
-
-So moving from a low volume to a higher one roughly doubled the result.
+- **Each extra set per week:** linked to a small rise in growth, about 0.37% more gain in muscle size. In terms of effect size (a standard way of measuring how big a change is), this was 0.023 per set. This result was statistically significant, meaning it was unlikely to be due to chance.
+- **Higher versus lower volume within the same study:** the higher-volume groups gained about 3.9% more than the lower-volume groups (effect size difference 0.241). This was also statistically significant.
+- **Three bands (under 5, 5 to 9, and 10 or more sets):** there was only a hint of a difference between bands. It was not statistically significant, so we can't be sure it is real.
 
 ## How strong is this evidence?
 
-Strong, with a caveat. A meta-analysis of 15 studies is far more reliable than any single study, and the pattern was consistent. But most participants were young, and most studies only ran for 6 to 12 weeks. Nobody has tested whether the line keeps rising forever. Other research suggests it flattens out, and that very high volumes mostly add fatigue, not muscle.
+Moderate. Combining 15 studies is more reliable than looking at one study alone, and two of the three ways of analysing the data pointed the same way.
+
+But there are limits:
+
+- 15 studies is a modest number, and the summary does not suggest they were large.
+- The comparison of the three set bands was only a weak trend, not a clear result.
+- We only had the short summary of the paper, not the full text. So we don't know who took part, how long the studies lasted, how hard the sets were, or how muscle size was measured.
+- The study can show that more sets went with more growth in the range tested. It cannot tell us the best number of sets, or whether gains keep rising at very high volumes.
 
 ## What it means for you
 
-If you've been doing one or two sets of an exercise and wondering why not much is changing, this is probably why. Aim for around **10 hard sets per muscle group per week** as a solid starting point. You can split that however suits your schedule: two sessions of 5 sets, or three of 3 to 4.
+If your goal is to build muscle, this study suggests that the total number of sets you do for a muscle each week matters. More sets were linked to more growth, though each extra set added only a little.
 
-If you're new to training, start lower and build up over a few months. Soreness and tiredness are a sign to add volume slowly, not all at once.
+It does not give a magic number. The comparison between under 5, 5 to 9, and 10 or more sets was not clear enough to recommend a specific target. It also says nothing about how to spread sets across the week, how hard each set should be, or who these results apply to.
+
+A reasonable reading is that training volume is one useful thing to think about when planning your workouts, alongside how you feel and recover. If you have a health condition or are new to exercise, it is sensible to check with a qualified professional before making big changes.

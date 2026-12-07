@@ -1,43 +1,64 @@
 ---
-title: "One night without sleep slowed muscle building by nearly a fifth"
-summary: "In a small lab study, young adults who stayed awake all night built muscle protein about 18% slower the next day, with stress hormones up and testosterone down."
+title: "One sleepless night slowed muscle protein building by about 18% the next day"
+summary: "In a small study of 13 young adults, staying awake all night led to muscle protein being built about 18% more slowly the next afternoon than after a normal night's sleep."
 topic: muscle-growth
 date: "2026-11-28"
 evidence: early
-studyType: "Small crossover trial, 13 people"
+studyType: "Randomised crossover trial, 13 people, one night per condition"
 source:
   title: "The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment"
-  journal: "Physiological Reports"
+  journal: "Physiological reports"
   year: 2021
   url: "https://pubmed.ncbi.nlm.nih.gov/33400856/"
 terms:
   - muscle-protein-synthesis
-  - sample-size
+  - cortisol
   - randomised-controlled-trial
+  - sample-size
+  - statistically-significant
 takeaways:
-  - "Skipping a whole night of sleep cut the rate of muscle protein building by about 18% the next day."
-  - "Cortisol (a stress hormone) went up and testosterone went down after the sleepless night."
-  - "Small study, one night only. It shows sleep matters for muscle; it doesn't tell you what a slightly short night does."
+  - "After a full night without sleep, muscle protein was built about 18% more slowly the next afternoon."
+  - "Across the day, cortisol (a stress hormone) was higher and testosterone was lower, though the testosterone change was less certain and seemed mainly in men."
+  - "This was a small study of one night of total sleep loss with no exercise, so it can't tell us about shorter nights, training or how long the effect lasts."
+generated: true
+accuracyCheck:
+  date: "2026-12-07"
+  claims: 28
+corrections:
+  - date: "2026-12-07"
+    note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
 ---
 
 ## What they studied
 
-Thirteen healthy young adults came into a lab twice. One time they slept normally for a night; the other time they stayed awake for the full night under supervision. The order was mixed up so that it wouldn't skew the results.
+Thirteen healthy young adults aged 18 to 35 (seven men and six women) took part twice, at least four weeks apart. Once, they slept normally at home from 22:00 to 07:00 and were then taken to the lab in the morning. The other time, they stayed awake all night in the lab, watched by researchers. The order was decided at random.
 
-The next day, the researchers measured **muscle protein synthesis**, the rate at which the body builds new muscle protein, using a tracer technique and small muscle samples. They also measured hormones in the blood.
+They did no hard exercise in the two days before each test. On the test day everyone ate the same breakfast and lunch, each with about 20 g of protein. The researchers then measured **muscle protein synthesis** (how fast the body builds new muscle protein) between 13:00 and 15:00, using a tracer and two small samples from the thigh muscle. They also took blood every hour to measure hormones, and checked genes linked to muscle breakdown.
 
 ## What they found
 
-After the sleepless night, muscle protein synthesis was **about 18% lower** than after a normal night.
-
-Hormones moved in an unhelpful direction too: **cortisol was about 21% higher** and **testosterone about 24% lower**. Cortisol tends to break tissue down; testosterone helps build it.
-
-In short: one night without sleep put the body in a worse state for building muscle.
+- Muscle protein synthesis was **about 18% lower** after the sleepless night (0.059% per hour, compared with 0.072% per hour after normal sleep).
+- **Cortisol**, a stress hormone that can encourage tissue breakdown, was **about 21% higher** in total between 10:00 and 16:00. But first thing in the morning (07:00), cortisol was actually lower after the sleepless night, because the usual rise on waking didn't happen.
+- **Testosterone**, a hormone that helps build muscle, was **about 24% lower** in total across the day. However, a second test of how it changed over time did not reach the usual level of statistical certainty, and the drop seemed to happen mainly in the men.
+- All the men built muscle protein more slowly after the sleepless night, but not all the women did. The study was too small to test whether men and women truly differ.
+- There was no difference in genes linked to muscle breakdown, and no change in insulin or IGF-1 (another growth-related hormone).
 
 ## How strong is this evidence?
 
-Early. The design was good (each person acted as their own control), but with only 13 people and a single night of total sleep loss, it's a proof of concept rather than a guide to everyday life. We don't know from this what six hours instead of eight does over a month, which is the question most of us actually have.
+Early. The design has real strengths: the order was random, and each person was compared with themselves. The authors declared no conflicts of interest.
+
+But there are important limits:
+- Only 13 people, all young and healthy.
+- It tested one night of **total** sleep loss, not the shorter nights most people have.
+- Normal sleep happened at home, while the sleepless night was in the lab, so the settings were different. People could also eat low-protein snacks such as fruit during the night awake.
+- Participants were sleeping a bit less than usual in the week before both tests.
+- It measured muscle building over just two hours on one day. It did not measure muscle size, strength, exercise, or how quickly things return to normal.
+- The main result was only just past the usual cut-off for statistical significance, using a one-directional test.
 
 ## What it means for you
 
-Don't panic about one bad night; the effect is temporary. But if you train hard and consistently sleep short, this study suggests you're leaving gains on the table. Treat sleep as part of the programme, not an optional extra. If you have to choose between a late-night session and getting to bed, this research leans towards bed.
+This study adds an early clue about why poor sleep is linked with weaker muscles in larger population studies: after a night with no sleep, the body seemed less able to use the protein in a meal to build muscle.
+
+It does not tell us what happens after a slightly short night, after several weeks of short sleep, or in people who are training. It also doesn't tell us how long the effect lasts. So it's best not to read too much into it.
+
+What you can reasonably take from it is that sleep is one of the everyday things, alongside food and activity, that may play a part in keeping muscles healthy. Larger and longer studies are needed before anyone can say how much sleep loss matters for muscle in real life.
