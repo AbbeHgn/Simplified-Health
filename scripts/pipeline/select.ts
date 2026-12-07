@@ -52,12 +52,20 @@ export function articleCountsByTopic(): Record<string, number> {
 }
 
 const EXCLUDE_PATTERNS = [
-  /\b(mice|mouse|murine|rats?|rodents?|zebrafish|drosophila|in vitro|cell line|porcine|canine)\b/i,
+  /\b(mice|mouse|murine|rats?|rodents?|zebrafish|drosophila|in vitro|cell line|porcine|canine|pre-?clinical)\b/i,
   /\bprotocol\b/i,
   /\bcase report\b/i,
   /\bcorrigendum|erratum|retract/i,
   /\beditorial\b|\bcommentary\b|\bletter to the editor\b/i,
 ];
+
+/** Clinical framing in the title: strong sign it isn't everyday-health reading. */
+const CLINICAL_TITLE =
+  /\b(patients?|surgery|surgical|post-?operative|rehabilitation|cancer|chemotherapy|tumou?r|stroke|infarction|PCI|resynchroni[sz]ation|heart failure|transplant|dialysis|ICU|multiple sclerosis|parkinson|schizophrenia|bipolar|epilepsy|autism|apn(o)?ea|pharmacolog\w*|drug|gene|genom\w*|genetic|biomarkers?|machine learning|deep learning|artificial intelligence|prediction|children|adolescents?|pregnan\w*|infants?|neonatal|injur\w*|fracture|pain|osteoarthritis|wound)\b/i;
+
+/** Everyday-health framing in the title: food, movement, sleep, supplements. */
+const LIFESTYLE_TITLE =
+  /\b(diet\w*|nutrition\w*|foods?|eating|intake|exercise|training|physical activity|walking|running|sleep\w*|protein|supplement\w*|creatine|caffeine|coffee|fasting|meals?|vegetables?|fruits?|fib(re|er)|olive oil|nuts|mediterranean|plant-based|omega-3|vitamin\w*|magnesium|steps|napping|insomnia|circadian)\b/i;
 
 export function scoreCandidate(c: Candidate): { score: number; reasons: string[] } {
   const reasons: string[] = [];
@@ -66,6 +74,16 @@ export function scoreCandidate(c: Candidate): { score: number; reasons: string[]
 
   for (const re of EXCLUDE_PATTERNS) {
     if (re.test(haystack)) return { score: -100, reasons: [`excluded: matches ${re}`] };
+  }
+  if (CLINICAL_TITLE.test(c.title)) {
+    return { score: -100, reasons: ["excluded: clinical title"] };
+  }
+  if (LIFESTYLE_TITLE.test(c.title)) {
+    score += 2;
+    reasons.push("everyday-health focus");
+  } else {
+    score -= 2;
+    reasons.push("no food/exercise/sleep word in title");
   }
 
   if (c.pubTypes.some((t) => /meta-analysis/i.test(t))) {

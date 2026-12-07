@@ -4,16 +4,56 @@ import type { TopicSlug } from "../../src/content/topics";
  * Search queries per topic, in Europe PMC syntax.
  * Europe PMC indexes PubMed/MEDLINE plus open-access full text, so one source
  * covers PubMed, BJSM, EJAP, Muscles (MDPI) and JMRCM.
+ *
+ * Searching TITLE keeps results on-topic: a paper about resistance training
+ * says so in its title. Broad abstract matches pulled in clinical papers.
  */
+const t = (terms: string[]) => "(" + terms.map((x) => `TITLE:"${x}"`).join(" OR ") + ")";
+
+/** Everyday-health framing: at least one of these must appear in the title. */
+const lifestyle = t([
+  "diet", "dietary", "nutrition", "nutritional", "food", "foods", "eating", "intake",
+  "exercise", "training", "physical activity", "walking", "running", "cycling",
+  "sleep", "protein", "supplement", "supplementation", "creatine", "caffeine", "coffee",
+  "fasting", "meal", "vegetables", "fruit", "fibre", "fiber", "olive oil", "nuts",
+  "Mediterranean", "plant-based", "omega-3", "vitamin", "magnesium", "steps",
+]);
+
+/** Clinical or off-topic framing we don't want, even if the topic words match. */
+const clinical = t([
+  "patients", "surgery", "surgical", "postoperative", "perioperative", "rehabilitation",
+  "cancer", "chemotherapy", "tumor", "tumour", "stroke", "infarction", "PCI",
+  "resynchronization", "heart failure", "transplant", "dialysis", "ICU", "intensive care",
+  "multiple sclerosis", "Parkinson", "schizophrenia", "bipolar", "epilepsy", "autism",
+  "apnea", "apnoea", "pharmacological", "drug", "gene", "genome", "genetic", "biomarker",
+  "machine learning", "deep learning", "artificial intelligence", "prediction model",
+  "pre-clinical", "preclinical", "animal", "rat", "rats", "mice", "mouse",
+  "children", "adolescents", "pregnancy", "pregnant", "infant", "neonatal",
+  "injury", "fracture", "pain", "osteoarthritis", "diabetic foot", "wound",
+]);
+
 export const topicQueries: Record<TopicSlug, string> = {
   "muscle-growth":
-    '("muscle hypertrophy" OR "muscle mass" OR "resistance training" OR "strength training" OR "muscle protein synthesis" OR sarcopenia)',
+    t([
+      "resistance training", "strength training", "resistance exercise", "muscle hypertrophy",
+      "hypertrophy", "muscle mass", "lean mass", "muscle strength", "muscle protein synthesis",
+      "sarcopenia", "creatine", "protein intake", "protein supplementation",
+    ]) + ` NOT ${clinical}`,
   "heart-health":
-    '(("cardiovascular disease" OR "coronary heart disease" OR "blood pressure" OR hypertension OR cholesterol OR "heart failure") AND (diet OR dietary OR nutrition OR food OR exercise OR "physical activity"))',
+    t([
+      "cardiovascular", "cardiometabolic", "blood pressure", "hypertension", "cholesterol",
+      "LDL", "heart health", "coronary", "cardiovascular mortality", "all-cause mortality",
+    ]) + ` AND ${lifestyle} NOT ${clinical}`,
   "brain-foods":
-    '((cognition OR "cognitive decline" OR "cognitive function" OR dementia OR memory OR "brain health") AND (diet OR dietary OR nutrition OR food OR nutrient OR supplement))',
+    t([
+      "cognition", "cognitive", "cognitive decline", "cognitive function", "dementia",
+      "Alzheimer", "memory", "brain health", "brain", "mood", "depression",
+    ]) + ` AND ${lifestyle} NOT ${clinical}`,
   sleep:
-    '(("sleep duration" OR "sleep quality" OR insomnia OR "sleep deprivation" OR "sleep restriction" OR "circadian") AND (health OR exercise OR diet OR caffeine OR performance OR recovery))',
+    t([
+      "sleep", "sleep duration", "sleep quality", "insomnia", "sleep deprivation",
+      "sleep restriction", "circadian", "napping", "chronotype", "shift work",
+    ]) + ` NOT ${clinical}`,
 };
 
 /** Journals we especially trust for these topics. A small bonus in ranking. */
