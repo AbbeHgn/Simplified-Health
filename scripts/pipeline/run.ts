@@ -82,8 +82,14 @@ async function main() {
       published++;
       console.log(`  published: /articles/${slug} (${out.evidence})`);
     } catch (err) {
-      console.error(`  failed: ${(err as Error).message}`);
-      seen[c.pmid] = { status: "failed", date: today, reason: (err as Error).message, title: c.title };
+      if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
+        // The key is wrong or the account has no credit. Nothing we do per paper will help,
+        // and we must not mark papers as used, so stop the whole run here.
+        saveSeen(seen);
+        throw new Error(`Anthropic rejected the API key (${err.status}). Check the ANTHROPIC_API_KEY secret.`);
+      }
+      // Any other failure (network, rate limit, parse) is transient: log it and try the paper again another day.
+      console.error(`  failed, will retry another day: ${(err as Error).message}`);
     }
   }
 
