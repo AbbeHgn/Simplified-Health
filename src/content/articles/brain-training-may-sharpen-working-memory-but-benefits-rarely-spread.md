@@ -24,7 +24,7 @@ takeaways:
 generated: true
 corrections:
   - date: "2026-12-07"
-    note: "After our accuracy check we changed three points: a sentence saying brain training is unlikely to do harm was removed because the review did not look at harms, general advice is now marked as not coming from the study, and one finding is worded more exactly."
+    note: "After our accuracy check we changed three points: a sentence saying brain training is unlikely to do harm was removed because the review did not look at harms, general advice is now marked as not coming from the study, and two sentences are worded more exactly."
 ---
 
 ## What they studied
@@ -63,4 +63,4 @@ If you enjoy brain-training tasks, they may make you better at those tasks, and 
 
 Be careful with products or apps that promise sharper thinking in everyday life or protection against memory loss. This review does not support those bigger claims yet.
 
-The review did not look at side effects or harms, and it did not compare brain training with other ways of keeping your mind active, so it cannot tell you whether your time is better spent elsewhere. As general advice that does not come from this study: if you are worried about your memory, talk to a doctor rather than rely on brain-training games.
+The review did not look at side effects or harms, and it cannot tell you whether other activities would do more for your thinking than brain training. As general advice that does not come from this study: if you are worried about your memory, talk to a doctor rather than rely on brain-training games.
