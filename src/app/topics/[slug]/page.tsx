@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { topics, getTopic } from "@/content/topics";
+import { getArticlesByTopic } from "@/lib/articles";
+import ArticleCard from "@/components/ArticleCard";
+
+export function generateStaticParams() {
+  return topics.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/topics/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const topic = getTopic(slug);
+  if (!topic) return {};
+  return { title: topic.name, description: topic.description };
+}
+
+export default async function TopicPage({ params }: PageProps<"/topics/[slug]">) {
+  const { slug } = await params;
+  const topic = getTopic(slug);
+  if (!topic) notFound();
+  const articles = getArticlesByTopic(topic.slug);
+
+  return (
+    <div className="mx-auto max-w-5xl px-5">
+      <section className={`mt-8 rounded-3xl ${topic.tint} px-8 py-12 md:px-12`}>
+        <div className="text-4xl mb-4" aria-hidden>
+          {topic.emoji}
+        </div>
+        <h1 className="text-4xl mb-3">{topic.name}</h1>
+        <p className="text-xl text-ink-soft max-w-2xl">{topic.description}</p>
+      </section>
+
+      <section className="py-12">
+        <h2 className="text-2xl mb-6">
+          {articles.length} {articles.length === 1 ? "summary" : "summaries"}
+        </h2>
+        {articles.length === 0 ? (
+          <p className="text-ink-soft">Nothing here yet. New summaries arrive as research is published.</p>
+        ) : (
+          <div className="grid gap-5 md:grid-cols-2">
+            {articles.map((a) => (
+              <ArticleCard key={a.slug} article={a} showTopic={false} />
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
