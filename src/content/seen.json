@@ -1,0 +1,44 @@
+{
+  "42578477": {
+    "status": "failed",
+    "date": "2026-12-07",
+    "reason": "401 invalid x-api-key (request_id: req_011ChnTJLUWegGTMSpvgN4y5, path: /v1/messages, type: authentication_error)",
+    "title": "A systematic review and meta-analysis of the effects of high-intensity, impact, and strength training on bone mineral density in premenopausal and postmenopausal women"
+  },
+  "42831295": {
+    "status": "failed",
+    "date": "2026-12-07",
+    "reason": "401 invalid x-api-key (request_id: req_011ChnTQXbfivsYF5NBz1nHb, path: /v1/messages, type: authentication_error)",
+    "title": "Cost-Consequence Analysis of a Dementia Specialist Training Program for Home Care Workers: Results From a Stepped-Wedge Cluster-Randomised Controlled Trial"
+  },
+  "43077153": {
+    "status": "failed",
+    "date": "2026-12-07",
+    "reason": "401 invalid x-api-key (request_id: req_011ChnTP7JPQBv9dhnE3Gvh4, path: /v1/messages, type: authentication_error)",
+    "title": "Cognitive and neural outcomes of executive function training in healthy adults: a systematic review"
+  },
+  "43095819": {
+    "status": "failed",
+    "date": "2026-12-07",
+    "reason": "401 invalid x-api-key (request_id: req_011ChnTQX6thctBp35vcaiav, path: /v1/messages, type: authentication_error)",
+    "title": "Resistance Training to Failure Improves Strength and Performance in Frail Older Adults Regardless of Intensity"
+  },
+  "43097236": {
+    "status": "failed",
+    "date": "2026-12-07",
+    "reason": "401 invalid x-api-key (request_id: req_011ChnTJL3TtM6b4G8SyW3yc, path: /v1/messages, type: authentication_error)",
+    "title": "Sleep in progressive supranuclear palsy: a systematic review and meta-analysis of polysomnographic findings"
+  },
+  "43109527": {
+    "status": "failed",
+    "date": "2026-12-07",
+    "reason": "401 invalid x-api-key (request_id: req_011ChnTJKWU6JumXevAK5mfK, path: /v1/messages, type: authentication_error)",
+    "title": "Nutritional Modification of Air Pollution Effects on Cardiometabolic and Cognitive Health: A Systematic Review"
+  },
+  "43129731": {
+    "status": "failed",
+    "date": "2026-12-07",
+    "reason": "401 invalid x-api-key (request_id: req_011ChnTQXyVCuuubcgecBCRV, path: /v1/messages, type: authentication_error)",
+    "title": "Morphological and Functional Adaptations of the Triceps Surae Complex to Eccentric Quasi-Isometric versus Eccentric Resistance Exercise in Healthy, Regularly Trained Adults: A Randomised Controlled Trial"
+  }
+}
