@@ -1,5 +1,5 @@
 import type { TopicSlug } from "../../src/content/topics";
-import { lookbackDays, topicQueries, wantedPubTypes } from "./config";
+import { lookbackDays, lookbackDaysByTopic, topicQueries, wantedPubTypes } from "./config";
 
 export type Candidate = {
   topic: TopicSlug;
@@ -57,7 +57,8 @@ async function getJson<T>(url: string): Promise<T> {
  */
 export async function searchTopic(topic: TopicSlug, pageSize = 25): Promise<Candidate[]> {
   const to = new Date();
-  const from = new Date(to.getTime() - lookbackDays * 24 * 60 * 60 * 1000);
+  const days = lookbackDaysByTopic[topic] ?? lookbackDays;
+  const from = new Date(to.getTime() - days * 24 * 60 * 60 * 1000);
   const pubTypeClause = wantedPubTypes.map((t) => `PUB_TYPE:"${t}"`).join(" OR ");
   const query = [
     topicQueries[topic],

@@ -31,6 +31,10 @@ const clinical = t([
   "pre-clinical", "preclinical", "animal", "rat", "rats", "mice", "mouse",
   "children", "adolescents", "pregnancy", "pregnant", "infant", "neonatal",
   "injury", "fracture", "pain", "osteoarthritis", "diabetic foot", "wound",
+  // Research about managing a specific illness rather than everyday health.
+  "diabetes mellitus", "type 2 diabetes", "type 1 diabetes", "liver disease", "steatotic",
+  "kidney disease", "lung disease", "pulmonary", "COPD", "asthma", "HIV", "arthritis",
+  "fibromyalgia", "herniation", "polycystic", "depressive disorder", "PTSD",
 ]);
 
 export const topicQueries: Record<TopicSlug, string> = {
@@ -61,8 +65,9 @@ export const topicQueries: Record<TopicSlug, string> = {
   longevity:
     t([
       "all-cause mortality", "mortality", "longevity", "life expectancy", "lifespan", "healthspan",
-      "healthy ageing", "healthy aging", "cardiorespiratory fitness", "grip strength",
-      "gait speed", "frailty", "biological age",
+      "healthy ageing", "healthy aging", "ageing", "aging", "older adults", "older people",
+      "cardiorespiratory fitness", "grip strength", "gait speed", "physical function", "falls",
+      "frailty", "biological age",
     ]) + ` AND ${lifestyle} NOT ${clinical}`,
   nutrition:
     t([
@@ -135,6 +140,11 @@ export const wantedPubTypes = [
 
 /** How many days back to look for new studies. */
 export const lookbackDays = 14;
+
+/** Sections where good studies are rarer look further back. */
+export const lookbackDaysByTopic: Partial<Record<TopicSlug, number>> = {
+  longevity: 45,
+};
 
 /** Default number of new articles to publish per run. */
 export const defaultMaxArticles = 2;

@@ -61,7 +61,7 @@ const EXCLUDE_PATTERNS = [
 
 /** Clinical framing in the title: strong sign it isn't everyday-health reading. */
 const CLINICAL_TITLE =
-  /\b(patients?|surgery|surgical|post-?operative|rehabilitation|cancer|chemotherapy|tumou?r|stroke|infarction|PCI|resynchroni[sz]ation|heart failure|transplant|dialysis|ICU|multiple sclerosis|parkinson|palsy|schizophrenia|bipolar|epilepsy|autism|apn(o)?ea|pharmacolog\w*|drug|gene|genom\w*|genetic|biomarkers?|machine learning|deep learning|artificial intelligence|prediction|children|adolescents?|pregnan\w*|infants?|neonatal|injur\w*|fracture|pain|osteoarthritis|wound|cost-\w+|cost effectiveness|economic|workers|caregivers|nurses|staff|air pollution)\b/i;
+  /\b(patients?|surgery|surgical|post-?operative|rehabilitation|cancer|chemotherapy|tumou?r|stroke|infarction|PCI|resynchroni[sz]ation|heart failure|transplant|dialysis|ICU|multiple sclerosis|parkinson|palsy|schizophrenia|bipolar|epilepsy|autism|apn(o)?ea|pharmacolog\w*|drug|gene|genom\w*|genetic|biomarkers?|machine learning|deep learning|artificial intelligence|prediction|children|adolescents?|pregnan\w*|infants?|neonatal|injur\w*|fracture|pain|osteoarthritis|wound|cost-\w+|cost effectiveness|economic|workers|caregivers|nurses|staff|air pollution|diabetes mellitus|type [12] diabetes|liver disease|steatotic|kidney disease|lung disease|pulmonary|COPD|asthma|HIV|arthritis|fibromyalgia|herniation|polycystic|depressive disorder|PTSD)\b/i;
 
 /** Everyday-health framing in the title: food, movement, sleep, supplements. */
 const LIFESTYLE_TITLE =
