@@ -1,0 +1,144 @@
+import fs from "node:fs";
+import path from "node:path";
+import { favouriteJournals } from "./config";
+import type { Candidate } from "./sources";
+
+const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
+const SEEN_FILE = path.join(process.cwd(), "src", "content", "seen.json");
+
+export type SeenEntry = {
+  status: "published" | "skipped" | "failed";
+  date: string;
+  slug?: string;
+  reason?: string;
+  title?: string;
+};
+
+export type SeenRegistry = Record<string, SeenEntry>;
+
+export function loadSeen(): SeenRegistry {
+  if (!fs.existsSync(SEEN_FILE)) return {};
+  return JSON.parse(fs.readFileSync(SEEN_FILE, "utf8")) as SeenRegistry;
+}
+
+export function saveSeen(seen: SeenRegistry): void {
+  const sorted = Object.fromEntries(Object.entries(seen).sort(([a], [b]) => a.localeCompare(b)));
+  fs.writeFileSync(SEEN_FILE, JSON.stringify(sorted, null, 2) + "\n");
+}
+
+/** PMIDs already linked from published articles (covers hand-written ones too). */
+export function publishedPmids(): Set<string> {
+  const pmids = new Set<string>();
+  if (!fs.existsSync(ARTICLES_DIR)) return pmids;
+  for (const file of fs.readdirSync(ARTICLES_DIR)) {
+    if (!file.endsWith(".md")) continue;
+    const text = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
+    for (const m of text.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/g)) pmids.add(m[1]);
+  }
+  return pmids;
+}
+
+/** Count of published articles per topic, so we can favour thin topics. */
+export function articleCountsByTopic(): Record<string, number> {
+  const counts: Record<string, number> = {};
+  if (!fs.existsSync(ARTICLES_DIR)) return counts;
+  for (const file of fs.readdirSync(ARTICLES_DIR)) {
+    if (!file.endsWith(".md")) continue;
+    const text = fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8");
+    const m = text.match(/^topic:\s*(\S+)/m);
+    if (m) counts[m[1]] = (counts[m[1]] ?? 0) + 1;
+  }
+  return counts;
+}
+
+const EXCLUDE_PATTERNS = [
+  /\b(mice|mouse|murine|rats?|rodents?|zebrafish|drosophila|in vitro|cell line|porcine|canine)\b/i,
+  /\bprotocol\b/i,
+  /\bcase report\b/i,
+  /\bcorrigendum|erratum|retract/i,
+  /\beditorial\b|\bcommentary\b|\bletter to the editor\b/i,
+];
+
+export function scoreCandidate(c: Candidate): { score: number; reasons: string[] } {
+  const reasons: string[] = [];
+  let score = 0;
+  const haystack = `${c.title} ${c.abstract.slice(0, 600)}`;
+
+  for (const re of EXCLUDE_PATTERNS) {
+    if (re.test(haystack)) return { score: -100, reasons: [`excluded: matches ${re}`] };
+  }
+
+  if (c.pubTypes.some((t) => /meta-analysis/i.test(t))) {
+    score += 4;
+    reasons.push("meta-analysis");
+  } else if (c.pubTypes.some((t) => /systematic review/i.test(t))) {
+    score += 3;
+    reasons.push("systematic review");
+  } else if (c.pubTypes.some((t) => /randomized controlled trial/i.test(t))) {
+    score += 2;
+    reasons.push("RCT");
+  }
+
+  if (c.isOpenAccess) {
+    score += 1;
+    reasons.push("open access");
+  }
+  if (favouriteJournals.some((j) => c.journal.toLowerCase() === j.toLowerCase())) {
+    score += 1;
+    reasons.push("favourite journal");
+  }
+  if (c.abstract.length > 800) {
+    score += 1;
+    reasons.push("detailed abstract");
+  }
+  if (/\b(adults?|men|women|participants|older|athletes|children|patients)\b/i.test(haystack)) {
+    score += 1;
+    reasons.push("human study");
+  }
+  if (/\bumbrella review\b/i.test(haystack)) {
+    score += 1;
+    reasons.push("umbrella review");
+  }
+
+  return { score, reasons };
+}
+
+export type Ranked = Candidate & { score: number; reasons: string[] };
+
+/**
+ * Rank candidates: filter out anything already seen, score the rest, and
+ * interleave topics so that thin topics get filled first.
+ */
+export function rankCandidates(all: Candidate[], seen: SeenRegistry): Ranked[] {
+  const done = publishedPmids();
+  const counts = articleCountsByTopic();
+
+  // The same paper can match several topic searches; keep the first occurrence.
+  const unique = new Map<string, Candidate>();
+  for (const c of all) if (!unique.has(c.pmid)) unique.set(c.pmid, c);
+
+  const scored = [...unique.values()]
+    .filter((c) => !done.has(c.pmid) && !seen[c.pmid])
+    .map((c) => ({ ...c, ...scoreCandidate(c) }))
+    .filter((c) => c.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  // Group by topic, then round-robin starting with the topic that has fewest articles.
+  const byTopic = new Map<string, Ranked[]>();
+  for (const c of scored) byTopic.set(c.topic, [...(byTopic.get(c.topic) ?? []), c]);
+  const topicOrder = [...byTopic.keys()].sort((a, b) => (counts[a] ?? 0) - (counts[b] ?? 0));
+
+  const out: Ranked[] = [];
+  let remaining = true;
+  while (remaining) {
+    remaining = false;
+    for (const t of topicOrder) {
+      const next = byTopic.get(t)?.shift();
+      if (next) {
+        out.push(next);
+        remaining = true;
+      }
+    }
+  }
+  return out;
+}
