@@ -116,6 +116,8 @@ async function main() {
         const again = await checkSummary(client, { ...study, fullText }, summaryAsText(out));
         console.log(`  rewrite ${attempt}: ${again.overall}, ${again.claims.length} claims checked`);
         if (again.overall !== "serious_issues") {
+          // Small remarks do not block a rewrite, but print them so a person can read them.
+          for (const issue of describeIssues(again)) console.log(`      remaining: ${issue}`);
           const earlier = Array.isArray(data.corrections) ? data.corrections : [];
           const note = {
             date: today,

@@ -22,6 +22,9 @@ takeaways:
   - "Brain scans showed some changes in brain activity after training, but these did not reliably match the changes in thinking skills."
   - "All the studies had weaknesses, so it is too early to say brain training protects your brain long term."
 generated: true
+corrections:
+  - date: "2026-12-07"
+    note: "After our accuracy check we changed three points: a sentence saying brain training is unlikely to do harm was removed because the review did not look at harms, general advice is now marked as not coming from the study, and one finding is worded more exactly."
 ---
 
 ## What they studied
@@ -39,7 +42,7 @@ Most people were in middle or later life, with average ages of about 55 to 75. A
 - **Six publications found no clear difference** in thinking skills between the training group and the comparison group.
 - Gains usually showed up on the trained task or very similar tasks. There was little sign that training made people better at unrelated skills or everyday life.
 - Brain activity, especially in the front of the brain, changed more consistently than brain structure. Findings on brain size and connections were patchy.
-- 13 publications checked whether brain changes lined up with changes in thinking skills. Sometimes they did, often they did not.
+- 13 publications checked whether brain changes lined up with changes in thinking skills. The link was not consistent from study to study.
 - Evidence on whether benefits last was thin. One study found gains still there at follow-up; another found no benefit either straight after training or six months later.
 
 ## How strong is this evidence?
@@ -60,4 +63,4 @@ If you enjoy brain-training tasks, they may make you better at those tasks, and 
 
 Be careful with products or apps that promise sharper thinking in everyday life or protection against memory loss. This review does not support those bigger claims yet.
 
-Brain training is unlikely to do harm, so there is no reason to stop if you like it. But it may be wise to see it as one activity among many, such as staying active, learning new things and spending time with other people. If you are worried about your memory, it is best to talk to a doctor rather than rely on brain-training games.
+The review did not look at side effects or harms, and it did not compare brain training with other ways of keeping your mind active, so it cannot tell you whether your time is better spent elsewhere. As general advice that does not come from this study: if you are worried about your memory, talk to a doctor rather than rely on brain-training games.
