@@ -39,9 +39,16 @@ function isoDate(d: Date): string {
 }
 
 async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return (await res.json()) as T;
+  // Europe PMC sometimes answers with a 500 or 503 for a moment. Try a few times before giving up.
+  let lastError = "";
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, attempt * 3000));
+    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: "application/json" } });
+    if (res.ok) return (await res.json()) as T;
+    lastError = `${res.status} ${res.statusText} for ${url}`;
+    if (res.status < 500 && res.status !== 429) break;
+  }
+  throw new Error(lastError);
 }
 
 /**

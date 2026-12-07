@@ -20,7 +20,7 @@ export default function HowWeWorkPage() {
       <p>
         Every morning a program searches <a href="https://europepmc.org/">Europe PMC</a>, a public
         library that includes everything in PubMed, for studies published in the last two weeks on
-        our four topics. It only keeps the most reliable kinds of study: randomised controlled trials,
+        our topics. It only keeps the most reliable kinds of study: randomised controlled trials,
         systematic reviews and meta-analyses. It drops animal and cell studies, study plans,
         opinion pieces and research about treating specific diseases. From what is left it prefers
         open-access papers, which anyone can read in full, and well-regarded journals.
@@ -85,7 +85,15 @@ export default function HowWeWorkPage() {
         have not been reviewed by a doctor or physiotherapist and they cannot know your history.
       </p>
 
-      <h2 id="corrections">6. When we get something wrong</h2>
+      <h2>6. About the videos</h2>
+      <p>
+        Topic pages suggest a few videos from public health bodies, universities and TED. We pick
+        them by hand and play them through YouTube&apos;s own player, so they stay the work of the
+        people who made them. They have not been through the accuracy check that our summaries
+        get, so see them as a friendly introduction.
+      </p>
+
+      <h2 id="corrections">7. When we get something wrong</h2>
       <p>
         We will make mistakes. When one is found, we fix the summary and add a dated note at the
         bottom saying what changed. We do not quietly rewrite. If a summary turns out to be
@@ -102,7 +110,7 @@ export default function HowWeWorkPage() {
         </p>
       )}
 
-      <h2>7. Who pays for this</h2>
+      <h2>8. Who pays for this</h2>
       <p>
         Nobody. {site.name} is an independent project run by {site.owner} (
         <Link href="/about">more about the site</Link>). It has no advertisers, no sponsors and no
@@ -110,7 +118,7 @@ export default function HowWeWorkPage() {
         changes, this page will say so first.
       </p>
 
-      <h2>8. What this site is not</h2>
+      <h2>9. What this site is not</h2>
       <p>
         It is not medical advice, and it does not replace a doctor, dietitian or physiotherapist.
         Studies describe averages across groups of people. Please talk to a professional before

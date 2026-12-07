@@ -40,7 +40,7 @@ export default function Image() {
             Health and fitness science, without the long words.
           </div>
           <div style={{ fontSize: 34, color: "#5c544a", marginTop: 28, maxWidth: 940 }}>
-            New research on muscle, heart, brain and sleep in plain language, plus workout plans built
+            New research on training, food, sleep and living longer in plain language, plus workout plans built
             on the studies.
           </div>
         </div>

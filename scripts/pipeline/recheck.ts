@@ -3,11 +3,16 @@
  *
  *   npm run recheck             # check every article that has no accuracy check yet
  *   npm run recheck -- --all    # check every article again
+ *   npm run recheck -- --fix    # also rewrite the ones that fail
  *
  * For each article it fetches the study from Europe PMC and runs the same
  * independent fact-check the daily pipeline uses. Articles that pass get an
- * `accuracyCheck` stamp. Articles with problems are left untouched and the
- * problems are printed, so a person can fix them.
+ * `accuracyCheck` stamp. Without --fix, articles with problems are left
+ * untouched and the problems are printed. With --fix, the writer rewrites the
+ * summary with the problems listed (up to two attempts), and the new version
+ * replaces the old one only if it passes the check. The address and the
+ * publication date stay the same, and a dated correction note is added so
+ * readers can see that the summary changed.
  *
  * Needs ANTHROPIC_API_KEY.
  */
@@ -15,11 +20,14 @@ import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import matter from "gray-matter";
-import { fetchByPmid, fetchOpenAccessFullText } from "./sources";
-import { checkSummary, describeIssues } from "./verify";
+import type { TopicSlug } from "../../src/content/topics";
+import { fetchByPmid, fetchOpenAccessFullText, type Candidate } from "./sources";
+import { renderMarkdown, summarise } from "./summarise";
+import { checkSummary, describeIssues, summaryAsText } from "./verify";
 
 const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
 const all = process.argv.includes("--all");
+const fix = process.argv.includes("--fix");
 const today = new Date().toISOString().slice(0, 10);
 
 async function main() {
@@ -28,6 +36,7 @@ async function main() {
   const files = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".md"));
   let passed = 0;
   let flagged = 0;
+  let rewritten = 0;
 
   for (const file of files) {
     const filePath = path.join(ARTICLES_DIR, file);
@@ -70,10 +79,67 @@ async function main() {
         const end = withoutOld.indexOf("\n---", 4);
         fs.writeFileSync(filePath, withoutOld.slice(0, end + 1) + stamp + withoutOld.slice(end + 1));
         passed++;
-      } else {
-        flagged++;
-        for (const issue of describeIssues(check)) console.log(`    - ${issue}`);
+        continue;
       }
+
+      const issues = describeIssues(check);
+      for (const issue of issues) console.log(`    - ${issue}`);
+      if (!fix) {
+        flagged++;
+        continue;
+      }
+
+      // Rewrite with the problems listed, then check the new version. Two attempts.
+      const candidate: Candidate = {
+        topic: data.topic as TopicSlug,
+        pmid,
+        pmcid: study.pmcid,
+        title: study.title,
+        abstract: study.abstract,
+        journal: study.journal,
+        year: study.year || Number(data.source?.year) || 0,
+        publishedDate: "",
+        pubTypes: [],
+        isOpenAccess: study.isOpenAccess,
+        authors: "",
+        pubmedUrl: String(data.source.url),
+      };
+      let draft = summaryText;
+      let problems = issues;
+      let replaced = false;
+      for (let attempt = 1; attempt <= 2 && !replaced; attempt++) {
+        const out = await summarise(client, candidate, fullText, { draft, issues: problems });
+        if (!out.suitable) {
+          console.log(`  rewrite ${attempt}: the writer judged the study unsuitable: ${out.unsuitable_reason}`);
+          break;
+        }
+        const again = await checkSummary(client, { ...study, fullText }, summaryAsText(out));
+        console.log(`  rewrite ${attempt}: ${again.overall}, ${again.claims.length} claims checked`);
+        if (again.overall !== "serious_issues") {
+          const earlier = Array.isArray(data.corrections) ? data.corrections : [];
+          const note = {
+            date: today,
+            note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did.",
+          };
+          fs.writeFileSync(
+            filePath,
+            renderMarkdown(
+              candidate,
+              out,
+              String(data.date),
+              { date: today, claims: again.claims.length },
+              [...earlier, note],
+            ),
+          );
+          replaced = true;
+        } else {
+          draft = summaryAsText(out);
+          problems = describeIssues(again);
+          for (const issue of problems) console.log(`      - ${issue}`);
+        }
+      }
+      if (replaced) rewritten++;
+      else flagged++;
     } catch (err) {
       if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
         throw new Error(`Anthropic rejected the API key (${err.status}). Check the ANTHROPIC_API_KEY secret.`);
@@ -82,7 +148,7 @@ async function main() {
     }
   }
 
-  console.log(`\nDone. ${passed} passed and stamped, ${flagged} need a person to look at them.`);
+  console.log(`\nDone. ${passed} passed as they were, ${rewritten} rewritten and passed, ${flagged} still need a person to look at them.`);
 }
 
 main().catch((err) => {

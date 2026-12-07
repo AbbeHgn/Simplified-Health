@@ -26,7 +26,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>No fonts or scripts from other companies.</strong> Everything the pages need is
-          served from this site, so opening a page does not tell anyone else you were here.
+          served from this site, so opening a page does not tell anyone else you were here. The one
+          exception is a video you choose to play, described below.
         </li>
       </ul>
 
@@ -36,6 +37,15 @@ export default function PrivacyPage() {
         to build the plan. They are saved in your browser&apos;s own storage on your device so the plan
         is there when you come back. They are never sent to us or to anyone else. Pressing
         &ldquo;Start over&rdquo; deletes them, and so does clearing your browser data.
+      </p>
+
+      <h2>Videos</h2>
+      <p>
+        Topic pages suggest videos hosted on YouTube. Nothing is loaded from YouTube when you open
+        a page. A video only connects to YouTube when you press play, using YouTube&apos;s
+        privacy-enhanced player, and from that moment{" "}
+        <a href="https://policies.google.com/privacy">Google&apos;s privacy policy</a> applies to
+        the video.
       </p>
 
       <h2>Hosting</h2>
