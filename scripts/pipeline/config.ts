@@ -48,7 +48,10 @@ export const topicQueries: Record<TopicSlug, string> = {
     t([
       "cognition", "cognitive", "cognitive decline", "cognitive function", "dementia",
       "Alzheimer", "memory", "brain health", "brain", "mood", "depression",
-    ]) + ` AND ${lifestyle} NOT ${clinical}`,
+    ]) +
+    ` AND ${lifestyle} NOT ${clinical}` +
+    // "training" alone also matches computer brain-training and staff training programmes.
+    ` NOT ${t(["cognitive training", "brain training", "executive function training", "memory training", "training program", "training programme", "working memory training"])}`,
   sleep:
     t([
       "sleep", "sleep duration", "sleep quality", "insomnia", "sleep deprivation",
