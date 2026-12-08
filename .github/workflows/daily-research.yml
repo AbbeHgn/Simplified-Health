@@ -2,8 +2,12 @@ name: Daily research
 
 on:
   schedule:
-    # Every day at 06:00 UTC (07:00 or 08:00 in Sweden)
-    - cron: "0 6 * * *"
+    # Every day at 06:23 UTC (07:23 in Sweden in winter). GitHub can drop
+    # scheduled runs at the top of the hour when it is busy, so the minute is
+    # deliberately odd. A backup run at 11:47 UTC does nothing if the morning
+    # run already published today.
+    - cron: "23 6 * * *"
+    - cron: "47 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
 
       - uses: actions/setup-node@v4
         with:
@@ -45,6 +51,10 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.recheck }}" = "true" ]; then
             npm run recheck -- --fix
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ] && git log --since="$(date -u +%Y-%m-%d)T00:00:00Z" --grep="Add research summaries for $(date -u +%Y-%m-%d)" --format=%h | grep -q .; then
+            echo "Already published today, nothing to do."
             exit 0
           fi
           ARGS="--max ${{ github.event.inputs.max || '2' }}"
