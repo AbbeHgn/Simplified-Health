@@ -5,16 +5,34 @@
     "status": "published",
     "title": "Cognitive and neural outcomes of executive function training in healthy adults: a systematic review"
   },
+  "43084487": {
+    "status": "published",
+    "date": "2026-12-09",
+    "slug": "is-mindfulness-linked-to-healthier-social-media-use-and-mood",
+    "title": "Systematic review of quantitative studies exploring links between mindfulness, mental health, and social media use"
+  },
   "43092945": {
     "status": "published",
     "date": "2026-12-08",
     "slug": "strength-training-plus-supplements-gave-older-adults-with-muscle-loss",
     "title": "Resistance Training Combined with Nutritional Supplementation in Older Adults with Sarcopenia: A Systematic Review and Meta-Analysis of Post-Exercise and Daily Supplementation Schedules"
   },
+  "43118166": {
+    "status": "skipped",
+    "date": "2026-12-09",
+    "reason": "This trial tests a hands-on physiotherapy treatment (myofascial release) for older adults with diagnosed hip flexor tightness. Its outcomes are lab force-plate measures whose meaning even the authors call unclear, so readers cannot act on it. It also does not fit the cardio and fitness section. Some numbers in the discussion do not match the results section.",
+    "title": "Effectiveness of an eight week myofascial release intervention on walking ground reaction force in older adults with Iliopsoas tightness: A randomized controlled trial"
+  },
   "43140073": {
     "status": "published",
     "date": "2026-12-08",
     "slug": "caffeine-may-speed-up-athletes-reactions-but-not-clearly-their",
     "title": "Acute caffeine ingestion and reaction time-related cognitive performance in athletes: a systematic review and multilevel meta-analysis"
+  },
+  "43148170": {
+    "status": "published",
+    "date": "2026-12-09",
+    "slug": "can-apps-and-online-programmes-change-eating-habits",
+    "title": "The Impact of Digital Health Interventions on Eating Behavior Traits in Adults With Overweight or Obesity: Systematic Review and Meta-Analysis of Randomized Controlled Trials"
   }
 }
