@@ -224,7 +224,7 @@ export const SECTIONS: { key: keyof ArticleOutputType & string; heading: string 
 export function studyFact(value: string, hadFullText: boolean): string {
   const v = value.trim();
   if (v && !/^not (reported|stated)\.?$/i.test(v)) return v;
-  return hadFullText ? "Not reported in the paper" : "Not stated in the abstract, which is all we could read";
+  return hadFullText ? "We did not find this in the paper" : "Not stated in the abstract, which is all we could read";
 }
 
 export function renderMarkdown(
