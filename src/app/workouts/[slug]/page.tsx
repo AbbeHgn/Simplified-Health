@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
+import { GlyphTile } from "@/components/ui/Glyph";
 import { notFound } from "next/navigation";
 import { buildPlan, getPreset, presets } from "@/lib/workouts/plan";
 import PlanView from "@/components/workouts/PlanView";
@@ -29,23 +31,21 @@ export default async function PresetPlanPage({ params }: PageProps<"/workouts/[s
   const others = presets.filter((p) => p.slug !== preset.slug).slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-5xl px-5">
+    <div className="container-page">
       <div className="py-10 md:py-12">
-        <nav aria-label="Breadcrumb" className="no-print text-base text-ink-faint mb-6">
-          <Link href="/workouts" className="font-semibold text-terracotta-deep hover:underline underline-offset-4">
-            Workouts
-          </Link>
-          <span aria-hidden className="mx-2">
-            ›
-          </span>
-          <span>{preset.name}</span>
-        </nav>
+        <Breadcrumbs
+          trail={[
+            { name: "Workouts", href: "/workouts" },
+            { name: preset.name, href: `/workouts/${preset.slug}` },
+          ]}
+        />
+        <div className="mb-7" />
 
         <div className="mb-8 max-w-3xl">
-          <div className="text-4xl mb-3" aria-hidden>
-            {preset.emoji}
+          <div className="mb-4">
+            <GlyphTile name={preset.icon} size="lg" />
           </div>
-          <h1 className="text-3xl md:text-4xl mb-3">{preset.name}</h1>
+          <h1 className="mb-3 text-[2.1rem] leading-[1.12] md:text-5xl">{preset.name}</h1>
           <p className="text-xl text-ink-soft mb-2">{preset.blurb}</p>
           <p className="text-ink-soft">
             <span className="font-semibold text-ink">Best for:</span> {preset.forWho}
@@ -55,7 +55,7 @@ export default async function PresetPlanPage({ params }: PageProps<"/workouts/[s
         <div className="no-print mb-10 flex flex-wrap items-center gap-3">
           <Link
             href="/workouts/plan-finder"
-            className="rounded-full bg-button px-5 py-2 text-base font-semibold text-white hover:bg-button-hover"
+            className="btn btn-primary"
           >
             Adjust it to me
           </Link>

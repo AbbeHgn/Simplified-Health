@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name}: health and fitness science, without the long words`;
+export const alt = `${site.name}: ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,40 +16,54 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#faf6ef",
+          background: "#112b24",
           padding: 72,
-          color: "#2b2620",
+          color: "#f5f5ef",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", fontSize: 40, fontWeight: 700 }}>
+        <div style={{ display: "flex", alignItems: "center", fontSize: 38, fontWeight: 700 }}>
           <div
             style={{
-              width: 56,
-              height: 56,
+              width: 60,
+              height: 60,
               borderRadius: 14,
-              background: "#a2502f",
+              background: "#1a3a31",
               marginRight: 20,
               display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
-          />
-          <span>Simplified</span>
-          <span style={{ color: "#c2643f", marginLeft: 12 }}>Health</span>
+          >
+            <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+              <path
+                d="M5 17h5l3-7 5 13 3-6h6"
+                stroke="#c6f0b5"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <span>{site.name}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.1, letterSpacing: -2, maxWidth: 980 }}>
-            Health and fitness science, without the long words.
+          <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 1000 }}>
+            Better health starts with better information.
           </div>
-          <div style={{ fontSize: 34, color: "#5c544a", marginTop: 28, maxWidth: 940 }}>
-            New research on training, food, sleep and living longer in plain language, plus workout plans built
-            on the studies.
+          <div style={{ fontSize: 34, color: "#b9c7bf", marginTop: 28, maxWidth: 940 }}>
+            Health and fitness research in plain English, with the evidence rating and the original study on every
+            page.
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#756c61" }}>
-          <div style={{ background: "#f5e3dc", borderRadius: 999, padding: "8px 24px", marginRight: 16 }}>Muscle growth</div>
-          <div style={{ background: "#efe6f0", borderRadius: 999, padding: "8px 24px", marginRight: 16 }}>Heart health</div>
-          <div style={{ background: "#e3ebf2", borderRadius: 999, padding: "8px 24px", marginRight: 16 }}>Brain foods</div>
-          <div style={{ background: "#e6eee2", borderRadius: 999, padding: "8px 24px", marginRight: 16 }}>Sleep</div>
-          <div style={{ background: "#f6ecd5", borderRadius: 999, padding: "8px 24px" }}>Workouts</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#112b24" }}>
+          {["Evidence first", "Original sources", "Limits in the open"].map((t) => (
+            <div
+              key={t}
+              style={{ background: "#c6f0b5", borderRadius: 10, padding: "10px 22px", marginRight: 16, fontWeight: 600 }}
+            >
+              {t}
+            </div>
+          ))}
         </div>
       </div>
     ),

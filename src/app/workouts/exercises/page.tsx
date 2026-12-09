@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { library, slotLabel, slotMuscles } from "@/lib/workouts/exercises";
 import { demoSearchUrl, guides } from "@/lib/workouts/guides";
 import { equipmentLabel } from "@/lib/workouts/plan";
@@ -42,16 +42,14 @@ function exercisesFor(equipment: Equipment) {
 
 export default function ExerciseGuidePage() {
   return (
-    <div className="mx-auto max-w-5xl px-5 py-10 md:py-12">
-      <nav aria-label="Breadcrumb" className="text-base text-ink-faint mb-6">
-        <Link href="/workouts" className="font-semibold text-terracotta-deep hover:underline underline-offset-4">
-          Workouts
-        </Link>
-        <span aria-hidden className="mx-2">
-          ›
-        </span>
-        <span>Exercise guide</span>
-      </nav>
+    <div className="container-page py-10 md:py-12">
+      <Breadcrumbs
+          trail={[
+            { name: "Workouts", href: "/workouts" },
+            { name: "Exercise guide", href: "/workouts/exercises" },
+          ]}
+        />
+        <div className="mb-7" />
 
       <header className="max-w-3xl mb-8">
         <h1 className="text-3xl md:text-4xl mb-4">Exercise guide</h1>
@@ -66,7 +64,7 @@ export default function ExerciseGuidePage() {
           <a
             key={eq}
             href={`#${eq}`}
-            className="rounded-full border border-line bg-paper px-4 py-1.5 font-semibold text-ink-soft hover:border-ink-faint hover:text-ink"
+            className="rounded-md border border-line bg-surface px-4 py-1.5 font-semibold text-ink-soft hover:border-ink-faint hover:text-ink"
           >
             {equipmentLabel[eq]}
           </a>
@@ -84,7 +82,7 @@ export default function ExerciseGuidePage() {
                   .sort((a, b) => b[1] - a[1])
                   .map(([m]) => muscleName[m]);
                 return (
-                  <article key={ex.name} className="rounded-2xl border border-line bg-paper p-5">
+                  <article key={ex.name} className="card p-5">
                     <p className="text-sm font-semibold text-ink-faint">
                       {slotLabel[ex.slot]} · works {muscles.join(", ")}
                     </p>
@@ -111,9 +109,9 @@ export default function ExerciseGuidePage() {
                       href={demoSearchUrl(ex.name)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-block text-base font-semibold text-terracotta-deep underline underline-offset-4"
+                      className="mt-3 inline-block text-base font-semibold text-link underline underline-offset-4"
                     >
-                      Watch it done (video search) ↗
+                      Watch it done (video search)
                     </a>
                   </article>
                 );

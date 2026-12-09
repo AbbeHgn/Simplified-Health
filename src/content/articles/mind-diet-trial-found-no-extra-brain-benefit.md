@@ -1,5 +1,6 @@
 ---
-title: "A three-year MIND diet trial found no extra benefit for memory and thinking"
+title: "Does the MIND diet protect memory and thinking?"
+finding: "A three-year MIND diet trial found no extra benefit for memory and thinking"
 summary: "In a three-year trial of 604 older adults, the brain-focused MIND diet was compared with a control diet. Both included mild calorie cutting. Thinking scores rose a little in both groups, and the MIND diet did no better."
 topic: brain-foods
 date: "2026-12-02"
@@ -10,6 +11,10 @@ source:
   journal: "The New England journal of medicine"
   year: 2023
   url: "https://pubmed.ncbi.nlm.nih.gov/37466280/"
+  doi: "10.1056/nejmoa2302368"
+  published: "2023-07-18"
+  authors: "Barnes LL et al."
+  openAccess: false
 terms:
   - randomised-controlled-trial
   - cognitive-decline

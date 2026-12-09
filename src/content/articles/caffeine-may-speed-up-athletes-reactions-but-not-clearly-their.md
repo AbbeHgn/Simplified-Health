@@ -1,5 +1,6 @@
 ---
-title: "Caffeine may speed up athletes' reactions, but not clearly their accuracy"
+title: "Does caffeine make athletes react faster?"
+finding: "Caffeine may speed up athletes' reactions, but not clearly their accuracy"
 summary: "A review of 24 studies found that a single dose of caffeine was linked to faster reaction times in athletes. But results varied widely, accuracy and task scores did not clearly improve, and certainty was rated very low."
 topic: nutrition
 date: "2026-12-08"
@@ -10,6 +11,10 @@ source:
   journal: "Journal of the International Society of Sports Nutrition"
   year: 2026
   url: "https://pubmed.ncbi.nlm.nih.gov/43140073/"
+  doi: "10.1080/15502783.2026.2770929"
+  published: "2026-12-04"
+  authors: "Yang L, Qin Z, Wang C, Liu K, Yi Z"
+  openAccess: false
 terms:
   - systematic-review
   - meta-analysis

@@ -3,6 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { glossary } from "../../src/content/glossary";
 import { topics } from "../../src/content/topics";
+import { evidenceLabel, evidenceOrder, ratingFactors } from "../../src/lib/article-format";
 import { model } from "./config";
 import type { Candidate } from "./sources";
 
@@ -13,21 +14,55 @@ export const ArticleOutput = z.object({
     .boolean()
     .describe("false if this study should not be summarised for a general audience (see the rules)"),
   unsuitable_reason: z.string().describe("Why it is unsuitable, or empty string if suitable"),
-  title: z.string().describe("Plain-English headline, max 90 characters, states the finding"),
+  title: z
+    .string()
+    .describe(
+      "A short question a reader might type into a search engine, max 65 characters, that this study speaks to. It must not state or hint at the answer.",
+    ),
+  finding: z
+    .string()
+    .describe("One line, max 110 characters: what this particular study found, in cautious plain words"),
   summary: z.string().describe("One or two sentences, max 260 characters, the finding in plain words"),
-  evidence: z.enum(["strong", "moderate", "early", "mixed"]),
+  evidence: z.enum(["strong", "moderate", "limited", "mixed", "insufficient"]),
+  evidence_reason: z
+    .string()
+    .describe(
+      "One or two sentences, max 320 characters: why this rating, naming the factors that decided it (for example size, consistency, risk of bias, directness).",
+    ),
   study_type: z
     .string()
     .describe('Short label like "Randomised controlled trial, 604 people, 3 years" or "Meta-analysis of 15 studies"'),
+  participants: z
+    .string()
+    .describe('How many people (and for a review, how many studies) took part, as the source states it. Exactly "Not reported" if the source does not say.'),
+  population: z
+    .string()
+    .describe('Who was studied: age, sex, health, training status, country, as far as the source states. Exactly "Not reported" if the source does not say.'),
+  duration: z
+    .string()
+    .describe('How long the study or follow-up ran, as the source states it. Exactly "Not reported" if the source does not say.'),
+  funding: z
+    .string()
+    .describe('Who paid for the study, as the source states it. Exactly "Not reported" if the source text you were given does not say.'),
+  conflicts: z
+    .string()
+    .describe('Conflicts of interest the authors declared, in one sentence, or "None declared" if the source says there were none. Exactly "Not reported" if the source text you were given does not say.'),
   takeaways: z.array(z.string()).min(2).max(4).describe("2 to 4 practical takeaways, one sentence each"),
   terms: z
     .array(z.enum(glossarySlugs))
     .max(5)
     .describe("Glossary terms used or implied in this summary, from the allowed list only"),
-  what_they_studied: z.string().describe("Markdown. Who, how many, how long, what was measured."),
-  what_they_found: z.string().describe("Markdown. The result, with real numbers from the paper where they help."),
-  how_strong: z.string().describe("Markdown. Honest evidence assessment, including limits."),
+  research_question: z.string().describe("Markdown. One short paragraph: what the researchers wanted to find out, and why it matters."),
+  what_they_did: z.string().describe("Markdown. Who, how many, how long, what was compared and measured."),
+  what_they_found: z
+    .string()
+    .describe("Markdown. The result, with real numbers from the paper where they help, including absolute effects and confidence intervals when the paper gives them."),
   what_it_means: z.string().describe("Markdown. Practical, careful, no hype, no medical advice."),
+  who_it_applies_to: z.string().describe("Markdown. One short paragraph: who the result can and cannot be applied to."),
+  limitations: z.string().describe("Markdown. A bullet list of the limits of this study, in plain words."),
+  wider_evidence: z
+    .string()
+    .describe("Markdown. How the result fits with earlier research, using only what the paper itself says about earlier research."),
 });
 
 export type ArticleOutputType = z.infer<typeof ArticleOutput>;
@@ -43,19 +78,36 @@ const SYSTEM_PROMPT = `You write for Simplified Health, a website that explains 
 - Explain relative vs absolute risk when the paper reports relative risks.
 - It is fine, and good, to say that a study found nothing, or that the evidence is weak.
 
+## Headline
+- "title" is a short question that a reader might search for and that this study speaks to, for example "Do more sets build more muscle?" or "How late is too late to drink coffee?". It never states or hints at the answer, and it never promises more than one study can deliver.
+- "finding" is one cautious line on what this particular study found. A single study cannot settle a broad question, so word it as what this study found, not as the final answer.
+
 ## Format
-Each article has four markdown sections, in this order. Use "## " headings exactly as named:
-1. "## What they studied" - who took part, how many, for how long, what was compared and measured. 1 to 3 short paragraphs or a short list.
-2. "## What they found" - the actual result. Use a bullet list for several numbers.
-3. "## How strong is this evidence?" - start with one word: Strong, Moderate, Early or Mixed. Then explain honestly: design, size, length, funding concerns, who it applies to, what it can't tell us.
-4. "## What it means for you" - practical and careful. What someone might reasonably do, and what they shouldn't over-read into it. Never give medical advice or tell people to change medication.
-Return the body of each section without the heading; the site adds the headings.
+Each article has seven markdown sections, in this order:
+1. research_question - one short paragraph: what the researchers wanted to find out and why it matters.
+2. what_they_did - who took part, how many, for how long, what was compared and measured. 1 to 3 short paragraphs or a short list.
+3. what_they_found - the actual result. Use a bullet list for several numbers. When the paper reports them, give absolute effects (for example "from 12 in 100 to 9 in 100"), not only relative ones, and give the confidence interval in plain words (the range the true effect probably lies in).
+4. what_it_means - practical and careful. What someone might reasonably do, and what they should not over-read into it. Never give medical advice or tell people to change medication.
+5. who_it_applies_to - one short paragraph on who was studied and who the result may not apply to.
+6. limitations - a bullet list of the limits: design, size, length, measurement, funding concerns, what it cannot tell us. If you only had the abstract, say that here.
+7. wider_evidence - how this fits with earlier research, using only what this paper says about earlier research. If the text you were given does not discuss earlier research, say in one sentence that it does not, and add nothing from your own knowledge.
+Return the body of each section without a heading; the site adds the headings.
+
+Keep two distinctions clear wherever they apply:
+- A link is not a cause. For observational studies, write "was linked to" or "went along with", never "causes", "leads to", "reduces" or "protects".
+- Statistically significant is not the same as important. If an effect is statistically significant but small, say that it is small.
+
+## Study facts
+Fill participants, population, duration, funding and conflicts only from the source text. If the text you were given does not state one of them, return exactly "Not reported" for it. Never guess, and never fill a gap from memory of the paper.
 
 ## Evidence rating
-- strong: large randomised trials, or a meta-analysis of many good studies, pointing the same way.
-- moderate: good studies but fewer of them, or mostly observational, or a meta-analysis of mostly small or heterogeneous studies.
-- early: a small or single study, or a pilot. Interesting, not settled.
-- mixed: studies disagree, or a well-run trial didn't confirm earlier hopes.
+Choose one rating and explain it in evidence_reason. Weigh all of these, and never rate on study design alone:
+${ratingFactors.map((f) => `- ${f.name}: ${f.question}`).join("\n")}
+
+The ratings:
+${evidenceOrder.map((e) => `- ${e}: ${evidenceLabel[e].criteria}`).join("\n")}
+
+A meta-analysis of weak or very varied studies is not strong. If the authors grade their own certainty (for example with GRADE) as low or very low, the rating cannot be higher than limited, or mixed when results conflict. One trial on its own is at most moderate.
 
 ## When to mark a study unsuitable
 Set suitable=false if: it is about a specific disease treatment or drug rather than everyday health, fitness, food or sleep; it is in animals or cells; it is a protocol, editorial, or case report; it needs clinical context a layperson can't act on; the abstract is too thin to summarise honestly; you are not confident you understand the result; or it does not genuinely fit the section you are given. Section notes: brain-foods is about food, nutrients and everyday habits such as exercise and sleep, not computer brain-training programmes or therapies. fat-loss covers food, exercise and habits, not weight-loss medication or surgery. stress-mood covers everyday habits for stress and mood in the general population, not treatment of diagnosed mental illness. longevity covers habits and fitness linked to living longer and staying capable, not anti-ageing drugs.
@@ -110,15 +162,25 @@ export async function summarise(
       suitable: false,
       unsuitable_reason: `Model declined: ${response.stop_details?.explanation ?? "no explanation"}`,
       title: "",
+      finding: "",
       summary: "",
-      evidence: "early",
+      evidence: "insufficient",
+      evidence_reason: "",
       study_type: "",
+      participants: "",
+      population: "",
+      duration: "",
+      funding: "",
+      conflicts: "",
       takeaways: ["", ""],
       terms: [],
-      what_they_studied: "",
+      research_question: "",
+      what_they_did: "",
       what_they_found: "",
-      how_strong: "",
       what_it_means: "",
+      who_it_applies_to: "",
+      limitations: "",
+      wider_evidence: "",
     };
   }
   if (!response.parsed_output) {
@@ -143,26 +205,66 @@ function yamlString(s: string): string {
   return JSON.stringify(s);
 }
 
+/** The sections of a summary, in the order they appear on the page. */
+export const SECTIONS: { key: keyof ArticleOutputType & string; heading: string }[] = [
+  { key: "research_question", heading: "The research question" },
+  { key: "what_they_did", heading: "What the researchers did" },
+  { key: "what_they_found", heading: "What they found" },
+  { key: "what_it_means", heading: "What this means in practice" },
+  { key: "who_it_applies_to", heading: "Who this applies to" },
+  { key: "limitations", heading: "Limitations" },
+  { key: "wider_evidence", heading: "How it fits with other research" },
+];
+
+/**
+ * A study fact as it is stored. When the writer could not find it, we record
+ * where it looked, so the page never implies the paper is silent when we only
+ * read the abstract.
+ */
+export function studyFact(value: string, hadFullText: boolean): string {
+  const v = value.trim();
+  if (v && !/^not (reported|stated)\.?$/i.test(v)) return v;
+  return hadFullText ? "Not reported in the paper" : "Not stated in the abstract, which is all we could read";
+}
+
 export function renderMarkdown(
   c: Candidate,
   a: ArticleOutputType,
   date: string,
-  check?: { date: string; claims: number },
-  corrections: { date: string; note: string }[] = [],
+  opts: {
+    /** Whether the writer had the full paper, or only the abstract */
+    hadFullText: boolean;
+    check?: { date: string; claims: number };
+    corrections?: { date: string; note: string }[];
+  },
 ): string {
+  const { hadFullText, check, corrections = [] } = opts;
   const fm = [
     "---",
     `title: ${yamlString(a.title)}`,
+    `finding: ${yamlString(a.finding)}`,
     `summary: ${yamlString(a.summary)}`,
     `topic: ${c.topic}`,
     `date: "${date}"`,
     `evidence: ${a.evidence}`,
+    `evidenceReason: ${yamlString(a.evidence_reason)}`,
     `studyType: ${yamlString(a.study_type)}`,
     "source:",
     `  title: ${yamlString(c.title)}`,
     `  journal: ${yamlString(c.journal)}`,
     `  year: ${c.year}`,
     `  url: ${yamlString(c.pubmedUrl)}`,
+    ...(c.doi ? [`  doi: ${yamlString(c.doi)}`] : []),
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(c.publishedDate) ? [`  published: "${c.publishedDate}"`] : []),
+    ...(c.authors ? [`  authors: ${yamlString(c.authors.replace(/\.$/, ""))}`] : []),
+    `  openAccess: ${c.isOpenAccess}`,
+    "study:",
+    `  basis: ${hadFullText ? "full-text" : "abstract"}`,
+    `  participants: ${yamlString(studyFact(a.participants, hadFullText))}`,
+    `  population: ${yamlString(studyFact(a.population, hadFullText))}`,
+    `  duration: ${yamlString(studyFact(a.duration, hadFullText))}`,
+    `  funding: ${yamlString(studyFact(a.funding, hadFullText))}`,
+    `  conflicts: ${yamlString(studyFact(a.conflicts, hadFullText))}`,
     "terms:",
     ...a.terms.map((t) => `  - ${t}`),
     "takeaways:",
@@ -175,24 +277,7 @@ export function renderMarkdown(
     "---",
   ].join("\n");
 
-  const body = [
-    "## What they studied",
-    "",
-    a.what_they_studied.trim(),
-    "",
-    "## What they found",
-    "",
-    a.what_they_found.trim(),
-    "",
-    "## How strong is this evidence?",
-    "",
-    a.how_strong.trim(),
-    "",
-    "## What it means for you",
-    "",
-    a.what_it_means.trim(),
-    "",
-  ].join("\n");
+  const body = SECTIONS.flatMap((s) => [`## ${s.heading}`, "", String(a[s.key]).trim(), ""]).join("\n");
 
   return `${fm}\n\n${body}`;
 }

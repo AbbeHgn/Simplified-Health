@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { getAllArticles, toCardData } from "@/lib/articles";
+import { getActiveTopics, getAllArticles, toCardData } from "@/lib/articles";
 import { getTopic } from "@/content/topics";
 import { getTerm } from "@/content/glossary";
+import PageHeader from "@/components/PageHeader";
 import ResearchBrowser from "@/components/ResearchBrowser";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function ResearchPage() {
     ...toCardData(a),
     searchText: [
       a.title,
+      a.finding ?? "",
       a.summary,
       a.studyType,
       a.source.journal,
@@ -27,16 +29,19 @@ export default function ResearchPage() {
       .toLowerCase(),
   }));
 
+  const topics = getActiveTopics().map((t) => ({ slug: t.slug, name: t.name, icon: t.icon }));
+
   return (
-    <div className="mx-auto max-w-5xl px-5 py-12">
-      <header className="max-w-3xl mb-10">
-        <h1 className="text-4xl mb-4">All research summaries</h1>
-        <p className="text-xl text-ink-soft">
-          Every study we have explained so far, newest first. Search for a word, or narrow it down by
-          topic and by how much the evidence can be trusted.
-        </p>
-      </header>
-      <ResearchBrowser articles={articles} />
-    </div>
+    <>
+      <PageHeader
+        trail={[{ name: "Research", href: "/research" }]}
+        eyebrow={`${articles.length} summaries`}
+        title="All research summaries"
+        lead="Every study we have explained so far, newest first. Search for a word, or narrow it down by topic and by how strong the evidence is."
+      />
+      <div className="container-page py-10 md:py-12">
+        <ResearchBrowser articles={articles} topics={topics} />
+      </div>
+    </>
   );
 }

@@ -1,73 +1,169 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { marked } from "marked";
-import type { TopicSlug } from "@/content/topics";
-
-import type { Evidence } from "./article-format";
+import { Marked } from "marked";
+import { topics, type Topic, type TopicSlug } from "@/content/topics";
+import { normaliseEvidence, type Evidence } from "./article-format";
+import { lastUpdated, lastVerified, reviewStage, type ReviewFacts, type WorkflowStage } from "./editorial";
 
 export { evidenceLabel, formatDate } from "./article-format";
 export type { Evidence } from "./article-format";
 
-export type Article = {
-  slug: string;
+export type StudySource = {
   title: string;
+  journal: string;
+  year: number;
+  /** Link to the study's record on PubMed */
+  url: string;
+  doi?: string;
+  /** ISO date the study was first published, from the Europe PMC record */
+  published?: string;
+  authors?: string;
+  /** True when anyone can read the full paper for free */
+  openAccess?: boolean;
+};
+
+/** Facts about the study. Each is only shown when it was recorded from the paper. */
+export type StudyFacts = {
+  /** Whether the writer had the whole paper or only its abstract */
+  basis?: "full-text" | "abstract";
+  participants?: string;
+  population?: string;
+  duration?: string;
+  funding?: string;
+  conflicts?: string;
+};
+
+export type Article = ReviewFacts & {
+  slug: string;
+  /** The question the study speaks to, as a short headline */
+  title: string;
+  /** One line on what this particular study found */
+  finding?: string;
   /** One or two sentences, in plain words */
   summary: string;
   topic: TopicSlug;
   /** ISO date the summary was published on this site */
   date: string;
+  /** ISO date the text last changed, if it has */
+  updated?: string;
+  /** ISO date of the latest check against the study, by AI or a person */
+  verified?: string;
   evidence: Evidence;
+  /** Why the summary has this rating, in a sentence or two */
+  evidenceReason?: string;
+  /** The section of the text that explains the rating, when there is one */
+  evidenceSectionId?: string;
   studyType: string;
-  source: {
-    title: string;
-    journal: string;
-    year: number;
-    url: string;
-  };
+  source: StudySource;
+  study: StudyFacts;
   /** Glossary slugs used in this article */
   terms: string[];
   /** Short list of practical takeaways */
   takeaways: string[];
-  /** True when the summary was written by AI in the daily pipeline */
-  generated: boolean;
-  /** Set when an independent AI pass has compared every claim with the study */
-  accuracyCheck?: { date: string; claims: number };
-  /** Set when a person has read the summary against the study */
-  reviewed?: { by: string; date: string };
-  /** Dated notes on what was changed after publication */
-  corrections: { date: string; note: string }[];
-  /** Rough reading time in minutes */
+  stage: WorkflowStage;
+  /** Rough reading time in minutes, from the actual word count */
   readingMinutes: number;
+  /** Section headings, for the table of contents */
+  headings: { id: string; text: string }[];
   bodyHtml: string;
 };
 
 const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
 
-function parseArticle(filename: string): Article {
+function headingId(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Markdown to HTML. Headings get ids, and raw HTML in the source is dropped. */
+function renderBody(markdown: string): { html: string; headings: { id: string; text: string }[] } {
+  const headings: { id: string; text: string }[] = [];
+  const md = new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        const inner = this.parser.parseInline(tokens);
+        if (depth !== 2) return `<h${depth}>${inner}</h${depth}>\n`;
+        const text = inner.replace(/<[^>]+>/g, "");
+        const id = headingId(text);
+        headings.push({ id, text });
+        return `<h2 id="${id}">${inner}</h2>\n`;
+      },
+      // Summaries are plain markdown. Anything that looks like HTML is not rendered.
+      html() {
+        return "";
+      },
+    },
+  });
+  return { html: md.parse(markdown, { async: false }) as string, headings };
+}
+
+const str = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+
+function parseArticle(filename: string): Article | null {
   const slug = filename.replace(/\.md$/, "");
   const raw = fs.readFileSync(path.join(ARTICLES_DIR, filename), "utf8");
   const { data, content } = matter(raw);
-  const bodyHtml = marked.parse(content, { async: false }) as string;
+  if (data.status === "draft") return null;
+
+  const { html, headings } = renderBody(content);
   const takeaways: string[] = data.takeaways ?? [];
   const words = `${data.summary} ${takeaways.join(" ")} ${content}`.split(/\s+/).filter(Boolean).length;
+
+  const facts: ReviewFacts = {
+    generated: data.generated === true,
+    accuracyCheck: data.accuracyCheck,
+    reviewed: data.reviewed?.by && data.reviewed?.date ? data.reviewed : undefined,
+    expertReviewed:
+      data.expertReviewed?.by && data.expertReviewed?.credentials && data.expertReviewed?.date
+        ? data.expertReviewed
+        : undefined,
+    correctionRequired: str(data.correctionRequired),
+    corrections: Array.isArray(data.corrections) ? data.corrections : [],
+  };
+
+  const study = (data.study ?? {}) as Record<string, unknown>;
+
   return {
+    ...facts,
     slug,
     title: data.title,
+    finding: str(data.finding),
     summary: data.summary,
     topic: data.topic,
     date: data.date,
-    evidence: data.evidence,
+    updated: lastUpdated(facts),
+    verified: lastVerified(facts),
+    evidence: normaliseEvidence(data.evidence),
+    evidenceReason: str(data.evidenceReason),
+    evidenceSectionId: headings.find((h) => /how strong|how sure/i.test(h.text))?.id,
     studyType: data.studyType,
-    source: data.source,
+    source: {
+      title: data.source.title,
+      journal: data.source.journal,
+      year: Number(data.source.year),
+      url: data.source.url,
+      doi: str(data.source.doi),
+      published: str(data.source.published),
+      authors: str(data.source.authors),
+      openAccess: typeof data.source.openAccess === "boolean" ? data.source.openAccess : undefined,
+    },
+    study: {
+      basis: study.basis === "full-text" || study.basis === "abstract" ? study.basis : undefined,
+      participants: str(study.participants),
+      population: str(study.population),
+      duration: str(study.duration),
+      funding: str(study.funding),
+      conflicts: str(study.conflicts),
+    },
     terms: data.terms ?? [],
     takeaways,
-    generated: data.generated === true,
-    accuracyCheck: data.accuracyCheck,
-    reviewed: data.reviewed,
-    corrections: Array.isArray(data.corrections) ? data.corrections : [],
+    stage: reviewStage(facts),
     readingMinutes: Math.max(1, Math.round(words / 220)),
-    bodyHtml,
+    headings,
+    bodyHtml: html,
   };
 }
 
@@ -78,7 +174,8 @@ export function getAllArticles(): Article[] {
   const files = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".md"));
   cache = files
     .map(parseArticle)
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    .filter((a): a is Article => a !== null)
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
   return cache;
 }
 
@@ -90,11 +187,34 @@ export function getArticlesByTopic(topic: TopicSlug): Article[] {
   return getAllArticles().filter((a) => a.topic === topic);
 }
 
+/** Topics that have at least one summary. Empty ones stay out of menus until they do. */
+export function getActiveTopics(): (Topic & { count: number })[] {
+  return topics
+    .map((t) => ({ ...t, count: getArticlesByTopic(t.slug).length }))
+    .filter((t) => t.count > 0);
+}
+
+/**
+ * Related summaries: same topic first, then other topics that share glossary
+ * terms with this one. Newest first within each group.
+ */
+export function getRelatedArticles(article: Article, limit = 3): Article[] {
+  const others = getAllArticles().filter((a) => a.slug !== article.slug);
+  const sameTopic = others.filter((a) => a.topic === article.topic);
+  const sharedTerms = others
+    .filter((a) => a.topic !== article.topic)
+    .map((a) => ({ a, shared: a.terms.filter((t) => article.terms.includes(t)).length }))
+    .filter((x) => x.shared > 0)
+    .sort((x, y) => y.shared - x.shared)
+    .map((x) => x.a);
+  return [...sameTopic, ...sharedTerms].slice(0, limit);
+}
+
 /** The parts of an article a card needs. Small enough to hand to the browser. */
 export type ArticleCardData = Pick<
   Article,
-  "slug" | "title" | "summary" | "topic" | "date" | "evidence" | "studyType" | "readingMinutes"
->;
+  "slug" | "title" | "summary" | "topic" | "date" | "evidence" | "studyType" | "readingMinutes" | "stage"
+> & { sourceYear: number; journal: string };
 
 export function toCardData(a: Article): ArticleCardData {
   return {
@@ -106,5 +226,8 @@ export function toCardData(a: Article): ArticleCardData {
     evidence: a.evidence,
     studyType: a.studyType,
     readingMinutes: a.readingMinutes,
+    stage: a.stage,
+    sourceYear: a.source.year,
+    journal: a.source.journal,
   };
 }

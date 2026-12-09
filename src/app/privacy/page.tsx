@@ -12,8 +12,9 @@ export default function PrivacyPage() {
   return (
     <ProsePage
       title="Privacy"
+      path="/privacy"
       intro="The short version: we don't ask who you are, we don't track you across the web, and what you type into the plan finder never leaves your device."
-      updated="7 December 2026"
+      updated="9 December 2026"
     >
       <h2>What we collect</h2>
       <ul>
@@ -37,6 +38,21 @@ export default function PrivacyPage() {
         to build the plan. They are saved in your browser&apos;s own storage on your device so the plan
         is there when you come back. They are never sent to us or to anyone else. Pressing
         &ldquo;Start over&rdquo; deletes them, and so does clearing your browser data.
+      </p>
+
+      <h2>Saved summaries</h2>
+      <p>
+        When you press &ldquo;Save&rdquo; on a summary, its title and address are stored in your
+        browser&apos;s own storage on your device, so the list is there when you come back. The list is
+        never sent to us or to anyone else. Removing a summary from the list, or clearing your browser
+        data, deletes it.
+      </p>
+
+      <h2>Reporting a mistake</h2>
+      <p>
+        {site.contactEmail
+          ? "If you email us about a mistake, we use your address only to reply to you."
+          : "The \u201cReport an inaccuracy\u201d link opens a form on GitHub, where this site\u2019s code is kept. Reports there are public and you need a GitHub account to send one, so GitHub\u2019s own privacy rules apply. Do not put personal or health details in a report."}
       </p>
 
       <h2>Videos</h2>

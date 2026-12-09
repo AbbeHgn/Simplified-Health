@@ -1,12 +1,11 @@
 "use client";
 
+import { Printer } from "lucide-react";
+
 export default function PrintButton() {
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="no-print rounded-full border border-line bg-paper px-5 py-2 text-base font-semibold text-ink hover:border-ink-faint"
-    >
+    <button type="button" onClick={() => window.print()} className="no-print btn btn-secondary">
+      <Printer aria-hidden className="h-4 w-4" />
       Print or save as PDF
     </button>
   );

@@ -1,5 +1,6 @@
 ---
-title: "One sleepless night slowed muscle protein building by about 18% the next day"
+title: "Does one bad night of sleep slow muscle building?"
+finding: "One sleepless night slowed muscle protein building by about 18% the next day"
 summary: "In a small study of 13 young adults, staying awake all night led to muscle protein being built about 18% more slowly the next afternoon than after a normal night's sleep."
 topic: muscle-growth
 date: "2026-11-28"
@@ -10,6 +11,10 @@ source:
   journal: "Physiological reports"
   year: 2021
   url: "https://pubmed.ncbi.nlm.nih.gov/33400856/"
+  doi: "10.14814/phy2.14660"
+  published: "2021-01-01"
+  authors: "Lamon S et al."
+  openAccess: true
 terms:
   - muscle-protein-synthesis
   - cortisol

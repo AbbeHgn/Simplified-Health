@@ -59,10 +59,15 @@ async function main() {
       }
       const fullText = study.isOpenAccess && study.pmcid ? await fetchOpenAccessFullText(study.pmcid) : null;
       const summaryText = [
-        `Headline: ${data.title}`,
+        `Headline (a question): ${data.title}`,
+        ...(data.finding ? [`What this study found: ${data.finding}`] : []),
         `One-line summary: ${data.summary}`,
         `Evidence rating: ${data.evidence}`,
+        ...(data.evidenceReason ? [`Reason for the rating: ${data.evidenceReason}`] : []),
         `Study type label: ${data.studyType}`,
+        ...Object.entries((data.study ?? {}) as Record<string, string>)
+          .filter(([k]) => k !== "basis")
+          .map(([k, v]) => `Study fact, ${k}: ${v}`),
         "Takeaways:",
         ...((data.takeaways ?? []) as string[]).map((t) => `- ${t}`),
         "",
@@ -98,10 +103,11 @@ async function main() {
         abstract: study.abstract,
         journal: study.journal,
         year: study.year || Number(data.source?.year) || 0,
-        publishedDate: "",
+        doi: study.doi ?? (data.source?.doi ? String(data.source.doi) : undefined),
+        publishedDate: study.publishedDate ?? String(data.source?.published ?? ""),
         pubTypes: [],
         isOpenAccess: study.isOpenAccess,
-        authors: "",
+        authors: study.authors ?? String(data.source?.authors ?? ""),
         pubmedUrl: String(data.source.url),
       };
       let draft = summaryText;
@@ -125,13 +131,11 @@ async function main() {
           };
           fs.writeFileSync(
             filePath,
-            renderMarkdown(
-              candidate,
-              out,
-              String(data.date),
-              { date: today, claims: again.claims.length },
-              [...earlier, note],
-            ),
+            renderMarkdown(candidate, out, String(data.date), {
+              hadFullText: fullText !== null,
+              check: { date: today, claims: again.claims.length },
+              corrections: [...earlier, note],
+            }),
           );
           replaced = true;
         } else {
