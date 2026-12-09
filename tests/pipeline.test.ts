@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import matter from "gray-matter";
-import { fullTextFromXml, type Candidate } from "../scripts/pipeline/sources";
+import { basisOf, fullTextFromXml, type Candidate } from "../scripts/pipeline/sources";
 import { renderMarkdown, SECTIONS, slugify, studyFact, type ArticleOutputType } from "../scripts/pipeline/summarise";
 import { summaryAsText } from "../scripts/pipeline/verify";
 
@@ -48,7 +48,7 @@ const output: ArticleOutputType = {
 
 test("a written summary survives the round trip to a file and back", () => {
   const md = renderMarkdown(candidate, output, "2026-12-09", {
-    hadFullText: true,
+    basis: "full-text",
     check: { date: "2026-12-09", claims: 14 },
   });
   const { data, content } = matter(md);
@@ -79,7 +79,7 @@ test("a missing study fact is recorded as missing, and says where we looked", ()
   assert.equal(studyFact("not reported.", false), "Not stated in the abstract, which is all we could read");
   assert.equal(studyFact("", false), "Not stated in the abstract, which is all we could read");
   assert.equal(studyFact("  A university grant ", true), "A university grant");
-  const md = renderMarkdown(candidate, output, "2026-12-09", { hadFullText: false });
+  const md = renderMarkdown(candidate, output, "2026-12-09", { basis: "abstract" });
   const { data } = matter(md);
   assert.equal(data.study.basis, "abstract");
   assert.equal(data.study.funding, "Not stated in the abstract, which is all we could read");
@@ -88,10 +88,32 @@ test("a missing study fact is recorded as missing, and says where we looked", ()
 
 test("corrections are carried into the file", () => {
   const md = renderMarkdown(candidate, output, "2026-12-01", {
-    hadFullText: true,
+    basis: "full-text-cut",
     corrections: [{ date: "2026-12-09", note: 'Fixed a "number".' }],
   });
   assert.deepEqual(matter(md).data.corrections, [{ date: "2026-12-09", note: 'Fixed a "number".' }]);
+  assert.equal(matter(md).data.study.basis, "full-text-cut", "a paper that was cut short is recorded as cut");
+});
+
+test("what was read is recorded honestly: abstract, whole text, or a text that was cut", () => {
+  assert.equal(basisOf(null), "abstract");
+  const short = fullTextFromXml(`<article><body><sec><title>Methods</title><p>${"Forty people took part. ".repeat(60)}</p></sec></body></article>`);
+  assert.ok(short);
+  assert.equal(basisOf(short), "full-text");
+  const long = fullTextFromXml(`<article><body><p>${"Forty people took part. ".repeat(3000)}</p></body></article>`);
+  assert.ok(long);
+  assert.equal(basisOf(long), "full-text-cut");
+});
+
+test("character codes in a paper are turned into the characters they stand for", () => {
+  const xml = `<article><body><p>${"Filler sentence for length. ".repeat(50)}Risk fell by 12&#x2013;15&#37; (p &lt; 0.05), a &#8220;modest&#8221; effect in the A&amp;B group. An invalid code &#x110000; is dropped.</p></body></article>`;
+  const text = fullTextFromXml(xml);
+  assert.ok(text);
+  assert.ok(text.includes("12\u201315%"), text.slice(-200));
+  assert.ok(text.includes("p < 0.05"));
+  assert.ok(text.includes("\u201Cmodest\u201D"));
+  assert.ok(text.includes("A&B group"));
+  assert.ok(!text.includes("&#"));
 });
 
 test("the fact-checker is shown every part of the summary", () => {

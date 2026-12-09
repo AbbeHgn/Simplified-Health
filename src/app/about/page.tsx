@@ -3,17 +3,19 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Who runs Simplified Health, why it exists, how each summary is laid out and where the studies come from.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
-const sources = [
+const sources: { group: string; intro: string; items: { name: string; url: string; note: string }[] }[] = [
   {
     group: "Where new studies come from",
+    intro: "Every summary starts from a record in these two libraries.",
     items: [
       {
         name: "PubMed",
@@ -23,8 +25,15 @@ const sources = [
       {
         name: "Europe PMC",
         url: "https://europepmc.org/",
-        note: "A free library of full-text, open-access papers, which lets us read studies in full rather than just the abstract.",
+        note: "A free library that includes everything in PubMed plus the text of open-access papers, which lets us read more than the abstract when a paper is free to read.",
       },
+    ],
+  },
+  {
+    group: "Journals that get a little extra weight",
+    intro:
+      "A study from any journal in PubMed can be chosen. A short list of established journals, including these four, gets a small preference when studies are ranked.",
+    items: [
       {
         name: "British Journal of Sports Medicine",
         url: "https://bjsm.bmj.com/",
@@ -48,7 +57,8 @@ const sources = [
     ],
   },
   {
-    group: "Background and sanity checks",
+    group: "Further reading",
+    intro: "Good places to read more. We do not use them to write or check the summaries.",
     items: [
       {
         name: "MedlinePlus",
@@ -191,7 +201,8 @@ export default function AboutPage() {
             <div className="space-y-8">
               {sources.map((g) => (
                 <div key={g.group}>
-                  <h3 className="eyebrow mb-3">{g.group}</h3>
+                  <h3 className="eyebrow mb-2">{g.group}</h3>
+                  <p className="mb-3 text-[0.97rem] text-ink-soft">{g.intro}</p>
                   <ul className="space-y-3">
                     {g.items.map((s) => (
                       <li key={s.name} className="card p-4">

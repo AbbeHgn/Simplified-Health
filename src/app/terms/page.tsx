@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ProsePage from "@/components/Prose";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of use",
   description: "The plain-language rules for using this site: information, not medical advice.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

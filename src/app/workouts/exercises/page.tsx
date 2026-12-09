@@ -4,13 +4,14 @@ import { library, slotLabel, slotMuscles } from "@/lib/workouts/exercises";
 import { demoSearchUrl, guides } from "@/lib/workouts/guides";
 import { equipmentLabel } from "@/lib/workouts/plan";
 import type { Equipment, Muscle, Slot } from "@/lib/workouts/types";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Exercise guide: how to do every exercise in our plans",
   description:
     "Set-up, the movement, the most common mistake and a video link for every exercise in the workout plans, for the gym, for dumbbells at home and with no equipment.",
-  alternates: { canonical: "/workouts/exercises" },
-};
+  path: "/workouts/exercises",
+});
 
 const muscleName: Record<Muscle, string> = {
   chest: "chest",

@@ -17,7 +17,7 @@ source:
   authors: "Jones CA, Tibber MS"
   openAccess: true
 study:
-  basis: full-text
+  basis: full-text-cut
   participants: "43 studies with 28,701 participants in total"
   population: "Ages 10 to 92, average about 24; most often university students, also general population and school pupils; most studies had more women than men; 13 studies in the US, 7 in China, the rest spread across many other countries"
   duration: "Most studies were single surveys. The source gives follow-up periods for only some of the longitudinal studies, and these ranged from 7 days to 3 months."
@@ -40,6 +40,8 @@ accuracyCheck:
 corrections:
   - date: "2026-12-09"
     note: "Funding and conflicts of interest were first shown as not reported. The paper states both, and they are now shown."
+  - date: "2026-12-09"
+    note: "This page first said we read the full paper. The paper is long, and only the first part of its text was read, as the limitations already said. The study details now say so too."
 ---
 
 ## The research question

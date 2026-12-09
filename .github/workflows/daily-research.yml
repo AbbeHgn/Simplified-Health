@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       max:
-        description: "Maximum new articles to publish"
+        description: "Maximum new articles to publish (1 to 5)"
         type: string
         default: "2"
       recheck:
@@ -48,18 +48,27 @@ jobs:
       - name: Fetch, rank and summarise new studies
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Inputs are passed as plain values, never pasted into the script text.
+          EVENT: ${{ github.event_name }}
+          RECHECK: ${{ inputs.recheck }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MAX: ${{ inputs.max }}
         run: |
-          if [ "${{ github.event.inputs.recheck }}" = "true" ]; then
+          if [ "$RECHECK" = "true" ]; then
             npm run recheck -- --fix
             exit 0
           fi
-          if [ "${{ github.event_name }}" = "schedule" ] && git log --since="$(date -u +%Y-%m-%d)T00:00:00Z" --grep="Add research summaries for $(date -u +%Y-%m-%d)" --format=%h | grep -q .; then
+          if [ "$EVENT" = "schedule" ] && git log --since="$(date -u +%Y-%m-%d)T00:00:00Z" --grep="Add research summaries for $(date -u +%Y-%m-%d)" --format=%h | grep -q .; then
             echo "Already published today, nothing to do."
             exit 0
           fi
-          ARGS="--max ${{ github.event.inputs.max || '2' }}"
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
-          npm run research -- $ARGS
+          # Only a whole number from 1 to 5 is accepted; anything else means the usual 2.
+          case "$MAX" in [1-5]) ;; *) MAX=2 ;; esac
+          if [ "$DRY_RUN" = "true" ]; then
+            npm run research -- --max "$MAX" --dry-run
+          else
+            npm run research -- --max "$MAX"
+          fi
 
       - name: Check every summary is complete and honestly labelled
         run: npm test
@@ -68,6 +77,8 @@ jobs:
         run: npm run build
 
       - name: Commit new articles
+        env:
+          RECHECK: ${{ inputs.recheck }}
         run: |
           git config user.name "simplified-health-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -76,7 +87,7 @@ jobs:
             echo "No new articles today."
             exit 0
           fi
-          if [ "${{ github.event.inputs.recheck }}" = "true" ]; then
+          if [ "$RECHECK" = "true" ]; then
             git commit -m "Re-check and correct existing summaries, $(date -u +%Y-%m-%d)"
           else
             git commit -m "Add research summaries for $(date -u +%Y-%m-%d)"

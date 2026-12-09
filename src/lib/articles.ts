@@ -25,8 +25,8 @@ export type StudySource = {
 
 /** Facts about the study. Each is only shown when it was recorded from the paper. */
 export type StudyFacts = {
-  /** Whether the writer had the whole paper or only its abstract */
-  basis?: "full-text" | "abstract";
+  /** What the writer could read: the paper's text, the first part of a very long one, or only the abstract */
+  basis?: "full-text" | "full-text-cut" | "abstract";
   participants?: string;
   population?: string;
   duration?: string;
@@ -78,8 +78,14 @@ function headingId(text: string): string {
     .replace(/^-|-$/g, "");
 }
 
-/** Markdown to HTML. Headings get ids, and raw HTML in the source is dropped. */
-function renderBody(markdown: string): { html: string; headings: { id: string; text: string }[] } {
+const escapeAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * Markdown to HTML. The text is written by an AI model from papers we do not
+ * control, so it is treated as untrusted: raw HTML and images are dropped, and
+ * a link is only kept when it is an ordinary web, mail or in-site address.
+ */
+export function renderBody(markdown: string): { html: string; headings: { id: string; text: string }[] } {
   const headings: { id: string; text: string }[] = [];
   const md = new Marked({
     renderer: {
@@ -94,6 +100,18 @@ function renderBody(markdown: string): { html: string; headings: { id: string; t
       // Summaries are plain markdown. Anything that looks like HTML is not rendered.
       html() {
         return "";
+      },
+      link({ href, tokens }) {
+        const text = this.parser.parseInline(tokens);
+        const url = href.trim();
+        const outside = /^https?:\/\//i.test(url);
+        if (!outside && !/^(mailto:|\/(?!\/)|#)/i.test(url)) return text;
+        return outside
+          ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`
+          : `<a href="${escapeAttr(url)}">${text}</a>`;
+      },
+      image({ text }) {
+        return escapeAttr(text);
       },
     },
   });
@@ -151,7 +169,10 @@ function parseArticle(filename: string): Article | null {
       openAccess: typeof data.source.openAccess === "boolean" ? data.source.openAccess : undefined,
     },
     study: {
-      basis: study.basis === "full-text" || study.basis === "abstract" ? study.basis : undefined,
+      basis:
+        study.basis === "full-text" || study.basis === "full-text-cut" || study.basis === "abstract"
+          ? study.basis
+          : undefined,
       participants: str(study.participants),
       population: str(study.population),
       duration: str(study.duration),
@@ -213,7 +234,7 @@ export function getRelatedArticles(article: Article, limit = 3): Article[] {
 /** The parts of an article a card needs. Small enough to hand to the browser. */
 export type ArticleCardData = Pick<
   Article,
-  "slug" | "title" | "summary" | "topic" | "date" | "evidence" | "studyType" | "readingMinutes" | "stage"
+  "slug" | "title" | "summary" | "topic" | "date" | "evidence" | "studyType" | "readingMinutes"
 > & { sourceYear: number; journal: string };
 
 export function toCardData(a: Article): ArticleCardData {
@@ -226,7 +247,6 @@ export function toCardData(a: Article): ArticleCardData {
     evidence: a.evidence,
     studyType: a.studyType,
     readingMinutes: a.readingMinutes,
-    stage: a.stage,
     sourceYear: a.source.year,
     journal: a.source.journal,
   };

@@ -126,6 +126,12 @@ export async function fetchByPmid(pmid: string): Promise<{
   };
 }
 
+function codePoint(n: number): string {
+  // Thin, hair and non-breaking spaces read better as a plain space.
+  if (n === 0xa0 || (n >= 0x2000 && n <= 0x200a) || n === 0x202f) return " ";
+  return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "";
+}
+
 function stripTags(xml: string): string {
   return xml
     .replace(/<xref[^>]*>[\s\S]*?<\/xref>/g, "")
@@ -135,11 +141,27 @@ function stripTags(xml: string): string {
     .replace(/<\/title>/g, "\n")
     .replace(/<\/p>/g, "\n")
     .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
+    // Character references such as &#x2013; (a dash) or &#177; (plus-minus) become the character itself.
+    .replace(/&#x([0-9a-f]{1,6});/gi, (_, hex: string) => codePoint(parseInt(hex, 16)))
+    .replace(/&#(\d{1,7});/g, (_, dec: string) => codePoint(parseInt(dec, 10)))
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+/** What the writer and the checker were able to read of a paper. */
+export type StudyBasis = "full-text" | "full-text-cut" | "abstract";
+
+/** Added where a long paper's text stops, so the reader of the text knows it is not the end. */
+export const TRUNCATION_MARK = "[Full text truncated]";
+
+export function basisOf(fullText: string | null): StudyBasis {
+  if (fullText === null) return "abstract";
+  return fullText.includes(TRUNCATION_MARK) ? "full-text-cut" : "full-text";
 }
 
 /** Words that mark a funding or conflict-of-interest statement. */
@@ -147,8 +169,9 @@ const DECLARATION = /fund|financial support|competing interest|conflicts? of int
 
 /**
  * Reduce a paper's full-text XML to plain text: the body, plus the funding and
- * conflict-of-interest statements, which sit outside the body. Returns null
- * when the file holds no usable full text.
+ * conflict-of-interest statements, which sit outside the body. Tables, figures
+ * and the reference list are left out, and a very long body is cut at
+ * `maxChars` and marked. Returns null when the file holds no usable full text.
  */
 export function fullTextFromXml(xml: string, maxChars = 40000): string | null {
   if (!xml.includes("<body")) return null;
@@ -175,7 +198,7 @@ export function fullTextFromXml(xml: string, maxChars = 40000): string | null {
     .join("\n")
     .slice(0, 6000);
 
-  const main = body.length > maxChars ? body.slice(0, maxChars) + "\n\n[Full text truncated]" : body;
+  const main = body.length > maxChars ? body.slice(0, maxChars) + `\n\n${TRUNCATION_MARK}` : body;
   return declarations.length > 40
     ? `${main}\n\n## Declarations (funding, conflicts of interest, acknowledgements)\n${declarations}`
     : main;

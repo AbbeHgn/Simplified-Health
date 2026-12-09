@@ -3,7 +3,7 @@ title: "Does one bad night of sleep slow muscle building?"
 finding: "One sleepless night slowed muscle protein building by about 18% the next day"
 summary: "In a small study of 13 young adults, staying awake all night led to muscle protein being built about 18% more slowly the next afternoon than after a normal night's sleep."
 topic: muscle-growth
-date: "2026-11-28"
+date: "2026-12-07"
 evidence: early
 studyType: "Randomised crossover trial, 13 people, one night per condition"
 source:
@@ -32,6 +32,10 @@ accuracyCheck:
 corrections:
   - date: "2026-12-07"
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
+  - date: "2026-12-09"
+    note: "The publication date on this page was wrong. It showed 28 November 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
+  - date: "2026-12-09"
+    note: "The text under the evidence heading began with the word Early. Our scale now calls that level Limited evidence, as the label at the top of the page says. The text now uses the same words. The rating itself did not change."
 ---
 
 ## What they studied
@@ -50,7 +54,7 @@ They did no hard exercise in the two days before each test. On the test day ever
 
 ## How strong is this evidence?
 
-Early. The design has real strengths: the order was random, and each person was compared with themselves. The authors declared no conflicts of interest.
+Limited evidence. The design has real strengths: the order was random, and each person was compared with themselves. The authors declared no conflicts of interest.
 
 But there are important limits:
 - Only 13 people, all young and healthy.

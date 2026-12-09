@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { glossary } from "@/content/glossary";
 import PageHeader from "@/components/PageHeader";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Glossary",
   description: "Research jargon explained in plain words: meta-analysis, placebo, hypertrophy, confounder and more.",
-  alternates: { canonical: "/glossary" },
-};
+  path: "/glossary",
+});
 
 export default function GlossaryPage() {
   const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term));

@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 
 const values: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Microscope, title: "Evidence first", text: "We start from published studies, not from opinions or trends." },
-  { icon: FileText, title: "Original sources", text: "Every summary links to the study it describes, with its DOI." },
-  { icon: Languages, title: "Plain English", text: "No jargon left unexplained. Hard words are defined beside the text." },
+  { icon: FileText, title: "Original sources", text: "Every summary links to the study it describes and gives its DOI." },
+  { icon: Languages, title: "Plain English", text: "Short sentences and everyday words. Technical terms are defined beside the text." },
   { icon: Target, title: "Practical takeaways", text: "What the finding could mean for an ordinary week, stated carefully." },
   { icon: Eye, title: "Limits in the open", text: "Each summary says how strong the evidence is and what it cannot show." },
   { icon: ShieldCheck, title: "No sensationalism", text: "No miracle claims, no advertising, no sponsored products." },
@@ -42,7 +42,7 @@ const values: { icon: LucideIcon; title: string; text: string }[] = [
 const steps = [
   {
     title: "Search",
-    text: "Each morning a program searches Europe PMC, a public research library that includes PubMed, for new studies on our topics.",
+    text: "A program searches Europe PMC, a public research library that includes PubMed, for new studies on our topics.",
   },
   {
     title: "Filter",
@@ -54,7 +54,7 @@ const steps = [
   },
   {
     title: "Check",
-    text: "A second, independent AI pass compares every claim and number with the study. Failing summaries are not published.",
+    text: "A second, separate AI pass compares the claims and numbers with the study. A summary that fails is not published.",
   },
 ];
 
@@ -221,7 +221,8 @@ export default function HomePage() {
         {/* Tools */}
         <section className="pt-16 md:pt-20">
           <SectionHeader eyebrow="Tools" title="Put the research to work">
-            Training plans built from fixed, published rules. They run in your browser and cost nothing.
+            Training plans built from fixed rules, with the studies behind the main ones. They run in your browser
+            and cost nothing.
           </SectionHeader>
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
             <div className="on-forest rounded-xl bg-forest p-7 text-on-forest-soft md:p-9">
@@ -231,7 +232,7 @@ export default function HomePage() {
               <h3 className="mb-3 text-[1.6rem]">Workout plan finder</h3>
               <p className="mb-6 max-w-lg">
                 Answer six questions about your goal, schedule and equipment and get a week of training with
-                exercises, sets, reps and rest. Each rule in the plan links to the study behind it.
+                exercises, sets, reps and rest. The plan lists the studies behind its main rules.
               </p>
               <Link href="/workouts/plan-finder" className="btn btn-lime">
                 Find my workout

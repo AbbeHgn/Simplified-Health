@@ -10,11 +10,13 @@ import { test } from "node:test";
 import matter from "gray-matter";
 import { glossary } from "../src/content/glossary";
 import { topics } from "../src/content/topics";
-import { getActiveTopics, getAllArticles, getRelatedArticles } from "../src/lib/articles";
+import { getActiveTopics, getAllArticles, getRelatedArticles, renderBody } from "../src/lib/articles";
 
 const DIR = path.join(process.cwd(), "src", "content", "articles");
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".md"));
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+/** The day the first summary was committed. Nothing was published before it. */
+const SITE_START = "2026-12-07";
 const glossarySlugs = new Set(glossary.map((g) => g.slug));
 const topicSlugs = new Set<string>(topics.map((t) => t.slug));
 
@@ -32,6 +34,7 @@ for (const file of files) {
     }
     assert.ok(topicSlugs.has(data.topic), `unknown topic ${data.topic}`);
     assert.match(String(data.date), ISO);
+    assert.ok(String(data.date) >= SITE_START, "a summary cannot be dated before the site existed");
     assert.ok(["strong", "moderate", "limited", "mixed", "insufficient", "early"].includes(data.evidence));
     assert.ok(data.takeaways.length >= 2 && data.takeaways.length <= 4, "2 to 4 takeaways");
     assert.ok(content.trim().length > 400, "body text is present");
@@ -104,4 +107,22 @@ test("related summaries never include the summary itself", () => {
     assert.ok(related.length <= 3);
     assert.ok(related.every((r) => r.slug !== a.slug));
   }
+});
+
+test("summary text cannot carry scripts, unsafe links or outside images", () => {
+  const { html } = renderBody(
+    [
+      "A [safe link](https://example.org/a?b=1&c=2) and an [in-site link](/glossary#placebo).",
+      "A [bad link](javascript:alert(1)) and a [data link](data:text/html,x).",
+      "![a chart](https://example.org/track.png)",
+      "<script>alert(1)</script><img src=x onerror=alert(1)>",
+    ].join("\n\n"),
+  );
+  assert.ok(html.includes('href="https://example.org/a?b=1&amp;c=2"'), html);
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.ok(html.includes('href="/glossary#placebo"'));
+  assert.ok(!/href="(javascript|data):/i.test(html), html);
+  assert.ok(!/<img/i.test(html), "images are not loaded from summary text");
+  assert.ok(!/<script/i.test(html), "raw HTML is not passed through");
+  assert.ok(!/<[^>]+\bon[a-z]+=/i.test(html), html);
 });

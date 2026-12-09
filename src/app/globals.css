@@ -317,21 +317,6 @@ h4 {
     color: var(--ev-insufficient);
   }
 
-  /* Placeholder block shown while something loads */
-  .skeleton {
-    border-radius: 0.5rem;
-    background: linear-gradient(90deg, var(--sunk) 25%, var(--line) 37%, var(--sunk) 63%);
-    background-size: 400% 100%;
-    animation: skeleton 1.4s ease infinite;
-  }
-  @keyframes skeleton {
-    0% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0 50%;
-    }
-  }
 }
 
 /* Long-form text: articles and the policy pages */
@@ -416,24 +401,48 @@ h4 {
   font-weight: 650;
 }
 
-/* Printing a workout plan: paper-friendly, no site chrome */
+/*
+ * Printing a summary or a workout plan: paper-friendly, no site chrome. Every
+ * colour is set here, so a page printed from dark mode is still dark on white.
+ */
 @media print {
   :root {
+    color-scheme: light;
     --canvas: #ffffff;
     --surface: #ffffff;
     --tint: #ffffff;
     --sunk: #ffffff;
+    --forest: #ffffff;
+    --forest-raised: #ffffff;
     --ink: #000000;
     --ink-soft: #222222;
     --ink-faint: #444444;
+    --on-forest: #000000;
+    --on-forest-soft: #222222;
     --line: #bbbbbb;
+    --line-strong: #888888;
+    --primary: #2b6650;
+    --on-primary: #ffffff;
+    --link: #1f4d3c;
+    --lime: #1f4d3c;
+    --ev-strong-bg: #ffffff;
+    --ev-strong: #1d5536;
+    --ev-moderate-bg: #ffffff;
+    --ev-moderate: #1c4e60;
+    --ev-limited-bg: #ffffff;
+    --ev-limited: #63480a;
+    --ev-mixed-bg: #ffffff;
+    --ev-mixed: #4f3b73;
+    --ev-insufficient-bg: #ffffff;
+    --ev-insufficient: #454f49;
+    --warn-bg: #ffffff;
+    --warn: #7a3c12;
   }
   body {
     font-size: 11pt;
     line-height: 1.45;
   }
-  header,
-  footer,
+  /* The site header and footer carry this class. Headers inside a page hold its title, so they print. */
   .no-print {
     display: none !important;
   }

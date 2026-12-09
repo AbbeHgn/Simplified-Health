@@ -7,13 +7,14 @@ import { ArrowRight } from "lucide-react";
 import ArticleCard from "@/components/ArticleCard";
 import PageHeader from "@/components/PageHeader";
 import TopicIcon from "@/components/ui/TopicIcon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The weekly roundup",
   description:
     "One page per week: every new study we explained, with the single most useful takeaway from each. Come back on Mondays.",
-  alternates: { canonical: "/weekly" },
-};
+  path: "/weekly",
+});
 
 function formatRange(monday: string, sunday: string): string {
   const day = (iso: string) =>

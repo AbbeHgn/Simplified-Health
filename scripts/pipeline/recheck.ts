@@ -21,7 +21,7 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import matter from "gray-matter";
 import type { TopicSlug } from "../../src/content/topics";
-import { fetchByPmid, fetchOpenAccessFullText, type Candidate } from "./sources";
+import { basisOf, type Candidate, fetchByPmid, fetchOpenAccessFullText } from "./sources";
 import { renderMarkdown, summarise } from "./summarise";
 import { checkSummary, describeIssues, summaryAsText } from "./verify";
 
@@ -132,7 +132,7 @@ async function main() {
           fs.writeFileSync(
             filePath,
             renderMarkdown(candidate, out, String(data.date), {
-              hadFullText: fullText !== null,
+              basis: basisOf(fullText),
               check: { date: today, claims: again.claims.length },
               corrections: [...earlier, note],
             }),

@@ -412,7 +412,7 @@ function round5(n: number): number {
 const evidence: Record<string, EvidenceNote> = {
   volume: {
     title: "Around 10 sets per muscle per week",
-    text: "A meta-analysis of 15 studies found muscle growth rose with weekly sets, with 10 or more sets per muscle giving the most.",
+    text: "A meta-analysis of 15 studies found that more weekly sets went with more muscle growth. Ten or more sets per muscle looked best, but that step was not statistically clear, so we use 10 as a practical target and not a proven number.",
     href: "/articles/how-many-sets-per-week-to-build-muscle",
   },
   frequency: {
@@ -429,12 +429,12 @@ const evidence: Record<string, EvidenceNote> = {
   },
   protein: {
     title: "About 1.6 g of protein per kilo",
-    text: "Across 49 trials, extra protein helped muscle and strength gains up to roughly 1.6 g per kg of bodyweight a day. More than that added little.",
+    text: "Across 49 trials, extra protein added a little muscle and strength on top of training. Muscle gains seemed to level off at around 1.6 g per kg of bodyweight a day, though the exact point is uncertain.",
     href: "/articles/how-much-protein-do-you-really-need",
   },
   sleep: {
     title: "Sleep is part of the plan",
-    text: "In a lab study, one night without sleep cut the rate of muscle building by 18%.",
+    text: "In a small lab study of 13 young adults, one night without sleep slowed muscle protein building by about 18% the next day.",
     href: "/articles/one-bad-night-slows-muscle-building",
   },
   who: {
@@ -445,7 +445,7 @@ const evidence: Record<string, EvidenceNote> = {
   },
   strengthHealth: {
     title: "A little strength work goes a long way",
-    text: "Pooling 16 long-term studies, people who did 30 to 60 minutes of muscle strengthening a week had a 10 to 17% lower risk of early death, heart disease and cancer.",
+    text: "Pooling 16 long-term studies, people who did muscle-strengthening exercise had a 10 to 17% lower risk of early death, heart disease and cancer than people who did none. The link was strongest at about 30 to 60 minutes a week. It is a link, not proof of cause.",
     href: "https://pubmed.ncbi.nlm.nih.gov/35228201/",
     external: true,
   },
@@ -509,14 +509,14 @@ export function buildPlan(input: PlanInput): Plan {
       );
     } else {
       nutrition.push(
-        `Aim for about ${round5(ref * 1.6)} g of protein a day${adjusted ? " (worked out from a healthy weight for your height, not your current weight)" : ""}. That is 1.6 g per kilo, the point where studies stop seeing extra benefit.`,
+        `Aim for about ${round5(ref * 1.6)} g of protein a day${adjusted ? " (worked out from a healthy weight for your height, not your current weight)" : ""}. That is 1.6 g per kilo, around where muscle gains seemed to level off in the research.`,
       );
     }
   } else {
     nutrition.push(
       goal === "health"
         ? "Aim for 1.2 to 1.6 g of protein per kilo of bodyweight a day, spread over your meals."
-        : "Aim for about 1.6 g of protein per kilo of bodyweight a day. Studies stop seeing extra benefit beyond that.",
+        : "Aim for about 1.6 g of protein per kilo of bodyweight a day. That is around where muscle gains seemed to level off in the research.",
     );
   }
   if (goal === "muscle") {
@@ -531,7 +531,7 @@ export function buildPlan(input: PlanInput): Plan {
     nutrition.push("Eat enough to recover. Heavy lifting on very little food rarely goes well.");
   } else {
     nutrition.push(
-      "Fill most of your plate with vegetables, fruit, whole grains, beans, fish and olive oil. That pattern has the best evidence for heart and brain health.",
+      "Fill most of your plate with vegetables, fruit, whole grains, beans, fish and olive oil. A large trial found fewer heart attacks and strokes with a diet like this.",
     );
   }
 
@@ -564,7 +564,7 @@ export function buildPlan(input: PlanInput): Plan {
 
   /* Recovery */
   const recovery: string[] = [
-    "Aim for seven to eight hours of sleep. Muscle is built while you rest, not while you train.",
+    "Give yourself time for a full night's sleep. Muscle is built while you rest, not while you train.",
     days.length >= 5
       ? "Keep at least one full rest day a week."
       : "Leave a day between sessions that train the same muscles.",

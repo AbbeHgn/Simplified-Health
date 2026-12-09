@@ -32,13 +32,16 @@ function read(): SavedItem[] {
   return cachedList;
 }
 
-function write(list: SavedItem[]) {
+/** Returns false when the browser would not store the list (storage blocked or full). */
+function write(list: SavedItem[]): boolean {
+  let stored = true;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
-    /* storage is full or blocked: saving quietly does nothing */
+    stored = false;
   }
   listeners.forEach((l) => l());
+  return stored;
 }
 
 export function subscribeSaved(listener: () => void): () => void {
@@ -53,15 +56,16 @@ export function subscribeSaved(listener: () => void): () => void {
 export const getSaved = (): SavedItem[] => read();
 export const getSavedOnServer = (): SavedItem[] => EMPTY;
 
-export function toggleSaved(item: Omit<SavedItem, "savedAt">): void {
+/** Saves or removes a summary. Returns false when the browser refused to store it. */
+export function toggleSaved(item: Omit<SavedItem, "savedAt">): boolean {
   const list = read();
-  write(
+  return write(
     list.some((x) => x.slug === item.slug)
       ? list.filter((x) => x.slug !== item.slug)
       : [{ ...item, savedAt: new Date().toISOString() }, ...list],
   );
 }
 
-export function removeSaved(slug: string): void {
-  write(read().filter((x) => x.slug !== slug));
+export function removeSaved(slug: string): boolean {
+  return write(read().filter((x) => x.slug !== slug));
 }
