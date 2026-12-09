@@ -35,6 +35,8 @@ corrections:
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
   - date: "2026-12-09"
     note: "The publication date on this page was wrong. It showed 25 November 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
+  - date: "2026-12-09"
+    note: "The text under the evidence heading began with the word Early. Our scale now calls that level Limited evidence, as the label at the top of the page says. The text now uses the same words. The rating itself did not change."
 ---
 
 ## What they studied
@@ -64,7 +66,7 @@ These are **relative** differences. They compare one group with another. They do
 
 ## How strong is this evidence?
 
-Early. This is a single **observational** study of 923 people. That means the researchers watched what people already ate. They did not ask anyone to change their diet.
+Limited evidence. This is a single **observational** study of 923 people. That means the researchers watched what people already ate. They did not ask anyone to change their diet.
 
 This matters. People who eat in a certain way often differ in other ways too, such as income, education, exercise or general health. These other factors are called **confounders**. The researchers adjusted for some factors, but the abstract does not say which ones, and adjustment can never remove every confounder.
 
