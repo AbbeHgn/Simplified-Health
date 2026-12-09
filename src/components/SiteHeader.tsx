@@ -43,6 +43,8 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
   const [menuOpen, setMenuOpen] = useState(false);
   const [topicsOpen, setTopicsOpen] = useState(false);
   const topicsRef = useRef<HTMLDivElement>(null);
+  const topicsButton = useRef<HTMLButtonElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const topicsId = useId();
 
@@ -51,6 +53,9 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
     if (!menuOpen && !topicsOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        // Put the keyboard back on the button that opened the list, so it is not lost in a hidden one.
+        if (topicsOpen) topicsButton.current?.focus();
+        else if (menuOpen) menuButton.current?.focus();
         setMenuOpen(false);
         setTopicsOpen(false);
       }
@@ -84,8 +89,16 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
           >
             {links[0].label}
           </Link>
-          <div className="relative" ref={topicsRef}>
+          <div
+            className="relative"
+            ref={topicsRef}
+            // Tabbing past the last topic closes the list, so it does not stay open over the page.
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setTopicsOpen(false);
+            }}
+          >
             <button
+              ref={topicsButton}
               type="button"
               aria-expanded={topicsOpen}
               aria-controls={topicsId}
@@ -147,6 +160,7 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
             Find my workout
           </Link>
           <button
+            ref={menuButton}
             type="button"
             aria-expanded={menuOpen}
             aria-controls={menuId}

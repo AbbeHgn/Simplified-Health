@@ -6,6 +6,7 @@ import { getAllArticles, getArticle, getRelatedArticles, toCardData } from "@/li
 import { evidenceLabel, formatDate } from "@/lib/article-format";
 import { getTopic } from "@/content/topics";
 import { getTerm } from "@/content/glossary";
+import { pageMetadata } from "@/lib/metadata";
 import { reportUrl, site } from "@/lib/site";
 import ArticleActions from "@/components/ArticleActions";
 import ArticleCard from "@/components/ArticleCard";
@@ -25,20 +26,16 @@ export async function generateMetadata({ params }: PageProps<"/articles/[slug]">
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.summary,
-    alternates: { canonical: `/articles/${article.slug}` },
-    openGraph: {
-      type: "article",
-      title: article.title,
-      description: article.summary,
-      url: `/articles/${article.slug}`,
-      publishedTime: article.date,
-      modifiedTime: article.updated ?? article.date,
+    path: `/articles/${article.slug}`,
+    article: {
+      published: article.date,
+      modified: article.updated ?? article.date,
       section: getTopic(article.topic)?.name,
     },
-  };
+  });
 }
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
@@ -49,6 +46,14 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
     </div>
   );
 }
+
+/** What was read to write the summary, in the reader's words. Tables and figures are never read. */
+const basisLabel = {
+  "full-text": "The full text of the paper, without its tables and figures",
+  "full-text-cut":
+    "The first part of the paper's text, without its tables and figures. The paper was too long to read to the end",
+  abstract: "The published abstract only",
+} as const;
 
 function listInWords(items: string[]): string {
   if (items.length <= 1) return items.join("");
@@ -243,7 +248,8 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
                 The original study
               </h2>
               <p className="mb-4 text-ink-soft">
-                Everything on this page comes from this paper. Where a detail is missing we say so instead of guessing.
+                The summary on this page is based on this one paper. Where a detail is missing we say so instead of
+                guessing.
               </p>
               <p className="mb-1 font-serif text-[1.15rem] font-semibold leading-snug text-ink">{source.title}</p>
               {source.authors && <p className="mb-4 text-[0.97rem] text-ink-soft">{source.authors}</p>}
@@ -261,12 +267,12 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
                   .filter((f) => f.value)
                   .map((f) => (
                     <Fact key={f.label} label={f.label}>
-                      {/^not /i.test(f.value!) ? <span className="text-ink-soft">{f.value}</span> : f.value}
+                      {/^(not |we did not find)/i.test(f.value!) ? <span className="text-ink-soft">{f.value}</span> : f.value}
                     </Fact>
                   ))}
                 {study.basis && (
                   <Fact label="What we read">
-                    {study.basis === "full-text" ? "The full paper" : "The published abstract only"}
+                    {basisLabel[study.basis]}
                   </Fact>
                 )}
                 <Fact label="DOI">

@@ -74,15 +74,15 @@ function VolumeChart({ plan }: { plan: Plan }) {
     <section className="print-break-avoid card p-5 md:p-6">
       <h3 className="text-xl mb-1">Hard sets per muscle each week</h3>
       <p className="text-base text-ink-soft mb-5">
-        The dotted line marks 10 sets, where{" "}
+        The dotted line marks 10 sets, our practical target. In{" "}
         <Link
           href="/articles/how-many-sets-per-week-to-build-muscle"
           className="underline underline-offset-4 decoration-primary/50 hover:decoration-primary"
         >
           the research
         </Link>{" "}
-        saw the most growth. Five to nine sets still builds muscle. Helper muscles count as half a
-        set, like triceps in a bench press.
+        more weekly sets went with more growth, without a proven best number. Fewer sets still build
+        muscle. Helper muscles count as half a set, like triceps in a bench press.
       </p>
       <ul className="space-y-2.5">
         {plan.volume.map((v) => (
@@ -163,7 +163,7 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
           </Link>
           .
         </p>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {plan.days.map((d, i) => (
             <DayCard key={d.weekday} day={d} index={i} />
           ))}
@@ -172,7 +172,7 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
 
       <section>
         <h2 className="text-2xl mb-5">How to make it work</h2>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <TipList title="How hard to push" icon="target" items={[plan.effort]} />
           <TipList title="How to progress" icon="trending" items={plan.progression} />
           <TipList title="Eating" icon="utensils" items={plan.nutrition} />
@@ -194,7 +194,8 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
       <section>
         <h2 className="text-2xl mb-2">The research behind this plan</h2>
         <p className="text-ink-soft mb-5 max-w-3xl">
-          Every choice in the plan follows a study. Here are the main ones.
+          The main rules in this plan follow published research, listed here. Other details, such as
+          which exercises are chosen and how to add weight, follow common coaching practice.
         </p>
         <ul className="grid gap-4 md:grid-cols-2">
           {plan.evidence.map((e) => (

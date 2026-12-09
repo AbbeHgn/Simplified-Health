@@ -3,7 +3,7 @@ title: "Does the MIND diet protect memory and thinking?"
 finding: "A three-year MIND diet trial found no extra benefit for memory and thinking"
 summary: "In a three-year trial of 604 older adults, the brain-focused MIND diet was compared with a control diet. Both included mild calorie cutting. Thinking scores rose a little in both groups, and the MIND diet did no better."
 topic: brain-foods
-date: "2026-12-02"
+date: "2026-12-07"
 evidence: mixed
 studyType: "Randomised controlled trial, 604 people, 3 years"
 source:
@@ -33,6 +33,8 @@ accuracyCheck:
 corrections:
   - date: "2026-12-07"
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
+  - date: "2026-12-09"
+    note: "The publication date on this page was wrong. It showed 2 December 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
 ---
 
 ## What they studied

@@ -8,13 +8,14 @@ import { reportUrl, site } from "@/lib/site";
 import EvidenceBadge from "@/components/EvidenceBadge";
 import PageHeader from "@/components/PageHeader";
 import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/TableOfContents";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Editorial methodology",
   description:
     "How studies are selected, how each summary is written by AI and checked, what the five evidence ratings mean, what AI cannot do, and how corrections work.",
-  alternates: { canonical: "/how-we-work" },
-};
+  path: "/how-we-work",
+});
 
 const toc = [
   { id: "selection", text: "1. How studies are selected" },
@@ -76,9 +77,10 @@ export default function MethodologyPage() {
           <div className="prose-cozy">
             <h2 id="selection">1. How studies are selected</h2>
             <p>
-              Every day a program searches <a href="https://europepmc.org/">Europe PMC</a>, a public research
-              library that includes everything in PubMed, for studies on our topics published in the last two
-              weeks (45 days for longevity, where good studies are rarer).
+              A program searches <a href="https://europepmc.org/">Europe PMC</a>, a public research library that
+              includes everything in PubMed, for studies on our topics published in the last two weeks (45 days for
+              longevity, where good studies are rarer). The search runs at most once a day, and a day is sometimes
+              missed.
             </p>
             <ul>
               <li>
@@ -163,8 +165,8 @@ export default function MethodologyPage() {
             <h2 id="writing">4. How a summary is written</h2>
             <p>
               The summaries are written by an AI model (Claude, made by Anthropic), not by a person. It reads the
-              study, in full when the paper is open access and otherwise the published abstract only, and writes
-              under fixed rules:
+              text of the paper when the paper is open access, and otherwise the published abstract only, and
+              writes under fixed rules:
             </p>
             <ul>
               <li>Use only what the paper says. Never invent a number or fill a gap from memory.</li>
@@ -177,8 +179,8 @@ export default function MethodologyPage() {
             <p>
               Each summary records the facts of the study: who took part, how many, for how long, who paid for it
               and what conflicts of interest the authors declared. When the text we read does not state one of
-              these, the summary says so. It is never guessed. Each summary also shows whether it was written from
-              the full paper or from the abstract only.
+              these, the summary says so. It is never guessed. Each summary also shows what was read: the text of
+              the paper, the first part of a very long paper, or the abstract only.
             </p>
 
             <h2 id="accuracy">5. How accuracy is checked</h2>
@@ -232,7 +234,7 @@ export default function MethodologyPage() {
                   { name: stageLabel.draft.label, text: stageLabel.draft.description, used: true },
                   {
                     name: "AI-assisted review",
-                    text: "Written by AI and passed the independent AI accuracy check. This is the minimum for publication.",
+                    text: "Written by AI and passed the independent AI accuracy check. Every new summary must reach this before it is published.",
                     used: true,
                   },
                   {
@@ -314,6 +316,11 @@ export default function MethodologyPage() {
                 limits and often funding, so those summaries are more cautious and less detailed.
               </li>
               <li>
+                Even for an open-access paper, both read the running text only. They do not see its tables or
+                figures, where many of a paper&apos;s numbers are, and a very long paper is cut off after about
+                40,000 characters. The summary says so when that happened.
+              </li>
+              <li>
                 The checker confirms that the summary matches the paper. It cannot tell whether the paper itself is
                 wrong, has been disputed since, or has been retracted after we published.
               </li>
@@ -334,10 +341,15 @@ export default function MethodologyPage() {
               down and say so.
             </p>
             <p>
-              The checker is also run again over summaries already on the site. On 7 December 2026 that re-check
-              flagged the ten summaries published before the accuracy check existed. Nine were rewritten, passed, and
-              carry a note. One had its flagged points fixed separately and does not have a passed check on record
-              yet, which its page shows.
+              The checker is also run again over summaries already on the site. On 7 December 2026 it was run over
+              the ten summaries published before the accuracy check existed. None passed: seven had problems and
+              three could not be checked that day. Nine were then rewritten, passed, and carry a note. One had its
+              flagged points fixed separately and does not have a passed check on record yet, which its page shows.
+            </p>
+            <p>
+              On 9 December 2026 an audit of the site found that nine of those early summaries showed a publication
+              date from before the site went live. The dates were corrected to the real one, 7 December 2026, and
+              each of those pages carries a note.
             </p>
 
             <h2 id="independence">10. Funding and conflicts of interest</h2>
@@ -355,12 +367,14 @@ export default function MethodologyPage() {
             <h2 id="tools">11. Workout plans and videos</h2>
             <p>
               The <Link href="/workouts">workout plans</Link> are not written by AI on the spot. They come from
-              fixed rules taken from published research, and each plan lists the studies behind it. They are general
-              guidance for healthy adults. They have not been reviewed by a doctor or physiotherapist and they
+              fixed rules. The main ones, such as how often to train a muscle and how much protein to aim for,
+              follow published research, and each plan lists those studies. The rest, such as which exercises are
+              chosen and how to add weight, follows common coaching practice and not one particular study. The
+              plans are general guidance for healthy adults. They have not been reviewed by a doctor or physiotherapist and they
               cannot know your history.
             </p>
             <p>
-              Topic pages suggest a few videos from public health bodies, universities and TED. We pick them by hand
+              Topic pages suggest a few videos from public health bodies and TED. We pick them by hand
               and play them through YouTube&apos;s own player, so they stay the work of the people who made them.
               They have not been through our accuracy check.
             </p>

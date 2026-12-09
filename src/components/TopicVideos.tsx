@@ -14,7 +14,7 @@ function VideoCard({ video }: { video: Video }) {
 
   return (
     <li className="card flex flex-col overflow-hidden">
-      <div className="relative aspect-video bg-[#112b24]">
+      <div className="relative aspect-video bg-forest">
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
@@ -27,17 +27,17 @@ function VideoCard({ video }: { video: Video }) {
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-[#f5f5ef]"
+            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-on-forest"
           >
             <span
               aria-hidden
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-[#c6f0b5] text-[#112b24] transition group-hover:scale-105"
+              className="flex h-14 w-14 items-center justify-center rounded-full bg-lime text-[#112b24] transition group-hover:scale-105"
             >
               <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
             </span>
             <span className="font-serif text-lg font-semibold leading-snug">{video.title}</span>
             <span className="sr-only">Play video</span>
-            <span className="text-sm text-[#f5f5ef]/70">Plays from YouTube</span>
+            <span className="text-sm text-on-forest-soft">Plays from YouTube</span>
           </button>
         )}
       </div>
@@ -64,7 +64,7 @@ export default function TopicVideos({ videos }: { videos: Video[] }) {
     <section aria-labelledby="watch-h" className="mt-14">
       <h2 id="watch-h" className="text-2xl mb-2">Watch</h2>
       <p className="text-ink-soft mb-6 max-w-3xl">
-        Good explainers from researchers and public health bodies. They are made by others and have
+        Explainers from public health bodies and TED. They are made by others and have
         not been through our accuracy check, so treat them as an introduction, not the last word.
       </p>
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

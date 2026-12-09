@@ -4,13 +4,14 @@ import { getTopic } from "@/content/topics";
 import { getTerm } from "@/content/glossary";
 import PageHeader from "@/components/PageHeader";
 import ResearchBrowser from "@/components/ResearchBrowser";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "All research summaries",
   description:
     "Every study we have explained in plain words. Search by keyword, or filter by topic and by how strong the evidence is.",
-  alternates: { canonical: "/research" },
-};
+  path: "/research",
+});
 
 export default function ResearchPage() {
   const articles = getAllArticles().map((a) => ({
@@ -40,6 +41,12 @@ export default function ResearchPage() {
         lead="Every study we have explained so far, newest first. Search for a word, or narrow it down by topic and by how strong the evidence is."
       />
       <div className="container-page py-10 md:py-12">
+        <noscript>
+          <p className="mb-6 max-w-2xl rounded-lg bg-warn-bg p-4 text-warn">
+            Search and filters need JavaScript, which is switched off in your browser. Every summary is still
+            listed below.
+          </p>
+        </noscript>
         <ResearchBrowser articles={articles} topics={topics} />
       </div>
     </>

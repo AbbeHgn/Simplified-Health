@@ -17,7 +17,7 @@ import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { topics, type TopicSlug } from "../../src/content/topics";
 import { defaultMaxArticles } from "./config";
-import { fetchOpenAccessFullText, searchTopic, type Candidate } from "./sources";
+import { basisOf, fetchOpenAccessFullText, searchTopic, type Candidate } from "./sources";
 import { loadSeen, rankCandidates, saveSeen } from "./select";
 import { renderMarkdown, slugify, summarise } from "./summarise";
 import { checkSummary, describeIssues, summaryAsText } from "./verify";
@@ -109,7 +109,7 @@ async function main() {
       fs.writeFileSync(
         path.join(ARTICLES_DIR, `${slug}.md`),
         renderMarkdown(c, out, today, {
-          hadFullText: fullText !== null,
+          basis: basisOf(fullText),
           check: { date: today, claims: check.claims.length },
         }),
       );

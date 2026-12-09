@@ -9,6 +9,7 @@ import PageHeader from "@/components/PageHeader";
 import TopicVideos from "@/components/TopicVideos";
 import TopicIcon from "@/components/ui/TopicIcon";
 import { videos } from "@/content/videos";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return topics.map((t) => ({ slug: t.slug }));
@@ -19,13 +20,13 @@ export async function generateMetadata({ params }: PageProps<"/topics/[slug]">):
   const topic = getTopic(slug);
   if (!topic) return {};
   const empty = getArticlesByTopic(topic.slug).length === 0;
-  return {
+  return pageMetadata({
     title: `${topic.name} research, explained`,
     description: topic.description,
-    alternates: { canonical: `/topics/${topic.slug}` },
+    path: `/topics/${topic.slug}`,
     // A topic with no summaries yet is kept out of search results until it has one.
-    ...(empty ? { robots: { index: false, follow: true } } : {}),
-  };
+    noindex: empty,
+  });
 }
 
 export default async function TopicPage({ params }: PageProps<"/topics/[slug]">) {
@@ -63,7 +64,7 @@ export default async function TopicPage({ params }: PageProps<"/topics/[slug]">)
                 We have not published a summary in this topic yet.
               </p>
               <p className="mb-5 text-ink-soft">
-                The daily search looks for new studies here, and nothing is published until a study passes the
+                Our search looks for new studies here, and nothing is published until a study passes the
                 selection rules and the accuracy check. We would rather show an empty page than fill it with weak
                 material.
               </p>

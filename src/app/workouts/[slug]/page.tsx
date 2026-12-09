@@ -7,6 +7,7 @@ import { buildPlan, getPreset, presets } from "@/lib/workouts/plan";
 import PlanView from "@/components/workouts/PlanView";
 import PrintButton from "@/components/workouts/PrintButton";
 import PresetCard from "@/components/workouts/PresetCard";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return presets.map((p) => ({ slug: p.slug }));
@@ -16,11 +17,11 @@ export async function generateMetadata({ params }: PageProps<"/workouts/[slug]">
   const { slug } = await params;
   const preset = getPreset(slug);
   if (!preset) return {};
-  return {
+  return pageMetadata({
     title: preset.name,
     description: `${preset.blurb} ${preset.forWho}`,
-    alternates: { canonical: `/workouts/${preset.slug}` },
-  };
+    path: `/workouts/${preset.slug}`,
+  });
 }
 
 export default async function PresetPlanPage({ params }: PageProps<"/workouts/[slug]">) {

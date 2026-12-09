@@ -3,7 +3,7 @@ title: "Does extra protein help you build muscle?"
 finding: "Extra protein gives a modest boost to muscle and strength gains from lifting weights"
 summary: "A review of 49 trials with 1,863 healthy adults found extra protein added a small amount of muscle and strength on top of weight training. Gains in muscle seemed to level off somewhere around 1.6 g per kg a day, but this figure is uncertain."
 topic: muscle-growth
-date: "2026-12-03"
+date: "2026-12-07"
 evidence: strong
 studyType: "Systematic review and meta-analysis of 49 randomised trials, 1,863 people"
 source:
@@ -33,6 +33,8 @@ accuracyCheck:
 corrections:
   - date: "2026-12-07"
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
+  - date: "2026-12-09"
+    note: "The publication date on this page was wrong. It showed 3 December 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
 ---
 
 ## What they studied

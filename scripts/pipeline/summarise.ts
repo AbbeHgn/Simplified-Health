@@ -5,7 +5,7 @@ import { glossary } from "../../src/content/glossary";
 import { topics } from "../../src/content/topics";
 import { evidenceLabel, evidenceOrder, ratingFactors } from "../../src/lib/article-format";
 import { model } from "./config";
-import type { Candidate } from "./sources";
+import type { Candidate, StudyBasis } from "./sources";
 
 const glossarySlugs = glossary.map((g) => g.slug) as [string, ...string[]];
 
@@ -89,7 +89,7 @@ Each article has seven markdown sections, in this order:
 3. what_they_found - the actual result. Use a bullet list for several numbers. When the paper reports them, give absolute effects (for example "from 12 in 100 to 9 in 100"), not only relative ones, and give the confidence interval in plain words (the range the true effect probably lies in).
 4. what_it_means - practical and careful. What someone might reasonably do, and what they should not over-read into it. Never give medical advice or tell people to change medication.
 5. who_it_applies_to - one short paragraph on who was studied and who the result may not apply to.
-6. limitations - a bullet list of the limits: design, size, length, measurement, funding concerns, what it cannot tell us. If you only had the abstract, say that here.
+6. limitations - a bullet list of the limits: design, size, length, measurement, funding concerns, what it cannot tell us. If you only had the abstract, say that here. The full text you are given never includes the paper's tables or figures, so never guess what they contain. If the text ends with "[Full text truncated]", the end of the paper was not given to you: say so here.
 7. wider_evidence - how this fits with earlier research, using only what this paper says about earlier research. If the text you were given does not discuss earlier research, say in one sentence that it does not, and add nothing from your own knowledge.
 Return the body of each section without a heading; the site adds the headings.
 
@@ -232,13 +232,14 @@ export function renderMarkdown(
   a: ArticleOutputType,
   date: string,
   opts: {
-    /** Whether the writer had the full paper, or only the abstract */
-    hadFullText: boolean;
+    /** What the writer could read: the paper's text, the first part of it, or only the abstract */
+    basis: StudyBasis;
     check?: { date: string; claims: number };
     corrections?: { date: string; note: string }[];
   },
 ): string {
-  const { hadFullText, check, corrections = [] } = opts;
+  const { basis, check, corrections = [] } = opts;
+  const hadFullText = basis !== "abstract";
   const fm = [
     "---",
     `title: ${yamlString(a.title)}`,
@@ -259,7 +260,7 @@ export function renderMarkdown(
     ...(c.authors ? [`  authors: ${yamlString(c.authors.replace(/\.$/, ""))}`] : []),
     `  openAccess: ${c.isOpenAccess}`,
     "study:",
-    `  basis: ${hadFullText ? "full-text" : "abstract"}`,
+    `  basis: ${basis}`,
     `  participants: ${yamlString(studyFact(a.participants, hadFullText))}`,
     `  population: ${yamlString(studyFact(a.population, hadFullText))}`,
     `  duration: ${yamlString(studyFact(a.duration, hadFullText))}`,

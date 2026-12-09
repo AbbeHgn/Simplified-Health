@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import ProsePage from "@/components/Prose";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description: "What this site collects about you: almost nothing. No accounts, no advertising cookies, no trackers.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

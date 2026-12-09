@@ -7,13 +7,14 @@ import ArticleCard from "@/components/ArticleCard";
 import PresetCard from "@/components/workouts/PresetCard";
 import PageHeader from "@/components/PageHeader";
 import Glyph, { GlyphTile, type GlyphName } from "@/components/ui/Glyph";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Workout plans built on research",
   description:
-    "A new plan of the week, ready-made plans for every goal, a plan finder that fits your week, and the basics for busy people. Every choice links to a study.",
-  alternates: { canonical: "/workouts" },
-};
+    "A new plan of the week, ready-made plans for every goal, a plan finder that fits your week, and the basics for busy people, with the studies behind the main rules.",
+  path: "/workouts",
+});
 
 const basics: { icon: GlyphName; title: string; text: string; source: string; href: string; external: boolean }[] = [
   {
@@ -27,7 +28,7 @@ const basics: { icon: GlyphName; title: string; text: string; source: string; hr
   {
     icon: "dumbbell",
     title: "Do two short strength sessions",
-    text: "People who did 30 to 60 minutes of muscle strengthening a week had a 10 to 17% lower risk of early death, heart disease and cancer. Two half-hour sessions cover it.",
+    text: "People who did muscle-strengthening exercise had a 10 to 17% lower risk of early death, heart disease and cancer than people who did none, and the link was strongest at about 30 to 60 minutes a week. These studies observed people, so they show a link, not proof of cause.",
     source: "Pooled analysis of 16 long-term studies",
     href: "https://pubmed.ncbi.nlm.nih.gov/35228201/",
     external: true,
@@ -43,15 +44,15 @@ const basics: { icon: GlyphName; title: string; text: string; source: string; hr
   {
     icon: "armchair",
     title: "Break up long sitting",
-    text: "The WHO advises limiting the time you spend sitting and swapping some of it for movement of any kind. Stand up, stretch or walk for a couple of minutes each hour.",
+    text: "The WHO advises limiting the time you spend sitting and swapping some of it for movement of any kind. It does not set a number. One simple habit is to stand up and move for a couple of minutes each hour.",
     source: "World Health Organization guidelines",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/",
     external: true,
   },
   {
     icon: "moon",
-    title: "Protect seven to eight hours of sleep",
-    text: "Across 1.4 million people, those sleeping around 7 to 8 hours lived longest. Have your last coffee early: caffeine six hours before bed still cost people an hour of sleep.",
+    title: "Protect your sleep",
+    text: "Across 1.4 million people, both short and long sleepers had a higher risk of dying during the studies than people in between. That is a link, not proof of cause. Have your last coffee early: in one study a large dose of caffeine six hours before bed still disturbed sleep.",
     source: "Our summaries on sleep",
     href: "/topics/sleep",
     external: false,
@@ -59,7 +60,7 @@ const basics: { icon: GlyphName; title: string; text: string; source: string; hr
   {
     icon: "salad",
     title: "Add plants before you cut anything",
-    text: "Every extra 200 g of fruit and veg a day was linked to about 8% lower risk of heart disease. A Mediterranean-style diet with olive oil or nuts cut heart attacks and strokes by about 30% in a large trial.",
+    text: "Every extra 200 g of fruit and veg a day was linked to about 8% lower risk of heart disease. In one large trial of older adults at high heart risk, a Mediterranean-style diet with olive oil or nuts led to about 30% fewer heart attacks, strokes and heart deaths.",
     source: "Our summaries on heart health",
     href: "/topics/heart-health",
     external: false,
@@ -79,7 +80,7 @@ export default async function WorkoutsPage() {
         trail={[{ name: "Workouts", href: "/workouts" }]}
         eyebrow="Workouts"
         title="Workout plans built on the research"
-        lead="No fads and no guesswork. Each plan follows what studies say about how often to train, how many sets to do and how hard to push, and links to those studies so you can check."
+        lead="No fads. Each plan follows what studies say about how often to train, how many sets to do and how heavy to lift, and links to those studies so you can check. Where research gives no clear answer, the plans follow common coaching practice."
       >
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/workouts/plan-finder" className="btn btn-primary">
@@ -229,7 +230,7 @@ export default async function WorkoutsPage() {
               </li>
               <li>
                 <span className="font-semibold text-ink">At night:</span> last coffee by early
-                afternoon, seven to eight hours in bed
+                afternoon, and enough time in bed for a full night&apos;s sleep
               </li>
             </ul>
             <Link

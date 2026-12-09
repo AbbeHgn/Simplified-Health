@@ -3,7 +3,7 @@ title: "How late is too late to drink coffee?"
 finding: "Caffeine taken six hours before bed still disrupted sleep in a home study"
 summary: "A 400 mg dose of caffeine disturbed sleep compared with a dummy dose, whether it was taken at bedtime, 3 hours before or 6 hours before. Even at 6 hours, total sleep time went down."
 topic: sleep
-date: "2026-11-27"
+date: "2026-12-07"
 evidence: early
 studyType: "Placebo-controlled study of caffeine timing, sleep measured at home"
 source:
@@ -31,6 +31,8 @@ accuracyCheck:
 corrections:
   - date: "2026-12-07"
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
+  - date: "2026-12-09"
+    note: "The publication date on this page was wrong. It showed 27 November 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
 ---
 
 ## What they studied

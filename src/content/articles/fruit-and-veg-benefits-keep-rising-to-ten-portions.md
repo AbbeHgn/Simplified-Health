@@ -3,7 +3,7 @@ title: "How much fruit and veg should you eat a day?"
 finding: "Eating more fruit and veg linked to lower heart risk, up to about 10 portions a day"
 summary: "Pooling 95 long-term studies, researchers found people who ate more fruit and vegetables had lower rates of heart disease, stroke and early death. Lower risk was seen up to about 800 g a day, with the biggest drops at lower intakes."
 topic: heart-health
-date: "2026-11-30"
+date: "2026-12-07"
 evidence: moderate
 studyType: "Meta-analysis of 95 observational studies"
 source:
@@ -33,6 +33,8 @@ accuracyCheck:
 corrections:
   - date: "2026-12-07"
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
+  - date: "2026-12-09"
+    note: "The publication date on this page was wrong. It showed 30 November 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
 ---
 
 ## What they studied

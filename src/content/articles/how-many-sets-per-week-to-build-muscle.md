@@ -3,7 +3,7 @@ title: "Do more sets build more muscle?"
 finding: "More weekly sets per muscle linked to more muscle growth, pooled data from 15 studies suggest"
 summary: "Combining 15 studies, researchers found that doing more sets per muscle each week went along with more muscle growth. Each extra weekly set added a small amount, and higher-volume groups grew a bit more than lower-volume ones."
 topic: muscle-growth
-date: "2026-12-05"
+date: "2026-12-07"
 evidence: moderate
 studyType: "Systematic review and meta-analysis of 15 studies (34 training groups)"
 source:
@@ -33,6 +33,8 @@ accuracyCheck:
 corrections:
   - date: "2026-12-07"
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
+  - date: "2026-12-09"
+    note: "The publication date on this page was wrong. It showed 5 December 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
 ---
 
 ## What they studied

@@ -20,6 +20,7 @@ export default function ArticleActions({
 }) {
   const saved = useSyncExternalStore(subscribeSaved, getSaved, getSavedOnServer).some((x) => x.slug === slug);
   const [shared, setShared] = useState<"idle" | "copied" | "failed">("idle");
+  const [saveFailed, setSaveFailed] = useState(false);
 
   async function share() {
     try {
@@ -41,7 +42,7 @@ export default function ArticleActions({
     <div className="no-print flex flex-wrap items-center gap-2">
       <button
         type="button"
-        onClick={() => toggleSaved({ slug, title, topic })}
+        onClick={() => setSaveFailed(!toggleSaved({ slug, title, topic }))}
         aria-pressed={saved}
         className="btn btn-quiet"
       >
@@ -59,6 +60,11 @@ export default function ArticleActions({
       <span role="status" aria-live="polite" className="sr-only">
         {shared === "copied" ? "Link copied to the clipboard" : shared === "failed" ? "The link could not be copied" : ""}
       </span>
+      <p role="status" aria-live="polite" className={saveFailed ? "basis-full text-[0.92rem] text-warn" : "sr-only"}>
+        {saveFailed
+          ? "This could not be saved. Your browser is blocking storage for this site, which private windows often do."
+          : ""}
+      </p>
     </div>
   );
 }
