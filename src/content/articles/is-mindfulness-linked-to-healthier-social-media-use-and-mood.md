@@ -21,8 +21,8 @@ study:
   participants: "43 studies with 28,701 participants in total"
   population: "Ages 10 to 92, average about 24; most often university students, also general population and school pupils; most studies had more women than men; 13 studies in the US, 7 in China, the rest spread across many other countries"
   duration: "Most studies were single surveys. The source gives follow-up periods for only some of the longitudinal studies, and these ranged from 7 days to 3 months."
-  funding: "Not reported in the paper"
-  conflicts: "Not reported in the paper"
+  funding: "The authors state that they received no specific funding for this work"
+  conflicts: "None declared"
 terms:
   - systematic-review
   - observational-study
@@ -37,6 +37,9 @@ generated: true
 accuracyCheck:
   date: "2026-12-09"
   claims: 38
+corrections:
+  - date: "2026-12-09"
+    note: "Funding and conflicts of interest were first shown as not reported. The paper states both, and they are now shown."
 ---
 
 ## The research question
@@ -81,7 +84,6 @@ Most people in these studies were young adults, often university students, and m
 - The results were not combined into one overall number, so we cannot say how big the effect is.
 - Only five experiments were included, and their results were mixed.
 - Only English-language studies were included.
-- Funding and conflicts of interest were not stated in the text we had.
 - The full text we were given was cut short, so some later sections may be missing from this summary.
 
 ## How it fits with other research

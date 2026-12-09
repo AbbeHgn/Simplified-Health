@@ -142,6 +142,9 @@ function stripTags(xml: string): string {
     .trim();
 }
 
+/** Words that mark a funding or conflict-of-interest statement. */
+const DECLARATION = /fund|financial support|competing interest|conflicts? of interest|declaration of interest|disclosure/i;
+
 /**
  * Reduce a paper's full-text XML to plain text: the body, plus the funding and
  * conflict-of-interest statements, which sit outside the body. Returns null
@@ -152,14 +155,29 @@ export function fullTextFromXml(xml: string, maxChars = 40000): string | null {
   const body = stripTags(xml.split(/<body[^>]*>/)[1]?.split("</body>")[0] ?? "");
   if (body.length < 1000) return null;
 
-  // Funding and declared interests: in the end matter, or as a statement in the header.
-  const back = (xml.split(/<back[^>]*>/)[1]?.split("</back>")[0] ?? "").replace(/<ref-list[\s\S]*?<\/ref-list>/g, "");
+  // Funding and declared interests. Journals put these in different places:
+  // a statement in the header, a note beside the author list, a titled section
+  // (sometimes at the very end of the body, past where long papers are cut),
+  // or the end matter. Collect them all, so a paper that states them is never
+  // recorded as silent.
   const fundingStatements = [...xml.matchAll(/<funding-statement[^>]*>([\s\S]*?)<\/funding-statement>/g)].map((m) => m[1]);
-  const declarations = stripTags([...fundingStatements, back].join("\n")).slice(0, 5000);
+  const authorNotes = [...(xml.match(/<author-notes[^>]*>[\s\S]*?<\/author-notes>/)?.[0] ?? "").matchAll(/<fn\b[^>]*>([\s\S]*?)<\/fn>/g)]
+    .map((m) => m[1])
+    .filter((t) => DECLARATION.test(t));
+  const titledSections = [...xml.matchAll(/<sec\b[^>]*>\s*<title>([\s\S]*?)<\/title>([\s\S]*?)<\/sec>/g)]
+    .filter((m) => DECLARATION.test(m[1]) && m[2].length < 3000)
+    .map((m) => `${m[1]}: ${m[2]}`);
+  const back = (xml.split(/<back[^>]*>/)[1]?.split("</back>")[0] ?? "").replace(/<ref-list[\s\S]*?<\/ref-list>/g, "");
+  const seen = new Set<string>();
+  const declarations = [...fundingStatements, ...authorNotes, ...titledSections, back]
+    .map((part) => stripTags(part))
+    .filter((part) => part && !seen.has(part) && seen.add(part))
+    .join("\n")
+    .slice(0, 6000);
 
   const main = body.length > maxChars ? body.slice(0, maxChars) + "\n\n[Full text truncated]" : body;
   return declarations.length > 40
-    ? `${main}\n\n## Declarations from the end of the paper (funding, conflicts of interest, acknowledgements)\n${declarations}`
+    ? `${main}\n\n## Declarations (funding, conflicts of interest, acknowledgements)\n${declarations}`
     : main;
 }
 

@@ -75,7 +75,7 @@ test("a written summary survives the round trip to a file and back", () => {
 });
 
 test("a missing study fact is recorded as missing, and says where we looked", () => {
-  assert.equal(studyFact("Not reported", true), "Not reported in the paper");
+  assert.equal(studyFact("Not reported", true), "We did not find this in the paper");
   assert.equal(studyFact("not reported.", false), "Not stated in the abstract, which is all we could read");
   assert.equal(studyFact("", false), "Not stated in the abstract, which is all we could read");
   assert.equal(studyFact("  A university grant ", true), "A university grant");
@@ -137,6 +137,22 @@ test("full text keeps the body and the funding statement, and drops the referenc
   assert.ok(text.includes("no competing interests"));
   assert.ok(!text.includes("Secret Reference"));
   assert.equal(fullTextFromXml("<article><front></front></article>"), null, "no body means no full text");
+});
+
+test("funding and competing interests are found where PLOS-style papers keep them", () => {
+  // Modelled on a real paper: the interests note sits beside the author list,
+  // the funding statement is a titled section, and there is no end matter.
+  const filler = "We reviewed forty-three studies of mindfulness and social media use. ".repeat(900);
+  const xml = `<article><front><article-meta><author-notes><fn id="cor001"><p>* E-mail: someone@example.org</p></fn>
+<fn id="coi001"><p><bold>Competing Interests: </bold>The authors have declared that no competing interests exist.</p></fn></author-notes></article-meta></front>
+<body><sec id="sec001"><title>Introduction</title><p>${filler}</p></sec>
+<sec id="funding-statement1" disp-level="1"><title>Funding Statement</title><p>The author(s) received no specific funding for this work.</p></sec></body></article>`;
+  const text = fullTextFromXml(xml);
+  assert.ok(text);
+  assert.ok(text.includes("[Full text truncated]"), "the sample is long enough to be cut");
+  assert.ok(text.includes("no competing interests exist"), "the interests note beside the author list is kept");
+  assert.ok(text.includes("received no specific funding"), "a funding section past the cut is kept");
+  assert.ok(!text.includes("someone@example.org"), "other author notes are left out");
 });
 
 test("the writer and checker formats convert to a schema the API accepts", async () => {

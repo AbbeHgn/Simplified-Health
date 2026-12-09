@@ -70,7 +70,7 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+      <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link href="/" aria-label="Simplified Health, home" className="inline-flex h-11 shrink-0 items-center rounded-md">
           <Logo />
         </Link>
@@ -132,18 +132,18 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
           <Link
             href="/research"
             aria-label="Search the research"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-soft hover:bg-sunk hover:text-ink"
+            className="hidden h-11 w-11 items-center justify-center rounded-md text-ink-soft hover:bg-sunk hover:text-ink min-[360px]:inline-flex"
           >
             <Search aria-hidden className="h-5 w-5" />
           </Link>
           <Link
             href="/saved"
             aria-label="Saved summaries"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink-soft hover:bg-sunk hover:text-ink"
+            className="hidden h-11 w-11 items-center justify-center rounded-md text-ink-soft hover:bg-sunk hover:text-ink min-[420px]:inline-flex"
           >
             <Bookmark aria-hidden className="h-5 w-5" />
           </Link>
-          <Link href="/workouts/plan-finder" className="btn btn-primary ml-2 hidden sm:inline-flex">
+          <Link href="/workouts/plan-finder" className="btn btn-primary ml-2 hidden sm:inline-flex lg:hidden xl:inline-flex">
             Find my workout
           </Link>
           <button
@@ -177,6 +177,18 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
                 </li>
               );
             })}
+            <li>
+              <Link
+                href="/saved"
+                aria-current={pathname === "/saved" ? "page" : undefined}
+                className={`flex items-center gap-2 rounded-md px-3 py-3 text-lg font-medium ${
+                  pathname === "/saved" ? "bg-sunk text-ink" : "text-ink"
+                }`}
+              >
+                <Bookmark aria-hidden className="h-5 w-5 text-ink-soft" />
+                Saved summaries
+              </Link>
+            </li>
           </ul>
           <p className="eyebrow mt-5 mb-2 px-3">Topics</p>
           <ul className="grid gap-1 sm:grid-cols-2">
