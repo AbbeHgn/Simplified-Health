@@ -103,9 +103,16 @@ async function main() {
         }
       }
 
+      if (!out.title.trim().endsWith("?")) console.log(`  note: the headline is not a question: "${out.title}"`);
       let slug = slugify(out.title);
       if (fs.existsSync(path.join(ARTICLES_DIR, `${slug}.md`))) slug = `${slug}-${c.pmid}`;
-      fs.writeFileSync(path.join(ARTICLES_DIR, `${slug}.md`), renderMarkdown(c, out, today, { date: today, claims: check.claims.length }));
+      fs.writeFileSync(
+        path.join(ARTICLES_DIR, `${slug}.md`),
+        renderMarkdown(c, out, today, {
+          hadFullText: fullText !== null,
+          check: { date: today, claims: check.claims.length },
+        }),
+      );
       seen[c.pmid] = { status: "published", date: today, slug, title: c.title };
       published++;
       console.log(`  published: /articles/${slug} (${out.evidence})`);

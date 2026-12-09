@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Glyph, { type GlyphName } from "@/components/ui/Glyph";
 import type { Plan, PlannedDay } from "@/lib/workouts/types";
 import { equipmentLabel, goalLabel, levelLabel } from "@/lib/workouts/plan";
 import { demoSearchUrl, guides } from "@/lib/workouts/guides";
 
 function DayCard({ day, index }: { day: PlannedDay; index: number }) {
   return (
-    <section className="print-break-avoid rounded-2xl border border-line bg-paper p-5 md:p-6">
+    <section className="print-break-avoid card p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
         <h3 className="text-xl">
           <span className="text-ink-faint font-sans text-base font-semibold mr-2">Day {index + 1}</span>
@@ -27,10 +28,10 @@ function DayCard({ day, index }: { day: PlannedDay; index: number }) {
               <p className="text-base text-ink-soft sm:ml-6">{ex.cue}</p>
               {guides[ex.name] && (
                 <details className="no-print group text-base sm:ml-6 mt-1">
-                  <summary className="cursor-pointer font-semibold text-terracotta-deep underline underline-offset-4 decoration-terracotta/40 marker:text-terracotta">
+                  <summary className="cursor-pointer font-semibold text-link underline underline-offset-4 decoration-primary/40 marker:text-primary">
                     How to do it
                   </summary>
-                  <div className="mt-2 space-y-2 rounded-xl bg-cream p-3 text-ink-soft">
+                  <div className="mt-2 space-y-2 rounded-xl bg-canvas p-3 text-ink-soft">
                     <p>
                       <span className="font-semibold text-ink">Set up: </span>
                       {guides[ex.name].setup}
@@ -44,9 +45,9 @@ function DayCard({ day, index }: { day: PlannedDay; index: number }) {
                         href={demoSearchUrl(ex.name)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-terracotta-deep underline underline-offset-4"
+                        className="link"
                       >
-                        Watch it done (video search) ↗
+                        Watch it done (video search)
                       </a>
                     </p>
                   </div>
@@ -70,13 +71,13 @@ function VolumeChart({ plan }: { plan: Plan }) {
   const max = Math.max(20, ...plan.volume.map((v) => v.sets));
   const target = (10 / max) * 100;
   return (
-    <section className="print-break-avoid rounded-2xl border border-line bg-paper p-5 md:p-6">
+    <section className="print-break-avoid card p-5 md:p-6">
       <h3 className="text-xl mb-1">Hard sets per muscle each week</h3>
       <p className="text-base text-ink-soft mb-5">
         The dotted line marks 10 sets, where{" "}
         <Link
           href="/articles/how-many-sets-per-week-to-build-muscle"
-          className="underline underline-offset-4 decoration-terracotta/50 hover:decoration-terracotta"
+          className="underline underline-offset-4 decoration-primary/50 hover:decoration-primary"
         >
           the research
         </Link>{" "}
@@ -93,7 +94,7 @@ function VolumeChart({ plan }: { plan: Plan }) {
             <span className="text-ink-soft">{v.label}</span>
             <span className="relative block h-3 rounded-full bg-line/60" aria-hidden>
               <span
-                className="absolute inset-y-0 left-0 rounded-full bg-sage"
+                className="absolute inset-y-0 left-0 rounded-full bg-primary"
                 style={{ width: `${Math.max((v.sets / max) * 100, v.sets > 0 ? 3 : 0)}%` }}
               />
               <span
@@ -109,12 +110,12 @@ function VolumeChart({ plan }: { plan: Plan }) {
   );
 }
 
-function TipList({ title, emoji, items }: { title: string; emoji: string; items: string[] }) {
+function TipList({ title, icon, items }: { title: string; icon: GlyphName; items: string[] }) {
   return (
-    <section className="print-break-avoid rounded-2xl border border-line bg-paper p-5 md:p-6">
-      <h3 className="text-xl mb-3">
-        <span aria-hidden className="mr-2">
-          {emoji}
+    <section className="print-break-avoid card p-5 md:p-6">
+      <h3 className="mb-3 flex items-center gap-2.5 text-xl">
+        <span className="text-link">
+          <Glyph name={icon} />
         </span>
         {title}
       </h3>
@@ -143,7 +144,7 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
             equipmentLabel[input.equipment],
             `${input.minutes} min sessions`,
           ].map((chip) => (
-            <li key={chip} className="rounded-full bg-honey-soft px-3 py-0.5 font-semibold text-honey-deep">
+            <li key={chip} className="rounded-md bg-tint px-2.5 py-1 text-[0.92rem] font-semibold text-link">
               {chip}
             </li>
           ))}
@@ -172,16 +173,16 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
       <section>
         <h2 className="text-2xl mb-5">How to make it work</h2>
         <div className="grid gap-5 lg:grid-cols-2">
-          <TipList title="How hard to push" emoji="🎯" items={[plan.effort]} />
-          <TipList title="How to progress" emoji="📈" items={plan.progression} />
-          <TipList title="Eating" emoji="🍽️" items={plan.nutrition} />
-          <TipList title="Moving outside your sessions" emoji="🚶" items={plan.movement} />
-          <TipList title="Rest and sleep" emoji="🌙" items={plan.recovery} />
+          <TipList title="How hard to push" icon="target" items={[plan.effort]} />
+          <TipList title="How to progress" icon="trending" items={plan.progression} />
+          <TipList title="Eating" icon="utensils" items={plan.nutrition} />
+          <TipList title="Moving outside your sessions" icon="footprints" items={plan.movement} />
+          <TipList title="Rest and sleep" icon="moon" items={plan.recovery} />
           {input.goal !== "health" && <VolumeChart plan={plan} />}
         </div>
       </section>
 
-      <section className="print-break-avoid rounded-2xl bg-rose-soft p-5 md:p-6">
+      <section className="print-break-avoid rounded-xl bg-tint p-5 md:p-6">
         <h2 className="text-xl mb-3">Good to know before you start</h2>
         <ul className="space-y-2 list-disc ml-5 text-ink">
           {plan.notes.map((n) => (
@@ -197,7 +198,7 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
         </p>
         <ul className="grid gap-4 md:grid-cols-2">
           {plan.evidence.map((e) => (
-            <li key={e.title} className="print-break-avoid rounded-2xl border border-line bg-paper p-5">
+            <li key={e.title} className="print-break-avoid card p-5">
               <p className="font-serif text-lg font-semibold text-ink mb-1">{e.title}</p>
               <p className="text-base text-ink-soft mb-2">{e.text}</p>
               {e.external ? (
@@ -205,16 +206,16 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
                   href={e.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-base font-semibold text-terracotta-deep underline underline-offset-4"
+                  className="link text-base"
                 >
-                  Read the study ↗
+                  Read the study
                 </a>
               ) : (
                 <Link
                   href={e.href}
-                  className="text-base font-semibold text-terracotta-deep underline underline-offset-4"
+                  className="link text-base"
                 >
-                  Read our plain-language summary →
+                  Read our plain-language summary
                 </Link>
               )}
             </li>

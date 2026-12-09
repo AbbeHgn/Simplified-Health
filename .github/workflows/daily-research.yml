@@ -61,6 +61,9 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           npm run research -- $ARGS
 
+      - name: Check every summary is complete and honestly labelled
+        run: npm test
+
       - name: Check the site still builds
         run: npm run build
 

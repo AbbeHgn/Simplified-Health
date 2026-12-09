@@ -1,5 +1,6 @@
 ---
-title: "Brain training may sharpen working memory, but benefits rarely spread to other skills"
+title: "Does brain training actually work?"
+finding: "Brain training may sharpen working memory, but benefits rarely spread to other skills"
 summary: "A review of 26 studies in healthy adults found that brain-training programmes most often improved working memory and self-control, and changed some brain activity. But gains often stayed narrow, and the studies were small and had weaknesses."
 topic: brain-foods
 date: "2026-12-07"
@@ -10,6 +11,10 @@ source:
   journal: "Brain imaging and behavior"
   year: 2026
   url: "https://pubmed.ncbi.nlm.nih.gov/43077153/"
+  doi: "10.1007/s11682-026-01225-8"
+  published: "2026-11-24"
+  authors: "Neves-Teles T, Lourenço APS, Zanon C, de Almeida RMM"
+  openAccess: true
 terms:
   - systematic-review
   - randomised-controlled-trial

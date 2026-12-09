@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "How Simplified Health picks studies, where they come from, and how we rate the evidence.",
+  description:
+    "Who runs Simplified Health, why it exists, how each summary is laid out and where the studies come from.",
   alternates: { canonical: "/about" },
 };
 
@@ -73,140 +76,144 @@ const sources = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-5 py-12">
-      <header className="max-w-3xl mb-12">
-        <h1 className="text-4xl mb-4">About Simplified Health</h1>
-        <p className="text-xl text-ink-soft">
-          Good health research exists. Most of it is locked behind long words, paywalls and
-          statistics. We read it and tell you what it says, in the words you would use with a
-          friend.
-        </p>
-      </header>
+    <>
+      <PageHeader
+        trail={[{ name: "About", href: "/about" }]}
+        eyebrow="About"
+        title="Health research you can read in minutes"
+        lead="Good health research exists. Most of it is locked behind long words, paywalls and statistics. This site reads it and tells you what it says, in the words you would use with a friend, and shows you how far to trust it."
+      />
 
-      <section className="mb-12 max-w-3xl rounded-3xl bg-rose-soft p-6 md:p-8">
-        <h2 className="text-2xl mb-3">Who is behind this</h2>
-        <p className="mb-3">
-          Hi, I&apos;m {site.owner}. I have trained since I was 16, and I care about longevity, muscle
-          growth and staying healthy in general.
-        </p>
-        <p className="mb-3">
-          I built this site because I was tired of watching 30-minute videos to understand one new
-          idea about training. I would rather read what the research found, in a few minutes, and get
-          on with my day. If that sounds like you, this site is for you too.
-        </p>
-        <p className="text-ink-soft">
-          I am not a doctor or a scientist. That is exactly why every summary links to the original
-          study and shows how it was checked, and why you can read{" "}
-          <Link href="/how-we-work" className="underline underline-offset-4">
-            how the whole thing works
-          </Link>
-          .
-          {site.contactEmail && (
-            <>
-              {" "}
-              You can reach me at{" "}
-              <a href={`mailto:${site.contactEmail}`} className="underline underline-offset-4">
-                {site.contactEmail}
-              </a>
-              .
-            </>
-          )}
-        </p>
-      </section>
-
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section className="prose-cozy">
-          <h2>How each summary is written</h2>
-          <p>Every summary follows the same shape, so you always know where to look:</p>
-          <ul>
-            <li>
-              <strong>The short version.</strong> Two or three takeaways you can act on.
-            </li>
-            <li>
-              <strong>What they studied.</strong> Who took part, for how long, and what was measured.
-            </li>
-            <li>
-              <strong>What they found.</strong> The actual result, with real numbers where they help.
-            </li>
-            <li>
-              <strong>How strong is this evidence?</strong> An honest rating, including when a big
-              study found nothing.
-            </li>
-            <li>
-              <strong>What it means for you.</strong> Practical, careful, no hype.
-            </li>
-          </ul>
-          <p>
-            Difficult words are explained next to the article and in the{" "}
-            <Link href="/glossary">glossary</Link>. Every summary links to the original study.
-          </p>
-
-          <h2>How we rate evidence</h2>
-          <ul>
-            <li>
-              <strong>Strong:</strong> large randomised trials, or a meta-analysis of many good
-              studies, pointing the same way.
-            </li>
-            <li>
-              <strong>Moderate:</strong> good studies, but fewer of them, or mostly observational.
-            </li>
-            <li>
-              <strong>Early:</strong> a small or single study. Interesting, not settled.
-            </li>
-            <li>
-              <strong>Mixed:</strong> studies disagree, or a big trial didn&apos;t confirm earlier
-              hopes.
-            </li>
-          </ul>
-
-          <h2>Who writes and checks the summaries</h2>
-          <p>
-            An AI model writes each summary from the study, and a second, independent AI pass checks
-            every number against the source before anything is published. Each summary shows what
-            checks it has had. The full process, including how we fix mistakes and who pays for the
-            site, is on <Link href="/how-we-work">how we work</Link>.
-          </p>
-
-          <h2>Copyright and honesty</h2>
-          <p>
-            We summarise research in our own words and link to the source. We prefer open-access
-            studies, which anyone can read in full. We never copy text from paywalled journals or
-            from other summary sites.
-          </p>
-
-          <h2>Not medical advice</h2>
-          <p>
-            Studies describe averages across groups of people. You are not an average. Please talk to
-            a doctor before changing medication, diet or training because of anything you read here.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl mb-6">Our sources</h2>
-          <div className="space-y-8">
-            {sources.map((g) => (
-              <div key={g.group}>
-                <h3 className="text-lg text-ink-soft mb-3">{g.group}</h3>
-                <ul className="space-y-3">
-                  {g.items.map((s) => (
-                    <li key={s.name} className="rounded-2xl border border-line bg-paper p-4">
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-terracotta-deep underline underline-offset-4"
-                      >
-                        {s.name} ↗
-                      </a>
-                      <p className="text-base text-ink-soft mt-1">{s.note}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      <div className="container-page py-10 md:py-14">
+        <section aria-labelledby="founder-h" className="mb-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="max-w-[46rem]">
+            <p className="eyebrow mb-3">Who is behind this</p>
+            <h2 id="founder-h" className="mb-4 text-3xl">
+              Built by one person who got tired of 30-minute videos
+            </h2>
+            <div className="space-y-4 text-lg text-ink-soft">
+              <p>
+                Hi, I&apos;m {site.owner}. I have trained since I was 16, and I care about longevity, muscle growth and
+                staying healthy in general.
+              </p>
+              <p>
+                I built this site because I was tired of watching 30-minute videos to understand one new idea about
+                training. I would rather read what the research found, in a few minutes, and get on with my day. If
+                that sounds like you, this site is for you too.
+              </p>
+              <p>
+                I am not a doctor or a scientist. That is exactly why every summary links to the original study,
+                shows how strong the evidence is and shows how it was checked.
+                {site.contactEmail && (
+                  <>
+                    {" "}
+                    You can reach me at{" "}
+                    <a href={`mailto:${site.contactEmail}`} className="link">
+                      {site.contactEmail}
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+            </div>
           </div>
+          <aside className="card self-start p-6">
+            <h3 className="mb-3 text-[1.15rem]">Plainly stated</h3>
+            <ul className="space-y-3 text-[0.97rem] text-ink-soft">
+              {[
+                "The summaries are written and checked by AI, and say so.",
+                "No summary is labelled human reviewed unless a named person read it against the study.",
+                "The site has no medical or scientific reviewer today.",
+                "No advertising, sponsors or affiliate links.",
+              ].map((t) => (
+                <li key={t} className="flex gap-2.5">
+                  <Check aria-hidden className="mt-1 h-4 w-4 shrink-0 text-link" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <Link href="/how-we-work" className="btn btn-secondary mt-5 w-full">
+              Read the methodology
+            </Link>
+          </aside>
         </section>
+
+        <div className="grid gap-12 border-t border-line pt-12 lg:grid-cols-2">
+          <section className="prose-cozy">
+            <h2 className="!mt-0">How each summary is laid out</h2>
+            <p>Every summary follows the same shape, so you always know where to look:</p>
+            <ul>
+              <li>
+                <strong>A question and a finding.</strong> The headline is the question. The line under it says
+                what this one study found.
+              </li>
+              <li>
+                <strong>The short version.</strong> Two to four takeaways.
+              </li>
+              <li>
+                <strong>The evidence rating.</strong> One of five ratings, with the reason.
+              </li>
+              <li>
+                <strong>What was done and found.</strong> Who took part, for how long, and the actual result with
+                real numbers where they help.
+              </li>
+              <li>
+                <strong>What it means, and for whom.</strong> Practical, careful, no hype.
+              </li>
+              <li>
+                <strong>Limits and the original study.</strong> What the study cannot tell us, and a link to the
+                paper itself.
+              </li>
+            </ul>
+            <p>
+              Difficult words are explained beside the text and in the <Link href="/glossary">glossary</Link>. The
+              full process, including how ratings are given and how mistakes are fixed, is in the{" "}
+              <Link href="/how-we-work">editorial methodology</Link>.
+            </p>
+
+            <h2>Copyright and honesty</h2>
+            <p>
+              We summarise research in our own words and link to the source. We prefer open-access studies, which
+              anyone can read in full. We never copy text from paywalled journals or from other summary sites.
+            </p>
+
+            <h2>Not medical advice</h2>
+            <p>
+              Studies describe averages across groups of people. You are not an average. Please talk to a doctor
+              before changing medication, diet or training because of anything you read here.
+            </p>
+          </section>
+
+          <section aria-labelledby="sources-h">
+            <h2 id="sources-h" className="mb-6 text-2xl">
+              Our sources
+            </h2>
+            <div className="space-y-8">
+              {sources.map((g) => (
+                <div key={g.group}>
+                  <h3 className="eyebrow mb-3">{g.group}</h3>
+                  <ul className="space-y-3">
+                    {g.items.map((s) => (
+                      <li key={s.name} className="card p-4">
+                        <a
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link inline-flex items-center gap-1"
+                        >
+                          {s.name}
+                          <ArrowUpRight aria-hidden className="h-4 w-4" />
+                        </a>
+                        <p className="mt-1 text-[0.97rem] text-ink-soft">{s.note}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

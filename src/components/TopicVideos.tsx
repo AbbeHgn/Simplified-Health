@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
 import type { Video } from "@/content/videos";
 
 /**
@@ -12,8 +13,8 @@ function VideoCard({ video }: { video: Video }) {
   const watchUrl = `https://www.youtube.com/watch?v=${video.id}`;
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
-      <div className="relative aspect-video bg-[#3a3531]">
+    <li className="card flex flex-col overflow-hidden">
+      <div className="relative aspect-video bg-[#112b24]">
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
@@ -26,17 +27,17 @@ function VideoCard({ video }: { video: Video }) {
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-white"
+            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-[#f5f5ef]"
           >
             <span
               aria-hidden
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-button text-2xl transition group-hover:scale-105 group-hover:bg-button-hover"
+              className="flex h-14 w-14 items-center justify-center rounded-full bg-[#c6f0b5] text-[#112b24] transition group-hover:scale-105"
             >
-              ▶
+              <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
             </span>
             <span className="font-serif text-lg font-semibold leading-snug">{video.title}</span>
             <span className="sr-only">Play video</span>
-            <span className="text-sm text-white/70">Plays from YouTube</span>
+            <span className="text-sm text-[#f5f5ef]/70">Plays from YouTube</span>
           </button>
         )}
       </div>
@@ -47,9 +48,10 @@ function VideoCard({ video }: { video: Video }) {
           href={watchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-auto text-base font-semibold text-terracotta-deep underline underline-offset-4"
+          className="link mt-auto inline-flex items-center gap-1 self-start text-base"
         >
-          Open on YouTube ↗
+          Open on YouTube
+          <ArrowUpRight aria-hidden className="h-4 w-4" />
         </a>
       </div>
     </li>
@@ -59,8 +61,8 @@ function VideoCard({ video }: { video: Video }) {
 export default function TopicVideos({ videos }: { videos: Video[] }) {
   if (videos.length === 0) return null;
   return (
-    <section className="pb-12">
-      <h2 className="text-2xl mb-2">Watch</h2>
+    <section aria-labelledby="watch-h" className="mt-14">
+      <h2 id="watch-h" className="text-2xl mb-2">Watch</h2>
       <p className="text-ink-soft mb-6 max-w-3xl">
         Good explainers from researchers and public health bodies. They are made by others and have
         not been through our accuracy check, so treat them as an introduction, not the last word.

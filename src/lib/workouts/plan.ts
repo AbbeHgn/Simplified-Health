@@ -1,3 +1,4 @@
+import type { GlyphName } from "@/components/ui/Glyph";
 import { compoundSlots, library, slotMuscles } from "./exercises";
 import type {
   Days,
@@ -642,7 +643,7 @@ export function buildPlan(input: PlanInput): Plan {
 export type Preset = {
   slug: string;
   name: string;
-  emoji: string;
+  icon: GlyphName;
   blurb: string;
   forWho: string;
   input: PlanInput;
@@ -652,7 +653,7 @@ export const presets: Preset[] = [
   {
     slug: "three-day-muscle-builder",
     name: "The three-day muscle builder",
-    emoji: "💪",
+    icon: "biceps",
     blurb: "Full body, three times a week. The best results for the least fuss.",
     forWho: "Beginners and anyone coming back after a break.",
     input: { goal: "muscle", level: "beginner", days: 3, minutes: 60, equipment: "gym" },
@@ -660,7 +661,7 @@ export const presets: Preset[] = [
   {
     slug: "four-day-upper-lower",
     name: "The four-day upper / lower",
-    emoji: "🏋️",
+    icon: "dumbbell",
     blurb: "Two upper days, two lower days, and ten or more sets a week for every major muscle.",
     forWho: "People with a year or more of steady training.",
     input: { goal: "muscle", level: "intermediate", days: 4, minutes: 60, equipment: "gym" },
@@ -668,7 +669,7 @@ export const presets: Preset[] = [
   {
     slug: "strength-in-three-days",
     name: "Strength in three days",
-    emoji: "🪨",
+    icon: "weight",
     blurb: "Heavy basics, low reps and long rests to move more weight.",
     forWho: "Lifters who know the main lifts and want bigger numbers.",
     input: { goal: "strength", level: "intermediate", days: 3, minutes: 60, equipment: "gym" },
@@ -676,7 +677,7 @@ export const presets: Preset[] = [
   {
     slug: "keep-muscle-lose-fat",
     name: "Lose fat, keep your muscle",
-    emoji: "🔥",
+    icon: "flame",
     blurb: "Three lifting days plus daily steps, built to protect muscle while the scale drops.",
     forWho: "Anyone eating in a calorie deficit.",
     input: { goal: "fat-loss", level: "beginner", days: 3, minutes: 45, equipment: "gym" },
@@ -684,7 +685,7 @@ export const presets: Preset[] = [
   {
     slug: "dumbbells-at-home",
     name: "Dumbbells at home",
-    emoji: "🏠",
+    icon: "house",
     blurb: "Three full-body sessions with a pair of dumbbells and a chair.",
     forWho: "People who would rather not go to a gym.",
     input: { goal: "muscle", level: "beginner", days: 3, minutes: 45, equipment: "dumbbells" },
@@ -692,7 +693,7 @@ export const presets: Preset[] = [
   {
     slug: "busy-week-minimum",
     name: "The busy-week minimum",
-    emoji: "⏱️",
+    icon: "timer",
     blurb: "Two 30-minute sessions with no equipment. Enough to meet the health guidelines.",
     forWho: "Busy people who want to stay healthy with the least time.",
     input: { goal: "health", level: "beginner", days: 2, minutes: 30, equipment: "bodyweight" },

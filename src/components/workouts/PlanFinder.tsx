@@ -206,10 +206,10 @@ function Choice({
 }) {
   return (
     <label
-      className={`relative flex cursor-pointer flex-col rounded-2xl border bg-paper transition
+      className={`relative flex cursor-pointer flex-col rounded-xl border bg-surface transition
         ${compact ? "px-4 py-2.5 text-center" : "p-4"}
-        ${checked ? "border-terracotta bg-rose-soft shadow-sm" : "border-line hover:border-ink-faint"}
-        has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-terracotta`}
+        ${checked ? "border-primary bg-tint shadow-sm" : "border-line hover:border-ink-faint"}
+        has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary`}
     >
       <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
       <span className="font-semibold text-ink">{label}</span>
@@ -251,8 +251,8 @@ function TextField({
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`w-24 rounded-xl border bg-paper px-3 py-2 text-ink placeholder:text-ink-faint/70 ${
-            error ? "border-terracotta" : "border-line"
+          className={`w-24 rounded-xl border bg-surface px-3 py-2 text-ink placeholder:text-ink-faint/70 ${
+            error ? "border-primary" : "border-line"
           }`}
         />
         <span className="text-ink-soft">{suffix}</span>
@@ -317,7 +317,7 @@ export default function PlanFinder() {
   if (showPlan && plan) {
     return (
       <div ref={resultRef} tabIndex={-1} className="scroll-mt-6 outline-none">
-        <div className="no-print mb-8 flex flex-wrap items-center gap-3 rounded-2xl bg-sage-soft p-4 md:px-6">
+        <div className="no-print mb-8 flex flex-wrap items-center gap-3 rounded-xl bg-tint p-4 md:px-6">
           <p className="mr-auto text-ink">
             <span className="font-semibold">Here is your plan.</span> It&apos;s saved in this browser,
             so you&apos;ll find it here next time.
@@ -325,7 +325,7 @@ export default function PlanFinder() {
           <button
             type="button"
             onClick={changeAnswers}
-            className="rounded-full bg-button px-5 py-2 text-base font-semibold text-white hover:bg-button-hover"
+            className="rounded-md bg-primary px-5 py-2 text-base font-semibold text-on-primary hover:bg-primary-hover"
           >
             Change my answers
           </button>
@@ -333,7 +333,7 @@ export default function PlanFinder() {
           <button
             type="button"
             onClick={startOver}
-            className="rounded-full px-3 py-2 text-base font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
+            className="rounded-md px-3 py-2 text-base font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
           >
             Start over
           </button>
@@ -351,7 +351,7 @@ export default function PlanFinder() {
       tabIndex={-1}
       onSubmit={submit}
       noValidate
-      className="scroll-mt-6 space-y-10 rounded-3xl border border-line bg-paper/60 p-5 outline-none md:p-8"
+      className="scroll-mt-6 space-y-10 card/60 p-5 outline-none md:p-8"
     >
       <Question step={1} title="What is your main goal?">
         <div className="grid gap-3 sm:grid-cols-2">
@@ -437,12 +437,12 @@ export default function PlanFinder() {
         title="A little about you (optional)"
         hint="Your weight and height set your protein target. Your age adjusts the step goal and safety notes. Skip anything you'd rather not share."
       >
-        <div className="mb-4 inline-flex rounded-full border border-line bg-paper p-1 text-base">
+        <div className="mb-4 inline-flex rounded-lg border border-line bg-surface p-1 text-base">
           {(["metric", "imperial"] as const).map((u) => (
             <label
               key={u}
-              className={`cursor-pointer rounded-full px-4 py-1 font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-terracotta ${
-                draft.units === u ? "bg-button text-white" : "text-ink-soft hover:text-ink"
+              className={`cursor-pointer rounded-md px-4 py-1 font-semibold has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-primary ${
+                draft.units === u ? "bg-primary text-on-primary" : "text-ink-soft hover:text-ink"
               }`}
             >
               <input
@@ -504,7 +504,7 @@ export default function PlanFinder() {
           />
         </div>
         {errorList.length > 0 && (
-          <ul role="alert" className="mt-4 space-y-1 text-base font-semibold text-terracotta-deep">
+          <ul role="alert" className="mt-4 space-y-1 text-base font-semibold text-link">
             {errors.weight && <li id="weight-error">{errors.weight}</li>}
             {errors.height && (
               <li id={draft.units === "metric" ? "height-cm-error" : "height-ft-error"}>{errors.height}</li>
@@ -517,7 +517,7 @@ export default function PlanFinder() {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
         <button
           type="submit"
-          className="rounded-full bg-button px-7 py-3 font-semibold text-white hover:bg-button-hover"
+          className="rounded-md bg-primary px-7 py-3 font-semibold text-on-primary hover:bg-primary-hover"
         >
           Show my plan
         </button>

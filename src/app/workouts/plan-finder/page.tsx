@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import PlanFinder from "@/components/workouts/PlanFinder";
 
 export const metadata: Metadata = {
@@ -11,17 +11,15 @@ export const metadata: Metadata = {
 
 export default function PlanFinderPage() {
   return (
-    <div className="mx-auto max-w-5xl px-5">
+    <div className="container-page">
       <div className="py-10 md:py-12">
-        <nav aria-label="Breadcrumb" className="no-print text-base text-ink-faint mb-6">
-          <Link href="/workouts" className="font-semibold text-terracotta-deep hover:underline underline-offset-4">
-            Workouts
-          </Link>
-          <span aria-hidden className="mx-2">
-            ›
-          </span>
-          <span>Plan finder</span>
-        </nav>
+        <Breadcrumbs
+          trail={[
+            { name: "Workouts", href: "/workouts" },
+            { name: "Plan finder", href: "/workouts/plan-finder" },
+          ]}
+        />
+        <div className="mb-7" />
         <header className="no-print max-w-3xl mb-10">
           <h1 className="text-3xl md:text-4xl mb-4">Find a plan that fits your week</h1>
           <p className="text-xl text-ink-soft">

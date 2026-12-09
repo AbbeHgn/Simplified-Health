@@ -13,6 +13,7 @@ export default function TermsPage() {
   return (
     <ProsePage
       title="Terms of use"
+      path="/terms"
       intro="Plain rules for using this site. By reading it, you agree to them."
       updated="7 December 2026"
     >

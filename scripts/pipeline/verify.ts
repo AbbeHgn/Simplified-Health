@@ -1,7 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { evidenceLabel, evidenceOrder } from "../../src/lib/article-format";
 import { model } from "./config";
+import { SECTIONS, type ArticleOutputType } from "./summarise";
 
 /**
  * Second pass: an independent check of a finished summary against the study it
@@ -21,7 +23,7 @@ export const CheckOutput = z.object({
       }),
     )
     .describe("Every number, group size, duration, effect size, direction of effect and causal statement in the summary"),
-  rating_fits: z.boolean().describe("Does the evidence rating match the study design and size under the site's rules?"),
+  rating_fits: z.boolean().describe("Does the evidence rating, and the reason given for it, fit the study under the site's rules?"),
   rating_note: z.string().describe("Empty if the rating fits. Otherwise which rating fits and why."),
   overall: z
     .enum(["accurate", "minor_issues", "serious_issues"])
@@ -40,40 +42,31 @@ Method:
 1. List every checkable claim in the summary: each number, the count of people or studies, durations, doses, effect sizes, percentages, which group did better, and every statement about cause and effect. Include the headline, the one-line summary, the study-type label and the takeaways, not just the body.
 2. For each claim, find it in the source. Mark it "yes" if the source states it or it follows by simple arithmetic or fair rounding. Mark it "partly" if it is roughly right but imprecise or missing an important condition. Mark it "no" if the source contradicts it or does not contain it.
 3. Flag as unsupported: numbers not in the source; relative risk presented as absolute risk; cause-and-effect wording for observational findings; results from a subgroup presented as the main result; a finding in one population stretched to everyone; practical advice that goes beyond what the study tested; hype.
-4. Check the evidence rating against these rules. strong: large randomised trials, or a meta-analysis of many good studies pointing the same way. moderate: good studies but fewer, mostly observational, or a meta-analysis of mostly small or inconsistent studies. early: a small or single study, or a pilot. mixed: studies disagree, or a well-run trial did not confirm earlier hopes.
+4. Check the study facts (participants, who was studied, duration, funding, conflicts of interest). Each must be stated in the source, or say that it was not reported. A fact filled in from outside the source is unsupported.
+5. Check the section on how the study fits with other research. It may only repeat what the source itself says about earlier research.
+6. Check the evidence rating and the reason given for it against these rules. A rating weighs design, risk of bias, size, consistency, directness, precision, replication and applicability together, never design alone.
+${evidenceOrder.map((e) => `   - ${e}: ${evidenceLabel[e].criteria}`).join("\n")}
+   A meta-analysis of weak or very varied studies is not strong. If the authors grade their own certainty as low or very low, the rating cannot be higher than limited, or mixed when results conflict. Older summaries may use the word "early", which means the same as limited.
 
 Be strict but fair. Plain everyday wording is wanted, so do not flag simplification that keeps the meaning. Fair rounding is fine ("about 30%" for 31.2%). Give "serious_issues" only when a reader could be misled.`;
 
-export function summaryAsText(a: {
-  title: string;
-  summary: string;
-  evidence: string;
-  study_type: string;
-  takeaways: string[];
-  what_they_studied: string;
-  what_they_found: string;
-  how_strong: string;
-  what_it_means: string;
-}): string {
+export function summaryAsText(a: ArticleOutputType): string {
   return [
-    `Headline: ${a.title}`,
+    `Headline (a question): ${a.title}`,
+    `What this study found: ${a.finding}`,
     `One-line summary: ${a.summary}`,
     `Evidence rating: ${a.evidence}`,
+    `Reason for the rating: ${a.evidence_reason}`,
     `Study type label: ${a.study_type}`,
+    `Participants: ${a.participants}`,
+    `Who was studied: ${a.population}`,
+    `Duration: ${a.duration}`,
+    `Funding: ${a.funding}`,
+    `Conflicts of interest: ${a.conflicts}`,
     "Takeaways:",
     ...a.takeaways.map((t) => `- ${t}`),
     "",
-    "## What they studied",
-    a.what_they_studied,
-    "",
-    "## What they found",
-    a.what_they_found,
-    "",
-    "## How strong is this evidence?",
-    a.how_strong,
-    "",
-    "## What it means for you",
-    a.what_it_means,
+    ...SECTIONS.flatMap((s) => [`## ${s.heading}`, String(a[s.key]), ""]),
   ].join("\n");
 }
 

@@ -96,9 +96,17 @@ export async function searchTopic(topic: TopicSlug, pageSize = 25): Promise<Cand
 }
 
 /** Look up one study by its PubMed id. Used to re-check summaries already on the site. */
-export async function fetchByPmid(
-  pmid: string,
-): Promise<{ title: string; journal: string; year: number; abstract: string; pmcid?: string; isOpenAccess: boolean } | null> {
+export async function fetchByPmid(pmid: string): Promise<{
+  title: string;
+  journal: string;
+  year: number;
+  abstract: string;
+  pmcid?: string;
+  doi?: string;
+  publishedDate?: string;
+  authors?: string;
+  isOpenAccess: boolean;
+} | null> {
   const url =
     `${EUROPE_PMC}/search?query=${encodeURIComponent(`EXT_ID:${pmid} AND SRC:MED`)}` +
     `&format=json&resultType=core&pageSize=1`;
@@ -111,24 +119,15 @@ export async function fetchByPmid(
     year: r.journalInfo?.yearOfPublication ?? 0,
     abstract: r.abstractText,
     pmcid: r.pmcid,
+    doi: r.doi,
+    publishedDate: r.firstPublicationDate,
+    authors: r.authorString,
     isOpenAccess: r.isOpenAccess === "Y",
   };
 }
 
-/**
- * For open-access papers, fetch the full text from Europe PMC and reduce it to
- * plain text. Returns null when no full text is available.
- */
-export async function fetchOpenAccessFullText(pmcid: string, maxChars = 40000): Promise<string | null> {
-  const url = `${EUROPE_PMC}/${pmcid}/fullTextXML`;
-  const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
-  if (!res.ok) return null;
-  const xml = await res.text();
-  if (!xml.includes("<body")) return null;
-
-  // Keep the body only (drop references, front matter), then strip tags.
-  const body = xml.split(/<body[^>]*>/)[1]?.split("</body>")[0] ?? "";
-  const text = body
+function stripTags(xml: string): string {
+  return xml
     .replace(/<xref[^>]*>[\s\S]*?<\/xref>/g, "")
     .replace(/<table-wrap[\s\S]*?<\/table-wrap>/g, "")
     .replace(/<fig[\s\S]*?<\/fig>/g, "")
@@ -141,7 +140,52 @@ export async function fetchOpenAccessFullText(pmcid: string, maxChars = 40000): 
     .replace(/&gt;/g, ">")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
 
-  if (text.length < 1000) return null;
-  return text.length > maxChars ? text.slice(0, maxChars) + "\n\n[Full text truncated]" : text;
+/**
+ * Reduce a paper's full-text XML to plain text: the body, plus the funding and
+ * conflict-of-interest statements, which sit outside the body. Returns null
+ * when the file holds no usable full text.
+ */
+export function fullTextFromXml(xml: string, maxChars = 40000): string | null {
+  if (!xml.includes("<body")) return null;
+  const body = stripTags(xml.split(/<body[^>]*>/)[1]?.split("</body>")[0] ?? "");
+  if (body.length < 1000) return null;
+
+  // Funding and declared interests: in the end matter, or as a statement in the header.
+  const back = (xml.split(/<back[^>]*>/)[1]?.split("</back>")[0] ?? "").replace(/<ref-list[\s\S]*?<\/ref-list>/g, "");
+  const fundingStatements = [...xml.matchAll(/<funding-statement[^>]*>([\s\S]*?)<\/funding-statement>/g)].map((m) => m[1]);
+  const declarations = stripTags([...fundingStatements, back].join("\n")).slice(0, 5000);
+
+  const main = body.length > maxChars ? body.slice(0, maxChars) + "\n\n[Full text truncated]" : body;
+  return declarations.length > 40
+    ? `${main}\n\n## Declarations from the end of the paper (funding, conflicts of interest, acknowledgements)\n${declarations}`
+    : main;
+}
+
+/**
+ * For open-access papers, fetch the full text from Europe PMC as plain text.
+ * Returns null only when Europe PMC says it has no full text for the paper.
+ * A failed request is retried, and if it keeps failing this throws: a paper
+ * whose full text exists must not be judged on its abstract alone just because
+ * the library was busy for a moment.
+ */
+export async function fetchOpenAccessFullText(pmcid: string, maxChars = 40000): Promise<string | null> {
+  const url = `${EUROPE_PMC}/${pmcid}/fullTextXML`;
+  let lastError = "";
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, attempt * 3000));
+    let res: Response;
+    try {
+      res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+    } catch (err) {
+      lastError = `network error for ${url}: ${(err as Error).message}`;
+      continue;
+    }
+    if (res.ok) return fullTextFromXml(await res.text(), maxChars);
+    if (res.status === 404) return null;
+    lastError = `${res.status} ${res.statusText} for ${url}`;
+    if (res.status < 500 && res.status !== 429) break;
+  }
+  throw new Error(`Could not fetch the full text (${lastError})`);
 }

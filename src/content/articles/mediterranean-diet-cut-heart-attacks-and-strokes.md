@@ -1,5 +1,6 @@
 ---
-title: "Mediterranean diet with olive oil or nuts led to about 30% fewer major heart events"
+title: "Does a Mediterranean diet protect your heart?"
+finding: "Mediterranean diet with olive oil or nuts led to about 30% fewer major heart events"
 summary: "In a Spanish trial of 7,447 older adults at high heart risk, those given a Mediterranean diet plus olive oil or nuts had about 30% fewer heart attacks, strokes and heart deaths than those advised to cut fat."
 topic: heart-health
 date: "2026-12-04"
@@ -10,6 +11,10 @@ source:
   journal: "The New England journal of medicine"
   year: 2018
   url: "https://pubmed.ncbi.nlm.nih.gov/29897866/"
+  doi: "10.1056/nejmoa1800389"
+  published: "2018-06-13"
+  authors: "Estruch R et al."
+  openAccess: false
 terms:
   - randomised-controlled-trial
   - mediterranean-diet

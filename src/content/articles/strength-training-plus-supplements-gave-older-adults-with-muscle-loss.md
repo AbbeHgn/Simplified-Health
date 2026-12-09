@@ -1,5 +1,6 @@
 ---
-title: "Strength training plus supplements gave older adults with muscle loss a slightly stronger grip"
+title: "Do supplements add to strength training for age-related muscle loss?"
+finding: "Strength training plus supplements gave older adults with muscle loss a slightly stronger grip"
 summary: "In older people with age-related muscle loss, strength training combined with supplements such as protein raised grip strength by about 2 kg. Walking speed did not clearly improve. Whether supplement timing matters is still unclear."
 topic: longevity
 date: "2026-12-08"
@@ -10,6 +11,10 @@ source:
   journal: "Nutrients"
   year: 2026
   url: "https://pubmed.ncbi.nlm.nih.gov/43092945/"
+  doi: "10.3390/nu18223826"
+  published: "2026-11-17"
+  authors: "Yin Y et al."
+  openAccess: true
 terms:
   - sarcopenia
   - meta-analysis

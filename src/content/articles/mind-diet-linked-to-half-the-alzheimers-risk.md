@@ -1,5 +1,6 @@
 ---
-title: "Eating closer to the MIND diet was linked to lower Alzheimer's rates in older adults"
+title: "Is the MIND diet linked to a lower risk of Alzheimer's?"
+finding: "Eating closer to the MIND diet was linked to lower Alzheimer's rates in older adults"
 summary: "In 923 older adults followed for about 4.5 years, those whose diets most matched the MIND diet developed Alzheimer's at about half the rate of those whose diets matched it least. It shows a link, not proof that the diet caused it."
 topic: brain-foods
 date: "2026-11-25"
@@ -10,6 +11,10 @@ source:
   journal: "Alzheimer's & dementia : the journal of the Alzheimer's Association"
   year: 2015
   url: "https://pubmed.ncbi.nlm.nih.gov/25681666/"
+  doi: "10.1016/j.jalz.2014.11.009"
+  published: "2015-02-11"
+  authors: "Morris MC, Tangney CC, Wang Y, Sacks FM, Bennett DA, Aggarwal NT"
+  openAccess: false
 terms:
   - observational-study
   - cohort

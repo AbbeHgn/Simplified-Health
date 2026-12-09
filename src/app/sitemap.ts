@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { topics } from "@/content/topics";
-import { getAllArticles, getArticlesByTopic } from "@/lib/articles";
+import { getActiveTopics, getAllArticles, getArticlesByTopic } from "@/lib/articles";
 import { presets } from "@/lib/workouts/plan";
 import { site } from "@/lib/site";
 
@@ -20,13 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/workouts", undefined, 0.9),
     page("/workouts/plan-finder", undefined, 0.8),
     ...presets.map((p) => page(`/workouts/${p.slug}`, undefined, 0.7)),
-    ...topics.map((t) => page(`/topics/${t.slug}`, getArticlesByTopic(t.slug)[0]?.date, 0.8)),
-    ...articles.map((a) => page(`/articles/${a.slug}`, a.date, 0.7)),
+    // Topics with no summaries yet are left out until they have one.
+    ...getActiveTopics().map((t) => page(`/topics/${t.slug}`, getArticlesByTopic(t.slug)[0]?.date, 0.8)),
+    ...articles.map((a) => page(`/articles/${a.slug}`, a.updated ?? a.date, 0.7)),
     page("/glossary", undefined, 0.5),
     page("/weekly", newest, 0.8),
     page("/workouts/exercises", undefined, 0.6),
     page("/about", undefined, 0.4),
-    page("/how-we-work", undefined, 0.4),
+    page("/how-we-work", undefined, 0.6),
     page("/privacy", undefined, 0.2),
     page("/terms", undefined, 0.2),
   ];

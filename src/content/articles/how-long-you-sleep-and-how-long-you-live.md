@@ -1,5 +1,6 @@
 ---
-title: "Both short and long sleep were linked to a higher risk of death in 1.4 million people"
+title: "Is there a healthiest amount of sleep?"
+finding: "Both short and long sleep were linked to a higher risk of death in 1.4 million people"
 summary: "A review pooling 16 studies of nearly 1.4 million people found that both short sleepers and long sleepers had a higher risk of dying during follow-up than people with in-between sleep. The studies can't show that sleep length itself was the cause."
 topic: sleep
 date: "2026-12-01"
@@ -10,6 +11,10 @@ source:
   journal: "Sleep"
   year: 2010
   url: "https://pubmed.ncbi.nlm.nih.gov/20469800/"
+  doi: "10.1093/sleep/33.5.585"
+  published: "2010-05-01"
+  authors: "Cappuccio FP, D'Elia L, Strazzullo P, Miller MA"
+  openAccess: false
 terms:
   - meta-analysis
   - observational-study
