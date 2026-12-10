@@ -146,8 +146,8 @@ export const lookbackDaysByTopic: Partial<Record<TopicSlug, number>> = {
   longevity: 45,
 };
 
-/** Default number of new articles to publish per run. */
-export const defaultMaxArticles = 2;
+/** Default number of new articles to publish per run. One a day, chosen by the site owner on 2026-12-10 to keep the cost down. */
+export const defaultMaxArticles = 1;
 
 /** Claude model used to write the summaries. */
 export const model = "claude-opus-5-5";

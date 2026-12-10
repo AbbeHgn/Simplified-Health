@@ -98,7 +98,7 @@ export default function MethodologyPage() {
               </li>
             </ul>
             <p>
-              At most two summaries are published a day. The writing model can also decide that a study cannot be
+              The daily run publishes at most one summary. The writing model can also decide that a study cannot be
               explained honestly to a general reader, and those are skipped. We do not publish a study because its
               result is exciting, and a study that found nothing is as welcome as one that found something.
             </p>

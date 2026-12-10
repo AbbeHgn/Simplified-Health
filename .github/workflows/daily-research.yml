@@ -17,7 +17,7 @@ on:
       max:
         description: "Maximum new articles to publish (1 to 5)"
         type: string
-        default: "2"
+        default: "1"
       recheck:
         description: "Instead of new articles: fact-check the summaries already on the site and rewrite any that fail"
         type: boolean
@@ -62,8 +62,8 @@ jobs:
             echo "Already published today, nothing to do."
             exit 0
           fi
-          # Only a whole number from 1 to 5 is accepted; anything else means the usual 2.
-          case "$MAX" in [1-5]) ;; *) MAX=2 ;; esac
+          # Only a whole number from 1 to 5 is accepted; anything else means the usual 1.
+          case "$MAX" in [1-5]) ;; *) MAX=1 ;; esac
           if [ "$DRY_RUN" = "true" ]; then
             npm run research -- --max "$MAX" --dry-run
           else
