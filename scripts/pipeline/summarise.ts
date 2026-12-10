@@ -5,6 +5,7 @@ import { glossary } from "../../src/content/glossary";
 import { topics } from "../../src/content/topics";
 import { evidenceLabel, evidenceOrder, ratingFactors } from "../../src/lib/article-format";
 import { model } from "./config";
+import { recordUsage } from "./usage";
 import type { Candidate, StudyBasis } from "./sources";
 
 const glossarySlugs = glossary.map((g) => g.slug) as [string, ...string[]];
@@ -156,6 +157,7 @@ export async function summarise(
     system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: userContent }],
   });
+  recordUsage(model, response.usage);
 
   if (response.stop_reason === "refusal") {
     return {

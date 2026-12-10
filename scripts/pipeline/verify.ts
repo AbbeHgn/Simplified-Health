@@ -3,6 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { evidenceLabel, evidenceOrder } from "../../src/lib/article-format";
 import { model } from "./config";
+import { recordUsage } from "./usage";
 import { SECTIONS, type ArticleOutputType } from "./summarise";
 
 /**
@@ -95,6 +96,7 @@ export async function checkSummary(
     system: [{ type: "text", text: CHECKER_PROMPT, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: userContent }],
   });
+  recordUsage(model, response.usage);
 
   if (!response.parsed_output) {
     throw new Error(`Fact-check returned no result (stop_reason=${response.stop_reason})`);

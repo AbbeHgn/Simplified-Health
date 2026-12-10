@@ -53,11 +53,23 @@ export function articleCountsByTopic(): Record<string, number> {
 
 const EXCLUDE_PATTERNS = [
   /\b(mice|mouse|murine|rats?|rodents?|zebrafish|drosophila|in vitro|cell line|porcine|canine|pre-?clinical)\b/i,
-  /\bprotocol\b/i,
   /\bcase report\b/i,
   /\bcorrigendum|erratum|retract/i,
   /\beditorial\b|\bcommentary\b|\bletter to the editor\b/i,
 ];
+
+/**
+ * A study plan published before any results exist. The bare word "protocol" is
+ * not enough: finished trials often describe their "training protocol".
+ */
+const STUDY_PLAN_TITLE =
+  /\b(study|trial|review|research|meta-analysis|rct) protocol\b|\bprotocol (for|of) (a|an|the)\b|\bprotocol\s*$|:\s*(a |the )?(study |trial )?protocol\b|\brationale and design\b|\bdesign and rationale\b/i;
+const STUDY_PLAN_ABSTRACT =
+  /\b(study|trial|review) protocol\b|\bthis protocol\b|\bwill be (randomi[sz]ed|recruited|enrolled|randomly (assigned|allocated))\b/i;
+
+/** Collections of conference abstracts and the like, which are not one study. */
+const NOT_A_STUDY_TITLE =
+  /\babstract supplement\b|\b(meeting|conference|congress|poster|oral) abstracts?\b|^abstracts?\b|\bproceedings of\b/i;
 
 /** Clinical framing in the title: strong sign it isn't everyday-health reading. */
 const CLINICAL_TITLE =
@@ -74,6 +86,16 @@ export function scoreCandidate(c: Candidate): { score: number; reasons: string[]
 
   for (const re of EXCLUDE_PATTERNS) {
     if (re.test(haystack)) return { score: -100, reasons: [`excluded: matches ${re}`] };
+  }
+  if (
+    STUDY_PLAN_TITLE.test(c.title) ||
+    STUDY_PLAN_ABSTRACT.test(c.abstract.slice(0, 600)) ||
+    c.pubTypes.some((t) => /protocol/i.test(t))
+  ) {
+    return { score: -100, reasons: ["excluded: a study plan with no results yet"] };
+  }
+  if (NOT_A_STUDY_TITLE.test(c.title)) {
+    return { score: -100, reasons: ["excluded: a collection of abstracts, not one study"] };
   }
   if (CLINICAL_TITLE.test(c.title)) {
     return { score: -100, reasons: ["excluded: clinical title"] };

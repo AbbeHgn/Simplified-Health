@@ -23,6 +23,7 @@ import matter from "gray-matter";
 import type { TopicSlug } from "../../src/content/topics";
 import { basisOf, type Candidate, fetchByPmid, fetchOpenAccessFullText } from "./sources";
 import { renderMarkdown, summarise } from "./summarise";
+import { accountProblemMessage, isAccountProblem, usageReport } from "./usage";
 import { checkSummary, describeIssues, summaryAsText } from "./verify";
 
 const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
@@ -147,14 +148,16 @@ async function main() {
       if (replaced) rewritten++;
       else flagged++;
     } catch (err) {
-      if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
-        throw new Error(`Anthropic rejected the API key (${err.status}). Check the ANTHROPIC_API_KEY secret.`);
+      if (isAccountProblem(err)) {
+        console.log(usageReport());
+        throw new Error(accountProblemMessage(err));
       }
       console.error(`  failed: ${(err as Error).message}`);
     }
   }
 
   console.log(`\nDone. ${passed} passed as they were, ${rewritten} rewritten and passed, ${flagged} still need a person to look at them.`);
+  console.log(usageReport());
 }
 
 main().catch((err) => {

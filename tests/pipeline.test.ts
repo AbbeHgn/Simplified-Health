@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import Anthropic from "@anthropic-ai/sdk";
 import matter from "gray-matter";
+import { scoreCandidate } from "../scripts/pipeline/select";
 import { basisOf, fullTextFromXml, type Candidate } from "../scripts/pipeline/sources";
+import { costOf, isAccountProblem } from "../scripts/pipeline/usage";
 import { renderMarkdown, SECTIONS, slugify, studyFact, type ArticleOutputType } from "../scripts/pipeline/summarise";
 import { summaryAsText } from "../scripts/pipeline/verify";
 
@@ -192,4 +195,42 @@ test("the writer and checker formats convert to a schema the API accepts", async
   assert.equal(writer.schema.additionalProperties, false);
   const checker = zodOutputFormat(CheckOutput) as unknown as { schema: { properties: Record<string, unknown> } };
   assert.deepEqual(Object.keys(checker.schema.properties), ["claims", "rating_fits", "rating_note", "overall"]);
+});
+
+test("study plans and abstract collections are left out, finished trials that mention a protocol are kept", () => {
+  const paper = (title: string, abstract = "We randomised 60 adults to two groups for 12 weeks. ".repeat(20), pubTypes = ["Randomized Controlled Trial"]) =>
+    scoreCandidate({ ...candidate, title, abstract, pubTypes });
+  // Kept: the word describes what the participants did.
+  assert.ok(paper("Effects of a 12-week resistance training protocol on muscle strength in older adults").score > 0);
+  assert.ok(paper("Sleep and exercise in adults", "Participants followed a supervised training protocol three times a week. ".repeat(12)).score > 0);
+  // Left out: plans without results.
+  for (const title of [
+    "Exercise and sleep in older adults: a study protocol",
+    "Protocol for a randomised controlled trial of creatine and strength training",
+    "Mediterranean diet and cognition: study protocol for a randomized trial",
+    "The WALK trial: rationale and design",
+  ]) {
+    assert.equal(paper(title).score, -100, title);
+  }
+  assert.equal(paper("Walking and mood in adults", "Participants will be randomised to walking or usual activity. ".repeat(12)).score, -100);
+  assert.equal(paper("Walking and mood in adults", undefined, ["Clinical Trial Protocol"]).score, -100);
+  // Left out: not one study.
+  assert.equal(paper("Abstract Supplement: Basic Science and Pathogenesis").score, -100);
+  assert.equal(paper("Conference abstracts of the nutrition and exercise congress").score, -100);
+});
+
+test("an empty account stops the run, and the cost of a call is worked out from its token counts", () => {
+  const lowCredit = new Anthropic.BadRequestError(
+    400,
+    { type: "error", error: { type: "invalid_request_error", message: "Your credit balance is too low to access the Anthropic API." } },
+    "Your credit balance is too low to access the Anthropic API.",
+    new Headers(),
+  );
+  assert.equal(isAccountProblem(lowCredit), true);
+  assert.equal(isAccountProblem(new Anthropic.AuthenticationError(401, undefined, "invalid x-api-key", new Headers())), true);
+  assert.equal(isAccountProblem(new Anthropic.RateLimitError(429, undefined, "slow down", new Headers())), false);
+  assert.equal(isAccountProblem(new Error("network down")), false);
+  // 10,000 tokens read and 2,000 written on Opus 5.5: 10,000 x $4 + 2,000 x $20, per million.
+  assert.equal(costOf("claude-opus-5-5", { input_tokens: 10_000, output_tokens: 2_000 })?.toFixed(3), "0.080");
+  assert.equal(costOf("a-model-with-no-price", { input_tokens: 1, output_tokens: 1 }), null);
 });

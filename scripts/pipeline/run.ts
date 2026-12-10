@@ -20,6 +20,7 @@ import { defaultMaxArticles } from "./config";
 import { basisOf, fetchOpenAccessFullText, searchTopic, type Candidate } from "./sources";
 import { loadSeen, rankCandidates, saveSeen } from "./select";
 import { renderMarkdown, slugify, summarise } from "./summarise";
+import { accountProblemMessage, isAccountProblem, usageReport } from "./usage";
 import { checkSummary, describeIssues, summaryAsText } from "./verify";
 
 const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
@@ -32,6 +33,8 @@ const dryRun = process.argv.includes("--dry-run");
 const maxArticles = Number(arg("max") ?? defaultMaxArticles);
 const onlyTopic = arg("topic") as TopicSlug | undefined;
 const today = new Date().toISOString().slice(0, 10);
+/** A run of failures this long means something other than one bad paper is wrong. */
+const MAX_FAILURES_IN_A_ROW = 3;
 
 async function main() {
   const topicList = topics.filter((t) => !onlyTopic || t.slug === onlyTopic);
@@ -65,15 +68,22 @@ async function main() {
 
   const client = new Anthropic();
   let published = 0;
+  let failuresInARow = 0;
 
   for (const c of ranked) {
     if (published >= maxArticles) break;
+    if (failuresInARow >= MAX_FAILURES_IN_A_ROW) {
+      console.error(`\n${MAX_FAILURES_IN_A_ROW} studies in a row failed, so the run stops here. The cause is probably not the studies.`);
+      break;
+    }
     console.log(`\nSummarising PMID ${c.pmid}: ${c.title}`);
     try {
       const fullText = c.isOpenAccess && c.pmcid ? await fetchOpenAccessFullText(c.pmcid) : null;
       console.log(fullText ? `  using open-access full text (${fullText.length} chars)` : "  abstract only");
 
       let out = await summarise(client, c, fullText);
+      // The AI answered, so whatever happens next is about this paper and not about the service.
+      failuresInARow = 0;
       if (!out.suitable) {
         console.log(`  skipped: ${out.unsuitable_reason}`);
         seen[c.pmid] = { status: "skipped", date: today, reason: out.unsuitable_reason, title: c.title };
@@ -117,19 +127,22 @@ async function main() {
       published++;
       console.log(`  published: /articles/${slug} (${out.evidence})`);
     } catch (err) {
-      if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
+      if (isAccountProblem(err)) {
         // The key is wrong or the account has no credit. Nothing we do per paper will help,
         // and we must not mark papers as used, so stop the whole run here.
         saveSeen(seen);
-        throw new Error(`Anthropic rejected the API key (${err.status}). Check the ANTHROPIC_API_KEY secret.`);
+        console.log(usageReport());
+        throw new Error(accountProblemMessage(err));
       }
       // Any other failure (network, rate limit, parse) is transient: log it and try the paper again another day.
+      failuresInARow++;
       console.error(`  failed, will retry another day: ${(err as Error).message}`);
     }
   }
 
   saveSeen(seen);
   console.log(`\nDone. Published ${published} article(s).`);
+  console.log(usageReport());
 }
 
 main().catch((err) => {
