@@ -132,11 +132,50 @@ function codePoint(n: number): string {
   return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "";
 }
 
+/** The text inside the first `<tag>` of a fragment, with any tags inside it removed. */
+function inner(xml: string, tag: string): string {
+  const m = xml.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`));
+  return m ? m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
+}
+
+/** One table may not crowd out the rest of the paper. */
+const MAX_TABLE_CHARS = 12_000;
+
+/**
+ * A table as plain rows, cells divided by " | ", so numbers that a paper only
+ * gives in its tables can be read. A table that is a picture cannot be read,
+ * and says so.
+ */
+function tableToText(wrap: string): string {
+  const label = inner(wrap, "label") || "Table";
+  const caption = inner(wrap, "caption");
+  const heading = caption ? `${label}. ${caption}` : label;
+  const rows = [...wrap.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)]
+    .map((row) =>
+      [...row[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)]
+        .map((cell) => cell[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim())
+        .join(" | "),
+    )
+    .filter((row) => row.replace(/[\s|]/g, "") !== "");
+  if (rows.length === 0) return `\n[${heading}. This table is a picture and could not be read.]\n`;
+  const notes = inner(wrap, "table-wrap-foot");
+  let body = rows.join("\n");
+  if (body.length > MAX_TABLE_CHARS) body = `${body.slice(0, MAX_TABLE_CHARS)}\n[The rest of this table was left out because it is very long.]`;
+  return `\n[${heading}]\n${body}\n${notes ? `Notes: ${notes}\n` : ""}[End of ${label}]\n`;
+}
+
+/** A figure cannot be read, but its caption often says what it shows. */
+function figureToText(fig: string): string {
+  const label = inner(fig, "label") || "Figure";
+  const caption = inner(fig, "caption");
+  return caption ? `\n[${label}, not shown. Its caption: ${caption}]\n` : "";
+}
+
 function stripTags(xml: string): string {
   return xml
     .replace(/<xref[^>]*>[\s\S]*?<\/xref>/g, "")
-    .replace(/<table-wrap[\s\S]*?<\/table-wrap>/g, "")
-    .replace(/<fig[\s\S]*?<\/fig>/g, "")
+    .replace(/<table-wrap(?:\s[^>]*)?>[\s\S]*?<\/table-wrap>/g, tableToText)
+    .replace(/<fig(?:\s[^>]*)?>[\s\S]*?<\/fig>/g, figureToText)
     .replace(/<title>/g, "\n## ")
     .replace(/<\/title>/g, "\n")
     .replace(/<\/p>/g, "\n")
@@ -156,6 +195,12 @@ function stripTags(xml: string): string {
 /** What the writer and the checker were able to read of a paper. */
 export type StudyBasis = "full-text" | "full-text-cut" | "abstract";
 
+/**
+ * How much of a paper's text the writer and the checker are given. Most papers
+ * are shorter than this. A longer limit costs more for every long paper.
+ */
+export const FULL_TEXT_MAX_CHARS = 100_000;
+
 /** Added where a long paper's text stops, so the reader of the text knows it is not the end. */
 export const TRUNCATION_MARK = "[Full text truncated]";
 
@@ -169,11 +214,12 @@ const DECLARATION = /fund|financial support|competing interest|conflicts? of int
 
 /**
  * Reduce a paper's full-text XML to plain text: the body, plus the funding and
- * conflict-of-interest statements, which sit outside the body. Tables, figures
- * and the reference list are left out, and a very long body is cut at
- * `maxChars` and marked. Returns null when the file holds no usable full text.
+ * conflict-of-interest statements, which sit outside the body. Tables become
+ * plain rows and figures become their captions. The reference list is left
+ * out, and a very long body is cut at `maxChars` and marked. Returns null when
+ * the file holds no usable full text.
  */
-export function fullTextFromXml(xml: string, maxChars = 40000): string | null {
+export function fullTextFromXml(xml: string, maxChars = FULL_TEXT_MAX_CHARS): string | null {
   if (!xml.includes("<body")) return null;
   const body = stripTags(xml.split(/<body[^>]*>/)[1]?.split("</body>")[0] ?? "");
   if (body.length < 1000) return null;
@@ -211,7 +257,7 @@ export function fullTextFromXml(xml: string, maxChars = 40000): string | null {
  * whose full text exists must not be judged on its abstract alone just because
  * the library was busy for a moment.
  */
-export async function fetchOpenAccessFullText(pmcid: string, maxChars = 40000): Promise<string | null> {
+export async function fetchOpenAccessFullText(pmcid: string, maxChars = FULL_TEXT_MAX_CHARS): Promise<string | null> {
   const url = `${EUROPE_PMC}/${pmcid}/fullTextXML`;
   let lastError = "";
   for (let attempt = 0; attempt < 4; attempt++) {

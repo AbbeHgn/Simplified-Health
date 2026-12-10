@@ -17,7 +17,7 @@ on:
       max:
         description: "Maximum new articles to publish (1 to 5)"
         type: string
-        default: "2"
+        default: "1"
       recheck:
         description: "Instead of new articles: fact-check the summaries already on the site and rewrite any that fail"
         type: boolean
@@ -62,8 +62,8 @@ jobs:
             echo "Already published today, nothing to do."
             exit 0
           fi
-          # Only a whole number from 1 to 5 is accepted; anything else means the usual 2.
-          case "$MAX" in [1-5]) ;; *) MAX=2 ;; esac
+          # Only a whole number from 1 to 5 is accepted; anything else means the usual 1.
+          case "$MAX" in [1-5]) ;; *) MAX=1 ;; esac
           if [ "$DRY_RUN" = "true" ]; then
             npm run research -- --max "$MAX" --dry-run
           else
@@ -89,7 +89,11 @@ jobs:
           fi
           if [ "$RECHECK" = "true" ]; then
             git commit -m "Re-check and correct existing summaries, $(date -u +%Y-%m-%d)"
-          else
+          elif git diff --cached --name-only | grep -q '^src/content/articles/'; then
             git commit -m "Add research summaries for $(date -u +%Y-%m-%d)"
+          else
+            # Studies were looked at and turned down, but nothing was published.
+            # The message must not say otherwise: the backup run looks for it.
+            git commit -m "Record studies reviewed on $(date -u +%Y-%m-%d), none published"
           fi
           git push

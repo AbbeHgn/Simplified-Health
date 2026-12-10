@@ -47,13 +47,16 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-/** What was read to write the summary, in the reader's words. Tables and figures are never read. */
-const basisLabel = {
-  "full-text": "The full text of the paper, without its tables and figures",
-  "full-text-cut":
-    "The first part of the paper's text, without its tables and figures. The paper was too long to read to the end",
-  abstract: "The published abstract only",
-} as const;
+/**
+ * What was read to write the summary, in the reader's words. Figures are never
+ * read. Tables are read in summaries written from 10 December 2026 on.
+ */
+function whatWeRead(basis: "full-text" | "full-text-cut" | "abstract", tables: boolean): string {
+  if (basis === "abstract") return "The published abstract only";
+  const part = basis === "full-text" ? "The full text of the paper" : "The first part of the paper's text";
+  const how = tables ? ", with its tables. Figures were not read, only their captions" : ", without its tables and figures";
+  return `${part}${how}${basis === "full-text-cut" ? ". The paper was too long to read to the end" : ""}`;
+}
 
 function listInWords(items: string[]): string {
   if (items.length <= 1) return items.join("");
@@ -272,7 +275,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
                   ))}
                 {study.basis && (
                   <Fact label="What we read">
-                    {basisLabel[study.basis]}
+                    {whatWeRead(study.basis, study.tables === true)}
                   </Fact>
                 )}
                 <Fact label="DOI">

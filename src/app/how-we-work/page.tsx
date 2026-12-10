@@ -98,7 +98,7 @@ export default function MethodologyPage() {
               </li>
             </ul>
             <p>
-              At most two summaries are published a day. The writing model can also decide that a study cannot be
+              The daily run publishes at most one summary. The writing model can also decide that a study cannot be
               explained honestly to a general reader, and those are skipped. We do not publish a study because its
               result is exciting, and a study that found nothing is as welcome as one that found something.
             </p>
@@ -316,9 +316,11 @@ export default function MethodologyPage() {
                 limits and often funding, so those summaries are more cautious and less detailed.
               </li>
               <li>
-                Even for an open-access paper, both read the running text only. They do not see its tables or
-                figures, where many of a paper&apos;s numbers are, and a very long paper is cut off after about
-                40,000 characters. The summary says so when that happened.
+                Even for an open-access paper, neither sees the figures, only their captions. Tables are read as
+                plain rows of text, and a table that is published as a picture cannot be read at all. A very long
+                paper is cut off after about 100,000 characters. Summaries written before 10 December 2026 were
+                written without the tables and from the first 40,000 characters. Each summary says under
+                &ldquo;What we read&rdquo; which of these applies to it.
               </li>
               <li>
                 The checker confirms that the summary matches the paper. It cannot tell whether the paper itself is
