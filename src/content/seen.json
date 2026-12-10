@@ -34,5 +34,11 @@
     "date": "2026-12-09",
     "slug": "can-apps-and-online-programmes-change-eating-habits",
     "title": "The Impact of Digital Health Interventions on Eating Behavior Traits in Adults With Overweight or Obesity: Systematic Review and Meta-Analysis of Randomized Controlled Trials"
+  },
+  "43153445": {
+    "status": "skipped",
+    "date": "2026-12-10",
+    "reason": "This review is mainly about depressive symptoms and mental health in students, with general physical activity measured by questionnaire. It fits the stress-mood section better than cardio and fitness, so it does not genuinely fit the section given.",
+    "title": "Mediating roles of sleep quality and psychological resilience in the relationship between physical activity and depressive symptoms in college students: A systematic review and meta-analytic structural equation modeling study"
   }
 }
