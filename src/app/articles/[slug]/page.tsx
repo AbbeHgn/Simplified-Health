@@ -19,6 +19,10 @@ import ReviewStatus, { StageChip } from "@/components/ReviewStatus";
 import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/TableOfContents";
 import TopicIcon from "@/components/ui/TopicIcon";
 
+/* An address that was not built ahead of time waits for its real answer, so an unknown one
+   gets a proper "not found" (404) on the very first request and not an empty page shell. */
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.slug }));
 }

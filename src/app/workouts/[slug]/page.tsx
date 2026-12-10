@@ -12,6 +12,10 @@ import { site } from "@/lib/site";
 import PresetCard from "@/components/workouts/PresetCard";
 import { pageMetadata } from "@/lib/metadata";
 
+/* An address that was not built ahead of time waits for its real answer, so an unknown one
+   gets a proper "not found" (404) on the very first request and not an empty page shell. */
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return presets.map((p) => ({ slug: p.slug }));
 }

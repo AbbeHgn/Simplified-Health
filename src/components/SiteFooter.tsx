@@ -15,7 +15,17 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 
 const linkClass = "text-on-forest-soft hover:text-on-forest underline-offset-4 hover:underline";
 
-export default function SiteFooter({ topics }: { topics: HeaderTopic[] }) {
+export default function SiteFooter({
+  topics,
+  consensus = false,
+  myths = false,
+}: {
+  topics: HeaderTopic[];
+  /** True once at least one consensus page has been reviewed and published */
+  consensus?: boolean;
+  /** True once at least one myth page has been reviewed and published */
+  myths?: boolean;
+}) {
   return (
     <footer className="on-forest no-print mt-24 bg-forest text-on-forest-soft">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -45,6 +55,20 @@ export default function SiteFooter({ topics }: { topics: HeaderTopic[] }) {
               </Link>
             </li>
           ))}
+          {consensus && (
+            <li>
+              <Link href="/consensus" className={linkClass}>
+                Research consensus
+              </Link>
+            </li>
+          )}
+          {myths && (
+            <li>
+              <Link href="/myths" className={linkClass}>
+                Health myths
+              </Link>
+            </li>
+          )}
           <li>
             <Link href="/weekly" className={linkClass}>
               Weekly roundup

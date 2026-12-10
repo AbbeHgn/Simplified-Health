@@ -11,6 +11,10 @@ import TopicIcon from "@/components/ui/TopicIcon";
 import { videos } from "@/content/videos";
 import { pageMetadata } from "@/lib/metadata";
 
+/* An address that was not built ahead of time waits for its real answer, so an unknown one
+   gets a proper "not found" (404) on the very first request and not an empty page shell. */
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return topics.map((t) => ({ slug: t.slug }));
 }

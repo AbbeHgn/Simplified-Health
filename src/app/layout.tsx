@@ -4,6 +4,7 @@ import "./globals.css";
 import { sans, serif } from "./fonts";
 import { site } from "@/lib/site";
 import { getActiveTopics } from "@/lib/articles";
+import { getPublishedConsensus, getPublishedMyths } from "@/lib/evidence-pages";
 import SiteHeader, { SiteHeaderFallback, type HeaderTopic } from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
@@ -90,7 +91,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
 
-        <SiteFooter topics={topics} />
+        <SiteFooter
+          topics={topics}
+          consensus={getPublishedConsensus().length > 0}
+          myths={getPublishedMyths().length > 0}
+        />
       </body>
     </html>
   );
