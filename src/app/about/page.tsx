@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Flag, MessageSquare } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import { site } from "@/lib/site";
+import { getActiveTopics, getAllArticles } from "@/lib/articles";
+import { feedbackUrl, reportUrl, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
+import { presets } from "@/lib/workouts/plan";
+import { tools } from "@/lib/tools/references";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Who runs Simplified Health, why it exists, how each summary is laid out and where the studies come from.",
+    "Who runs Simplified Health, why it exists, what it stands for, how it uses AI, what it cannot do and how to report a mistake.",
   path: "/about",
 });
 
@@ -84,7 +87,67 @@ const sources: { group: string; intro: string; items: { name: string; url: strin
   },
 ];
 
+const values: { title: string; text: string }[] = [
+  {
+    title: "Plain words",
+    text: "If a sentence needs a degree to read, it gets rewritten. Words we cannot avoid are explained beside the text and in the glossary.",
+  },
+  {
+    title: "The study, not the hype",
+    text: "Every summary links to the original study and carries a rating of how strong its evidence is, with the reason for that rating.",
+  },
+  {
+    title: "Say what is not known",
+    text: "Each summary says what the study cannot tell us. When a detail was not found in the paper, the page says so instead of guessing.",
+  },
+  {
+    title: "Show how it was made",
+    text: "Each page shows who or what wrote it, which checks it has had and which it has not had. Nothing is called human reviewed unless a named person read it.",
+  },
+  {
+    title: "Fix mistakes in the open",
+    text: "When a summary changes, the change is dated and listed on that page. Nothing is quietly rewritten.",
+  },
+  {
+    title: "Independent",
+    text: "No advertising, no sponsors and no affiliate links. Nobody can pay to have a study or a product featured.",
+  },
+];
+
+const limits: string[] = [
+  "It is not medical advice. A summary describes what happened to a group of people in a study. It does not know you.",
+  "A summary covers one study. One study is rarely the last word, and a later one may point the other way.",
+  "AI writes and checks the summaries, and AI makes mistakes. The second check catches many of them, not all.",
+  "Nobody with medical or scientific training reviews the site today.",
+  "Some papers cannot be read in full for free. Then the summary rests on the abstract alone, and the page says so.",
+  "Only a small number of studies are covered, from the topics listed on this site. A great deal of good research is not here.",
+];
+
 export default function AboutPage() {
+  const summaryCount = getAllArticles().length;
+  const topicCount = getActiveTopics().length;
+  const found: { href: string; name: string; text: string }[] = [
+    {
+      href: "/research",
+      name: "Research summaries",
+      text: `${summaryCount} summaries across ${topicCount} topics so far, each of one study, with an evidence rating and a link to the paper.`,
+    },
+    {
+      href: "/weekly",
+      name: "Weekly roundup",
+      text: "The week's new summaries on one page, with one to start with.",
+    },
+    {
+      href: "/tools",
+      name: "Calculators",
+      text: `${tools.length} small calculators that show their formulas, their sources and their limits.`,
+    },
+    {
+      href: "/workouts",
+      name: "Workout plans",
+      text: `${presets.length} ready-made plans and a plan finder, built from rules that follow published research.`,
+    },
+  ];
   return (
     <>
       <PageHeader
@@ -146,6 +209,136 @@ export default function AboutPage() {
               Read the methodology
             </Link>
           </aside>
+        </section>
+
+        <section aria-labelledby="why-h" className="mb-14 border-t border-line pt-12">
+          <div className="max-w-[46rem]">
+            <p className="eyebrow mb-3">Why it exists</p>
+            <h2 id="why-h" className="mb-4 text-3xl">
+              The problem, and what this site does about it
+            </h2>
+            <div className="space-y-4 text-lg text-ink-soft">
+              <p>
+                New health and fitness research comes out every day. Most of it is written for other researchers,
+                much of it sits behind a paywall, and by the time a finding reaches a headline or a video the
+                cautions have often been left behind.
+              </p>
+              <p>
+                <strong className="text-ink">The mission is simple:</strong> make new research readable in a few
+                minutes, without making it sound more certain than it is.
+              </p>
+            </div>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {found.map((f) => (
+              <li key={f.href} className="card card-link relative p-5">
+                <h3 className="mb-1 text-[1.1rem]">
+                  <Link href={f.href} className="after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:text-link">
+                    {f.name}
+                  </Link>
+                </h3>
+                <p className="text-[0.97rem] text-ink-soft">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="values-h" className="mb-14 border-t border-line pt-12">
+          <p className="eyebrow mb-3">Editorial values</p>
+          <h2 id="values-h" className="mb-6 text-3xl">
+            What the site stands for
+          </h2>
+          <ul className="grid gap-x-10 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
+            {values.map((v) => (
+              <li key={v.title}>
+                <h3 className="mb-1 text-[1.15rem]">{v.title}</h3>
+                <p className="text-ink-soft">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mb-14 grid gap-12 border-t border-line pt-12 lg:grid-cols-2">
+          <section aria-labelledby="ai-h" className="prose-cozy">
+            <h2 id="ai-h" className="!mt-0">
+              How AI is used here
+            </h2>
+            <p>AI does most of the writing on this site. Here is exactly where:</p>
+            <ul>
+              <li>
+                <strong>Research summaries</strong> are written by an AI model (Claude, made by Anthropic) from the
+                study itself. A second, separate AI pass then compares every claim and number with the study. A
+                summary with a problem is rewritten once and checked again. If a serious problem remains, it is not
+                published.
+              </li>
+              <li>
+                <strong>Workout plans and calculators</strong> do not use AI when you use them. They follow fixed
+                rules and formulas, and each page shows where those come from.
+              </li>
+              <li>
+                <strong>The site itself</strong> was built with an AI coding assistant, directed by {site.owner}.
+              </li>
+            </ul>
+            <p>
+              A person reading a summary against its study is a separate step. Each page shows whether that has
+              happened. The details are in the <Link href="/how-we-work">editorial methodology</Link>, including{" "}
+              <Link href="/how-we-work#ai-limits">what AI cannot do</Link>.
+            </p>
+          </section>
+
+          <section aria-labelledby="limits-h" className="prose-cozy">
+            <h2 id="limits-h" className="!mt-0">
+              What this site cannot do
+            </h2>
+            <ul>
+              {limits.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <section aria-labelledby="feedback-h" className="mb-14 rounded-xl bg-tint p-6 md:p-8">
+          <div className="max-w-[46rem]">
+            <h2 id="feedback-h" className="mb-3 text-3xl">
+              Found a mistake? Have an idea?
+            </h2>
+            <p className="mb-2 text-lg text-ink">
+              Reports of mistakes are the most useful thing you can send. Every summary has a &ldquo;Report an
+              inaccuracy&rdquo; link that fills in the page for you. For anything else, use the feedback link here.
+            </p>
+            <p className="mb-6 text-ink-soft">
+              {site.contactEmail ? (
+                <>
+                  Both links open an email to{" "}
+                  <a href={`mailto:${site.contactEmail}`} className="link">
+                    {site.contactEmail}
+                  </a>
+                  .
+                </>
+              ) : (
+                <>
+                  The site has no contact email yet. Both links open the site&apos;s public issue list on GitHub,
+                  which needs a free GitHub account, and what you write there is visible to everyone.
+                </>
+              )}{" "}
+              A confirmed mistake is fixed and the change is listed on the page, as described in the{" "}
+              <Link href="/how-we-work#corrections" className="link">
+                corrections policy
+              </Link>
+              .
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href={reportUrl("A page on Simplified Health", "/")} className="btn btn-primary" rel="noopener noreferrer">
+                <Flag aria-hidden className="h-4 w-4" />
+                Report a mistake
+              </a>
+              <a href={feedbackUrl()} className="btn btn-secondary" rel="noopener noreferrer">
+                <MessageSquare aria-hidden className="h-4 w-4" />
+                Send feedback or an idea
+              </a>
+            </div>
+          </div>
         </section>
 
         <div className="grid gap-12 border-t border-line pt-12 lg:grid-cols-2">
