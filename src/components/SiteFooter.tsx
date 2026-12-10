@@ -58,6 +58,11 @@ export default function SiteFooter({ topics }: { topics: HeaderTopic[] }) {
         </Column>
         <Column title="Tools">
           <li>
+            <Link href="/tools" className={linkClass}>
+              Calculators
+            </Link>
+          </li>
+          <li>
             <Link href="/workouts/plan-finder" className={linkClass}>
               Workout plan finder
             </Link>

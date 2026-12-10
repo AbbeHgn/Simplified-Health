@@ -300,7 +300,7 @@ export default function ResearchBrowser({
             Clear filters
           </button>
         )}
-        <div className={`items-center gap-2 ${results.length === 0 ? "hidden" : "flex"}`}>
+        <div className={`min-w-0 max-w-full items-center gap-2 ${results.length === 0 ? "hidden" : "flex"}`}>
           <label htmlFor={sortId} className="text-[0.92rem] font-semibold text-ink-faint">
             Sort
           </label>
@@ -308,12 +308,12 @@ export default function ResearchBrowser({
             id={sortId}
             value={order}
             onChange={(e) => update({ sort: e.target.value as SortOrder })}
-            className="min-h-11 rounded-md border border-line-strong bg-surface px-3 text-[0.95rem] font-semibold text-ink"
+            className="min-h-11 min-w-0 max-w-full rounded-md border border-line-strong bg-surface px-3 text-[0.95rem] font-semibold text-ink"
           >
             <option value="newest">{sortLabel.newest}</option>
             <option value="relevance" disabled={!hasWords}>
               {sortLabel.relevance}
-              {hasWords ? "" : " (type a search first)"}
+              {hasWords ? "" : " (search first)"}
             </option>
             <option value="shortest">{sortLabel.shortest}</option>
           </select>

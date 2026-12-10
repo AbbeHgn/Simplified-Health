@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getActiveTopics, getAllArticles, getArticlesByTopic } from "@/lib/articles";
 import { presets } from "@/lib/workouts/plan";
 import { site } from "@/lib/site";
+import { tools } from "@/lib/tools/references";
 
 /* Dates come from the articles, not the clock, so this file is built once per deploy. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -25,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/glossary", undefined, 0.5),
     page("/weekly", newest, 0.8),
     page("/workouts/exercises", undefined, 0.6),
+    page("/tools", undefined, 0.8),
+    ...tools.map((t) => page(`/tools/${t.slug}`, undefined, 0.7)),
     page("/about", undefined, 0.4),
     page("/how-we-work", undefined, 0.6),
     page("/privacy", undefined, 0.2),
