@@ -11,6 +11,10 @@ import TopicIcon from "@/components/ui/TopicIcon";
 import { videos } from "@/content/videos";
 import { pageMetadata } from "@/lib/metadata";
 
+/* An address that was not built ahead of time waits for its real answer, so an unknown one
+   gets a proper "not found" (404) on the very first request and not an empty page shell. */
+export const ensureStatic = "navigation";
+
 export function generateStaticParams() {
   return topics.map((t) => ({ slug: t.slug }));
 }
@@ -89,7 +93,7 @@ export default async function TopicPage({ params }: PageProps<"/topics/[slug]">)
             <div className="mr-auto max-w-2xl">
               <h2 className="mb-2 text-2xl">Put it into practice</h2>
               <p className="text-ink-soft">
-                See the research turned into a training week, or answer six questions and get a plan that fits yours.
+                See the research turned into a training week, or answer a few questions and get a plan that fits yours.
               </p>
             </div>
             <Link href="/workouts/plan-finder" className="btn btn-primary">

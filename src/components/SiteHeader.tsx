@@ -14,6 +14,7 @@ const links = [
   { href: "/research", label: "Research", match: ["/research", "/articles"] },
   { href: "/weekly", label: "This week", match: ["/weekly"] },
   { href: "/workouts", label: "Workouts", match: ["/workouts"] },
+  { href: "/tools", label: "Tools", match: ["/tools"] },
   { href: "/how-we-work", label: "Methodology", match: ["/how-we-work"] },
   { href: "/about", label: "About", match: ["/about"] },
 ];
@@ -22,7 +23,7 @@ const isActive = (pathname: string, match: string[]) =>
   match.some((m) => pathname === m || pathname.startsWith(m + "/"));
 
 const linkClass = (active: boolean) =>
-  `rounded-md px-3 py-2 text-[0.95rem] font-medium transition-colors ${
+  `whitespace-nowrap rounded-md px-2.5 py-2 text-[0.95rem] font-medium transition-colors xl:px-2 ${
     active ? "text-ink bg-sunk" : "text-ink-soft hover:text-ink hover:bg-sunk/70"
   }`;
 
@@ -81,7 +82,7 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Main" className="hidden items-center lg:flex">
           <Link
             href={links[0].href}
             aria-current={isActive(pathname, links[0].match) ? "page" : undefined}
@@ -156,7 +157,7 @@ function HeaderInner({ pathname, topics }: { pathname: string; topics: HeaderTop
           >
             <Bookmark aria-hidden className="h-5 w-5" />
           </Link>
-          <Link href="/workouts/plan-finder" className="btn btn-primary ml-2 hidden sm:inline-flex lg:hidden xl:inline-flex">
+          <Link href="/workouts/plan-finder" className="btn btn-primary ml-2 hidden whitespace-nowrap sm:inline-flex lg:hidden xl:inline-flex">
             Find my workout
           </Link>
           <button

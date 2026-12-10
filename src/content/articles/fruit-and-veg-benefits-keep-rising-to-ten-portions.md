@@ -35,6 +35,28 @@ corrections:
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
   - date: "2026-12-09"
     note: "The publication date on this page was wrong. It showed 30 November 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
+  - date: "2026-12-10"
+    note: "Added a chart of numbers that were already in the text. No wording and no number in the summary was changed."
+charts:
+  - kind: bars
+    title: "How much lower the risk was for each extra 200 g of fruit and vegetables a day"
+    measure: "Drop in relative risk for each extra 200 g a day of fruit and vegetables combined"
+    unit: "% lower relative risk"
+    population: "Adults in 95 long-term studies; each analysis covered between about 227,000 and 2.1 million people"
+    alt: "For each extra 200 g a day, relative risk was about 16% lower for stroke, 10% lower for death from any cause, 8% lower for coronary heart disease, 8% lower for cardiovascular disease overall and 3% lower for cancer."
+    note: "Relative risks from observational studies: a link, not proof of cause. A longer bar means a larger drop in risk. The drop was steepest at lower intakes, so the drop for each extra 200 g was not the same at every level."
+    source: "results of the paper"
+    rows:
+      - label: "Stroke"
+        value: "16"
+      - label: "Death from any cause"
+        value: "10"
+      - label: "Coronary heart disease"
+        value: "8"
+      - label: "Cardiovascular disease overall"
+        value: "8"
+      - label: "Cancer"
+        value: "3"
 ---
 
 ## What they studied

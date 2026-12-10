@@ -44,9 +44,15 @@ export type PlanInput = {
   weightKg?: number;
   heightCm?: number;
   age?: number;
+  /** One muscle to give extra sets, where the session length allows it. */
+  priority?: Muscle;
+  /** Exercises the reader swapped for the alternative, as "dayNumber-slot" keys (see PlannedExercise.key). */
+  swaps?: string[];
 };
 
 export type PlannedExercise = {
+  /** Where this exercise sits in the week: day number (from 0) and movement, such as "0-squat". */
+  key: string;
   slot: Slot;
   name: string;
   cue: string;
@@ -54,6 +60,12 @@ export type PlannedExercise = {
   reps: string;
   rest: string;
   compound: boolean;
+  /** Another exercise for the same movement and equipment, when the session does not already hold it. */
+  alternative?: { name: string; cue: string };
+  /** True when the reader swapped the standard exercise for this one. */
+  swapped?: boolean;
+  /** True when this exercise got one more set because it trains the priority muscle. */
+  extraSet?: boolean;
 };
 
 export type PlannedDay = {
@@ -79,6 +91,19 @@ export type EvidenceNote = {
   external?: boolean;
 };
 
+export type PriorityNote = {
+  muscle: Muscle;
+  label: string;
+  /** Sets a week for this muscle in the plan, counted like the weekly chart */
+  sets: number;
+  /** How many more that is than the same plan without a priority */
+  extraSets: number;
+  /** Exercises of the standard plan that were left out to make room (each name once) */
+  dropped: string[];
+  /** Exercises for this muscle that the standard plan had no time for (each name once) */
+  added: string[];
+};
+
 export type Plan = {
   input: PlanInput;
   title: string;
@@ -86,6 +111,8 @@ export type Plan = {
   summary: string;
   days: PlannedDay[];
   volume: MuscleVolume[];
+  /** Present only when the reader picked a muscle to prioritise */
+  priority?: PriorityNote;
   effort: string;
   progression: string[];
   nutrition: string[];

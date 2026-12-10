@@ -67,7 +67,21 @@ export const glossary: GlossaryTerm[] = [
     slug: "effect-size",
     term: "Effect size",
     plain:
-      "How big the difference actually was. A result can be statistically significant but so small that it doesn't matter in real life.",
+      "How big the difference actually was. A result can be statistically significant but so small that it doesn't matter in real life. When studies use different tests, results are often put on one shared scale where 0 means no difference. As a common rule of thumb, about 0.2 on that scale is small, 0.5 is medium and 0.8 is large.",
+    example: "A score of -0.22 is a small drop. A score of 0.8 would be a large rise.",
+  },
+  {
+    slug: "confidence-interval",
+    term: "Likely range (confidence interval)",
+    plain:
+      "A study never gives one exact answer, so researchers also give a range where the real answer most likely lies. A narrow range means a precise result. If the range reaches \"no difference\" (0 for a score, 1 for a ratio), the study cannot rule out that there is no effect at all.",
+    example: "A drop of 0.22 with a range from 0.41 to 0.03: probably a real drop, but it could be close to nothing.",
+  },
+  {
+    slug: "certainty-of-evidence",
+    term: "Certainty of the evidence",
+    plain:
+      "How much the researchers themselves trust a result. A widely used system called GRADE has four levels: high, moderate, low and very low. Low or very low means that new studies could well change the answer.",
   },
   {
     slug: "relative-vs-absolute-risk",

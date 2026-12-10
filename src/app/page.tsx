@@ -231,7 +231,7 @@ export default function HomePage() {
               </span>
               <h3 className="mb-3 text-[1.6rem]">Workout plan finder</h3>
               <p className="mb-6 max-w-lg">
-                Answer six questions about your goal, schedule and equipment and get a week of training with
+                Answer a few questions about your goal, schedule and equipment and get a week of training with
                 exercises, sets, reps and rest. The plan lists the studies behind its main rules.
               </p>
               <Link href="/workouts/plan-finder" className="btn btn-lime">

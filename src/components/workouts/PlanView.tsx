@@ -1,10 +1,20 @@
 import Link from "next/link";
+import { ArrowLeftRight } from "lucide-react";
 import Glyph, { type GlyphName } from "@/components/ui/Glyph";
 import type { Plan, PlannedDay } from "@/lib/workouts/types";
 import { equipmentLabel, goalLabel, levelLabel } from "@/lib/workouts/plan";
+import { priorityText } from "@/lib/workouts/export";
 import { demoSearchUrl, guides } from "@/lib/workouts/guides";
 
-function DayCard({ day, index }: { day: PlannedDay; index: number }) {
+function DayCard({
+  day,
+  index,
+  onSwap,
+}: {
+  day: PlannedDay;
+  index: number;
+  onSwap?: (key: string, from: string, to: string) => void;
+}) {
   return (
     <section className="print-break-avoid card p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
@@ -19,13 +29,31 @@ function DayCard({ day, index }: { day: PlannedDay; index: number }) {
       <p className="text-ink-soft mb-4">{day.focus}</p>
       <ol className="divide-y divide-line border-t border-line">
         {day.exercises.map((ex, i) => (
-          <li key={ex.name} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <li key={ex.key} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[minmax(0,1fr)_auto]">
             <div>
               <p className="font-semibold text-ink">
                 <span className="text-ink-faint font-normal mr-2">{i + 1}.</span>
                 {ex.name}
               </p>
               <p className="text-base text-ink-soft sm:ml-6">{ex.cue}</p>
+              {ex.alternative && (
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-ink-soft sm:ml-6">
+                  <span>
+                    <span className="font-semibold text-ink">Alternative:</span> {ex.alternative.name}
+                  </span>
+                  {onSwap && (
+                    <button
+                      type="button"
+                      onClick={() => onSwap(ex.key, ex.name, ex.alternative!.name)}
+                      aria-label={`Swap ${ex.name} for ${ex.alternative.name}`}
+                      className="no-print -my-1 inline-flex min-h-9 items-center gap-1.5 rounded-md border border-line px-2.5 text-[0.92rem] font-semibold text-link hover:border-ink-faint"
+                    >
+                      <ArrowLeftRight aria-hidden className="h-3.5 w-3.5" />
+                      Swap
+                    </button>
+                  )}
+                </p>
+              )}
               {guides[ex.name] && (
                 <details className="no-print group text-base sm:ml-6 mt-1">
                   <summary className="cursor-pointer font-semibold text-link underline underline-offset-4 decoration-primary/40 marker:text-primary">
@@ -59,6 +87,7 @@ function DayCard({ day, index }: { day: PlannedDay; index: number }) {
                 {ex.sets} × {ex.reps}
               </span>
               <span className="text-ink-faint"> · rest {ex.rest}</span>
+              {ex.extraSet && <span className="block text-[0.92rem] text-ink-faint">one set added (priority)</span>}
             </p>
           </li>
         ))}
@@ -128,7 +157,16 @@ function TipList({ title, icon, items }: { title: string; icon: GlyphName; items
   );
 }
 
-export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; headingLevel?: "h1" | "h2" }) {
+export default function PlanView({
+  plan,
+  headingLevel = "h2",
+  onSwap,
+}: {
+  plan: Plan;
+  headingLevel?: "h1" | "h2";
+  /** Given by the plan finder, where a reader can swap an exercise for its alternative. */
+  onSwap?: (key: string, from: string, to: string) => void;
+}) {
   const H = headingLevel;
   const { input } = plan;
   return (
@@ -161,11 +199,29 @@ export default function PlanView({ plan, headingLevel = "h2" }: { plan: Plan; he
           <Link href="/workouts/exercises" className="underline underline-offset-4">
             full exercise guide
           </Link>
-          .
+          . Most exercises name an alternative that trains the same muscles with the same equipment
+          {onSwap
+            ? ". Press Swap to use it instead."
+            : ", for when the first one is taken, hurts or just does not suit you."}
         </p>
+        {plan.priority && (
+          <p className="mb-5 max-w-3xl rounded-xl bg-tint p-4 text-ink">
+            {priorityText(plan)}
+            {plan.priority.extraSets > 0 && (
+              <>
+                {" "}
+                In{" "}
+                <Link href="/articles/how-many-sets-per-week-to-build-muscle" className="underline underline-offset-4">
+                  the research
+                </Link>{" "}
+                more weekly sets went with more growth, without a proven best number.
+              </>
+            )}
+          </p>
+        )}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {plan.days.map((d, i) => (
-            <DayCard key={d.weekday} day={d} index={i} />
+            <DayCard key={d.weekday} day={d} index={i} onSwap={onSwap} />
           ))}
         </div>
       </section>

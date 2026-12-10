@@ -11,12 +11,17 @@ import { reportUrl, site } from "@/lib/site";
 import ArticleActions from "@/components/ArticleActions";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import StudyChart from "@/components/charts/StudyChart";
 import EvidenceBadge from "@/components/EvidenceBadge";
 import JsonLd from "@/components/JsonLd";
 import ReadingProgress from "@/components/ReadingProgress";
 import ReviewStatus, { StageChip } from "@/components/ReviewStatus";
 import { TableOfContentsDesktop, TableOfContentsMobile } from "@/components/TableOfContents";
 import TopicIcon from "@/components/ui/TopicIcon";
+
+/* An address that was not built ahead of time waits for its real answer, so an unknown one
+   gets a proper "not found" (404) on the very first request and not an empty page shell. */
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.slug }));
@@ -98,6 +103,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
   const toc = [
     { id: "short-version", text: "The short version" },
     { id: "evidence-rating", text: "Evidence rating" },
+    ...(article.charts.length > 0 ? [{ id: "key-numbers", text: "The key numbers" }] : []),
     ...article.headings,
     { id: "original-study", text: "The original study" },
     { id: "review-heading", text: "How it was checked" },
@@ -243,6 +249,27 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
               </p>
             </section>
 
+            {article.charts.length > 0 && (
+              <section id="key-numbers" aria-labelledby="key-numbers-h" className="scroll-mt-24">
+                <h2 id="key-numbers-h" className="mb-2 text-[1.35rem]">
+                  The key numbers
+                </h2>
+                <p className="mb-5 text-ink-soft">
+                  {article.charts.length === 1 ? "This chart shows" : "These charts show"} numbers the study itself
+                  reported. The text below explains what they do and do not mean.
+                </p>
+                <div className="space-y-6">
+                  {article.charts.map((chart) => (
+                    <StudyChart
+                      key={chart.title}
+                      chart={chart}
+                      sourceHref={source.doi ? `https://doi.org/${source.doi}` : source.url}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+
             <div className="prose-cozy" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
 
             <section id="original-study" aria-labelledby="original-study-h" className="card scroll-mt-24 p-6 md:p-7">
@@ -385,7 +412,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
                   {terms.map((t) => (
                     <div key={t.slug}>
                       <dt className="font-semibold text-ink">
-                        <Link href={`/glossary#${t.slug}`} className="hover:text-link underline-offset-4 hover:underline">
+                        <Link href={`/glossary#${t.slug}`} className="inline-flex min-h-6 items-center hover:text-link underline-offset-4 hover:underline">
                           {t.term}
                         </Link>
                       </dt>

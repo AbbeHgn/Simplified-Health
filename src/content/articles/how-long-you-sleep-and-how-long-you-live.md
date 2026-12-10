@@ -35,6 +35,31 @@ corrections:
     note: "This summary was rewritten after our accuracy check flagged parts of the earlier version: details that could not be confirmed from the study, or advice that went further than the study did."
   - date: "2026-12-09"
     note: "The publication date on this page was wrong. It showed 1 December 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
+  - date: "2026-12-10"
+    note: "Added a chart of numbers that were already in the text. No wording and no number in the summary was changed."
+charts:
+  - kind: interval
+    title: "Risk of dying during follow-up, by how long people slept"
+    measure: "Risk of death from any cause, compared with people who slept an in-between amount"
+    unit: "relative risk"
+    population: "1,382,999 men and women in 16 studies"
+    period: "Followed for 4 to 25 years"
+    rangeLabel: "likely range reported by the study"
+    reference:
+      value: "1"
+      label: "the same risk as the middle group"
+    alt: "Short sleepers had a relative risk of 1.12 and long sleepers a relative risk of 1.30, where 1 means the same risk as the middle group. Both likely ranges lie above 1."
+    note: "These are relative risks from observational studies. They show a link, not that sleep length caused the difference, and they do not say how many extra deaths this means."
+    source: "results in the abstract"
+    rows:
+      - label: "Short sleepers"
+        value: "1.12"
+        low: "1.06"
+        high: "1.18"
+      - label: "Long sleepers"
+        value: "1.30"
+        low: "1.22"
+        high: "1.38"
 ---
 
 ## What they studied

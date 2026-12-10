@@ -6,8 +6,15 @@ import { notFound } from "next/navigation";
 import { buildPlan, getPreset, presets } from "@/lib/workouts/plan";
 import PlanView from "@/components/workouts/PlanView";
 import PrintButton from "@/components/workouts/PrintButton";
+import ExportButtons from "@/components/workouts/ExportButtons";
+import { planFileName, planToText } from "@/lib/workouts/export";
+import { site } from "@/lib/site";
 import PresetCard from "@/components/workouts/PresetCard";
 import { pageMetadata } from "@/lib/metadata";
+
+/* An address that was not built ahead of time waits for its real answer, so an unknown one
+   gets a proper "not found" (404) on the very first request and not an empty page shell. */
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return presets.map((p) => ({ slug: p.slug }));
@@ -61,6 +68,7 @@ export default async function PresetPlanPage({ params }: PageProps<"/workouts/[s
             Adjust it to me
           </Link>
           <PrintButton />
+          <ExportButtons text={planToText(plan, site.url)} fileName={planFileName(plan)} />
         </div>
 
         <PlanView plan={plan} />

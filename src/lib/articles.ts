@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { Marked } from "marked";
 import { topics, type Topic, type TopicSlug } from "@/content/topics";
 import { normaliseEvidence, type Evidence } from "./article-format";
+import { numbersMissingFrom, parseChart, type StudyChart } from "./charts";
 import { lastUpdated, lastVerified, reviewStage, type ReviewFacts, type WorkflowStage } from "./editorial";
 
 export { evidenceLabel, formatDate } from "./article-format";
@@ -69,6 +70,8 @@ export type Article = ReviewFacts & {
   /** Section headings, for the table of contents */
   headings: { id: string; text: string }[];
   bodyHtml: string;
+  /** Charts of the study's own numbers. Only charts that pass every check are kept. */
+  charts: StudyChart[];
 };
 
 const ARTICLES_DIR = path.join(process.cwd(), "src", "content", "articles");
@@ -188,6 +191,11 @@ function parseArticle(filename: string): Article | null {
     readingMinutes: Math.max(1, Math.round(words / 220)),
     headings,
     bodyHtml: html,
+    charts: (Array.isArray(data.charts) ? data.charts : [])
+      .map(parseChart)
+      .flatMap((result) => ("chart" in result ? [result.chart] : []))
+      // A chart may only show numbers that the checked text of the summary also states.
+      .filter((chart) => numbersMissingFrom(chart, content).length === 0),
   };
 }
 

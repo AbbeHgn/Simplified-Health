@@ -40,3 +40,12 @@ export function reportUrl(pageTitle: string, pagePath: string): string {
   const body = `**Page:** ${pageUrl}\n\n**What looks wrong:**\n\n**Source, if you have one:**\n`;
   return `${site.repoUrl}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=correction`;
 }
+
+/** Where a reader can send general feedback or an idea. */
+export function feedbackUrl(): string {
+  if (site.contactEmail) {
+    return `mailto:${site.contactEmail}?subject=${encodeURIComponent(`Feedback on ${site.name}`)}`;
+  }
+  const body = "**What would make the site better?**\n\n";
+  return `${site.repoUrl}/issues/new?title=${encodeURIComponent("Feedback: ")}&body=${encodeURIComponent(body)}&labels=feedback`;
+}

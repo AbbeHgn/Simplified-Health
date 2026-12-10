@@ -173,6 +173,11 @@ export default function MethodologyPage() {
               <li>Write in our own words. Nothing is copied from the paper.</li>
               <li>The headline is a question. A line below says what this one study found.</li>
               <li>Give absolute effects and the plausible range where the paper reports them.</li>
+              <li>
+                Explain every number so that a reader who knows no statistics can follow it: the finding in words
+                first, then the number, then what it means. This rule was added on 10 December 2026, and summaries
+                written before then may not follow it yet.
+              </li>
               <li>Say plainly when a study found nothing, or when the evidence is weak.</li>
               <li>Give no medical advice.</li>
             </ul>
@@ -181,6 +186,18 @@ export default function MethodologyPage() {
               and what conflicts of interest the authors declared. When the text we read does not state one of
               these, the summary says so. It is never guessed. Each summary also shows what was read: the text of
               the paper, the first part of a very long paper, or the abstract only.
+            </p>
+
+            <h3 id="charts">Charts</h3>
+            <p>
+              Some summaries have a chart under the heading &quot;The key numbers&quot;. A chart only shows numbers
+              the study itself reported, copied digit for digit. We do not estimate, round again, read values off a
+              figure or work out numbers of our own. Every number in a chart must also be stated in the text of
+              the summary, which is the text the accuracy check goes through, and our build refuses a chart where
+              that is not the case. A range is drawn when the study reports one. Each chart says who the numbers
+              describe, comes with the same information as a sentence and as a table, and links to the study.
+              Most summaries have no chart, because most results are not a handful of numbers that can fairly be
+              set side by side.
             </p>
 
             <h2 id="accuracy">5. How accuracy is checked</h2>
