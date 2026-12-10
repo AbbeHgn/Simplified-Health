@@ -35,6 +35,10 @@ export default function HeartRateToolPage() {
             </li>
           </ul>
           <p>
+            <strong>How it feels</strong> for moderate and vigorous effort is the talk test as the US Centers for
+            Disease Control and Prevention describes it.
+          </p>
+          <p>
             Example: age 40 with a resting rate of 60. Highest rate: 208 − 28 = 180. Reserve: 180 − 60 = 120. Moderate
             is 60 + 0.40 × 120 to 60 + 0.59 × 120, which is 108 to 131 beats a minute.
           </p>

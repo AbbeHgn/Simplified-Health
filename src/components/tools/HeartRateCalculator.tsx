@@ -73,8 +73,8 @@ export default function HeartRateCalculator() {
               </table>
             </div>
             <p className="mt-4 text-ink-soft">
-              If the numbers and the &quot;how it feels&quot; column disagree, trust how it feels. The talk test works
-              for everyone, and the numbers are only an average for your age.
+              If the numbers and the &quot;how it feels&quot; column disagree, go by how it feels. The numbers are
+              only an average for your age, and the talk test needs no numbers at all.
             </p>
           </>
         )}

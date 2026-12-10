@@ -4,7 +4,7 @@ import ToolPage from "@/components/tools/ToolPage";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Energy needs estimator: calories at rest and per day",
+  title: "Energy needs estimator: calories per day",
   description:
     "Estimate the calories your body uses at rest (BMR) and over a whole day (TDEE) with the Mifflin-St Jeor equation and published activity ranges.",
   path: "/tools/energy",
@@ -44,8 +44,8 @@ export default function EnergyToolPage() {
       limits={
         <>
           <ul>
-            <li>The equation was built from healthy adults. It is less reliable for people unlike them, for example someone with a lot more muscle than average.</li>
-            <li>How active you are is the largest source of error, and people tend to overestimate it.</li>
+            <li>The equation was built from healthy adults. It was not tested on people unlike them, so expect it to be less reliable there.</li>
+            <li>The activity range moves the result more than anything else you enter, and it is easy to misjudge. If you are between two, look at both.</li>
             <li>The result says what keeps weight steady. It is not a diet.</li>
           </ul>
           <p>

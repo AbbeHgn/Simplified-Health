@@ -75,6 +75,12 @@ export const toolReferences: ToolReference[] = [
       "Garber CE, Blissmer B, Deschenes MR, and others. American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise. Medicine and Science in Sports and Exercise. 2011;43(7):1334-1359.",
     url: "https://pubmed.ncbi.nlm.nih.gov/21694556/",
   },
+  {
+    id: "cdc-talk-test",
+    citation:
+      "Centers for Disease Control and Prevention. How to measure physical activity intensity. Reviewed 4 December 2025.",
+    url: "https://www.cdc.gov/physical-activity-basics/measuring/",
+  },
 ];
 
 export const referencesFor = (ids: readonly string[]): ToolReference[] =>
@@ -104,7 +110,7 @@ export const tools = [
     slug: "heart-rate-zones",
     name: "Heart rate zone estimator",
     short: "Heart rate ranges for light, moderate and vigorous exercise at your age.",
-    references: ["tanaka", "karvonen", "acsm"],
+    references: ["tanaka", "karvonen", "acsm", "cdc-talk-test"],
   },
 ] as const;
 

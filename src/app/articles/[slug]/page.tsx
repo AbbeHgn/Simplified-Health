@@ -412,7 +412,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
                   {terms.map((t) => (
                     <div key={t.slug}>
                       <dt className="font-semibold text-ink">
-                        <Link href={`/glossary#${t.slug}`} className="hover:text-link underline-offset-4 hover:underline">
+                        <Link href={`/glossary#${t.slug}`} className="inline-flex min-h-6 items-center hover:text-link underline-offset-4 hover:underline">
                           {t.term}
                         </Link>
                       </dt>

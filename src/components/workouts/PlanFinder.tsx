@@ -77,23 +77,34 @@ function subscribe(callback: () => void) {
   };
 }
 
+/* Some browsers block storage (private windows, strict settings). The answers are then
+   kept in memory for this visit, so the plan still shows. It is gone when the page closes. */
+let memory: string | null = null;
+let storageBlocked = false;
+
 function readStored(): string | null {
+  if (storageBlocked) return memory;
   try {
     return window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return null;
+    return memory;
   }
 }
 
 function writeStored(value: Answers | null) {
+  const text = value ? JSON.stringify(value) : null;
   try {
-    if (value) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+    if (text) window.localStorage.setItem(STORAGE_KEY, text);
     else window.localStorage.removeItem(STORAGE_KEY);
+    storageBlocked = false;
   } catch {
-    // Private browsing can block storage. The plan still shows, it just isn't remembered.
+    storageBlocked = true;
   }
+  memory = text;
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
+
+const isStorageBlocked = () => storageBlocked;
 
 function parseStored(raw: string | null): Answers | null {
   if (!raw) return null;
@@ -290,6 +301,7 @@ function TextField({
 export default function PlanFinder() {
   const storedRaw = useSyncExternalStore(subscribe, readStored, () => null);
   const saved = useMemo(() => parseStored(storedRaw), [storedRaw]);
+  const notRemembered = useSyncExternalStore(subscribe, isStorageBlocked, () => false);
 
   const [draft, setDraft] = useState<Answers>(defaults);
   const [editing, setEditing] = useState(false);
@@ -369,8 +381,10 @@ export default function PlanFinder() {
       <div ref={resultRef} tabIndex={-1} className="scroll-mt-6 outline-none">
         <div className="no-print mb-8 flex flex-wrap items-center gap-3 rounded-xl bg-tint p-4 md:px-6">
           <p className="mr-auto text-ink">
-            <span className="font-semibold">Here is your plan.</span> It&apos;s saved in this browser,
-            so you&apos;ll find it here next time.
+            <span className="font-semibold">Here is your plan.</span>{" "}
+            {notRemembered
+              ? "Your browser does not allow this site to save it, so it will be gone when you leave this page. Print it or save it as text to keep it."
+              : "It\u2019s saved in this browser, so you\u2019ll find it here next time."}
           </p>
           <button
             type="button"

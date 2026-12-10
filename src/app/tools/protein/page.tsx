@@ -49,10 +49,10 @@ export default function ProteinToolPage() {
             advice, not this page.
           </li>
           <li>
-            The sums use total body weight. For someone carrying a lot of body fat, that gives a higher number than the
-            studies behind it would support.
+            The sums use total body weight, as the sources do. The sources did not work their figures out for people
+            carrying a lot of body fat, so the result may be too high for them.
           </li>
-          <li>More protein than the top of a range is not known to add anything. Extra is not better.</li>
+          <li>For building muscle, the pooled trials found no further gain in muscle above about 1.6 g per kg a day. More is not automatically better.</li>
         </ul>
       }
     >

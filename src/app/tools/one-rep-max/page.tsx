@@ -43,9 +43,9 @@ export default function OneRepMaxToolPage() {
             real maximum is higher than shown.
           </li>
           <li>
-            The more repetitions in the set, the rougher the estimate, which is why the calculator stops at 10.
+            The calculator stops at 10 repetitions. We have not checked how well these equations hold for longer sets, so it does not offer them.
           </li>
-          <li>The equations fit some exercises and some people better than others, so expect the estimate to be somewhat off.</li>
+          <li>An equation cannot know the exercise or the person, so treat the result as a rough guide, not a measurement.</li>
           <li>
             Do not use the result as a weight to attempt for a single repetition. Heavy single lifts need a warm-up,
             good technique and a spotter or safety bars. See the <Link href="/workouts/exercises">exercise guide</Link>{" "}

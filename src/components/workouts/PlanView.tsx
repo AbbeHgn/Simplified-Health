@@ -201,7 +201,7 @@ export default function PlanView({
           </Link>
           . Most exercises name an alternative that trains the same muscles with the same equipment
           {onSwap
-            ? ". Press Swap to use it instead: the choice is remembered in this browser."
+            ? ". Press Swap to use it instead."
             : ", for when the first one is taken, hurts or just does not suit you."}
         </p>
         {plan.priority && (

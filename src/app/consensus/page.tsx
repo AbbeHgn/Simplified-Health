@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata(): Metadata {
   return pageMetadata({
-    title: "Research consensus: what the evidence says as a whole",
+    title: "Research consensus: the evidence as a whole",
     description:
       "Pages that sum up the overall state of the research on one question: where the evidence is strong, where it is uncertain and where studies disagree.",
     path: "/consensus",

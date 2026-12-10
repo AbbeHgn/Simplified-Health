@@ -168,8 +168,9 @@ export type OneRepMax = {
 /**
  * The heaviest weight someone could probably lift once, estimated from a set
  * taken close to the limit. With one repetition the answer is the weight
- * itself. Both equations drift as repetitions go up, which is why the
- * calculator stops at 10.
+ * itself. The two equations give the same answer at 10 repetitions and are
+ * furthest apart at 4 to 5. The calculator stops at 10 because we have not
+ * checked how well either holds for longer sets.
  */
 export function oneRepMax(input: { weight: number; reps: number }): OneRepMax {
   const { weight, reps } = input;
@@ -193,9 +194,12 @@ export const predictedMaxHeartRate = (age: number) => 208 - 0.7 * age;
  * Intensity bands from the American College of Sports Medicine position stand
  * (2011). `reserve` is a share of heart rate reserve (highest minus resting),
  * used when the resting rate is known. `max` is a share of the highest rate.
+ * The `feel` lines for moderate and vigorous are the talk test as the US
+ * Centers for Disease Control and Prevention describes it. That page says
+ * nothing about light activity, so the light line claims nothing.
  */
 export const intensityBands = [
-  { id: "light", name: "Light", feel: "Easy. You can sing.", reserve: [0.3, 0.39], max: [0.57, 0.63] },
+  { id: "light", name: "Light", feel: "Easier than moderate.", reserve: [0.3, 0.39], max: [0.57, 0.63] },
   { id: "moderate", name: "Moderate", feel: "You can talk, but not sing.", reserve: [0.4, 0.59], max: [0.64, 0.76] },
   { id: "vigorous", name: "Vigorous", feel: "You can only say a few words at a time.", reserve: [0.6, 0.89], max: [0.77, 0.95] },
 ] as const;
