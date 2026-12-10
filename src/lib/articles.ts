@@ -27,6 +27,8 @@ export type StudySource = {
 export type StudyFacts = {
   /** What the writer could read: the paper's text, the first part of a very long one, or only the abstract */
   basis?: "full-text" | "full-text-cut" | "abstract";
+  /** True when the paper's tables were part of the text that was read */
+  tables?: boolean;
   participants?: string;
   population?: string;
   duration?: string;
@@ -173,6 +175,7 @@ function parseArticle(filename: string): Article | null {
         study.basis === "full-text" || study.basis === "full-text-cut" || study.basis === "abstract"
           ? study.basis
           : undefined,
+      tables: study.tables === true,
       participants: str(study.participants),
       population: str(study.population),
       duration: str(study.duration),

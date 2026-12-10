@@ -90,7 +90,7 @@ Each article has seven markdown sections, in this order:
 3. what_they_found - the actual result. Use a bullet list for several numbers. When the paper reports them, give absolute effects (for example "from 12 in 100 to 9 in 100"), not only relative ones, and give the confidence interval in plain words (the range the true effect probably lies in).
 4. what_it_means - practical and careful. What someone might reasonably do, and what they should not over-read into it. Never give medical advice or tell people to change medication.
 5. who_it_applies_to - one short paragraph on who was studied and who the result may not apply to.
-6. limitations - a bullet list of the limits: design, size, length, measurement, funding concerns, what it cannot tell us. If you only had the abstract, say that here. The full text you are given never includes the paper's tables or figures, so never guess what they contain. If the text ends with "[Full text truncated]", the end of the paper was not given to you: say so here.
+6. limitations - a bullet list of the limits: design, size, length, measurement, funding concerns, what it cannot tell us. If you only had the abstract, say that here. In the full text you are given, a table appears as plain rows between a line like "[Table 1. ...]" and "[End of Table 1]", with cells divided by " | ". Read the numbers from these rows with care and never guess a cell you cannot read. Figures are not included, only their captions, so never describe what a figure shows beyond its caption. If the text contains "[Full text truncated]", the end of the paper was not given to you: say so here.
 7. wider_evidence - how this fits with earlier research, using only what this paper says about earlier research. If the text you were given does not discuss earlier research, say in one sentence that it does not, and add nothing from your own knowledge.
 Return the body of each section without a heading; the site adds the headings.
 
@@ -263,6 +263,8 @@ export function renderMarkdown(
     `  openAccess: ${c.isOpenAccess}`,
     "study:",
     `  basis: ${basis}`,
+    // Since 2026-12-10 the full text includes the paper's tables as plain rows.
+    ...(hadFullText ? ["  tables: true"] : []),
     `  participants: ${yamlString(studyFact(a.participants, hadFullText))}`,
     `  population: ${yamlString(studyFact(a.population, hadFullText))}`,
     `  duration: ${yamlString(studyFact(a.duration, hadFullText))}`,

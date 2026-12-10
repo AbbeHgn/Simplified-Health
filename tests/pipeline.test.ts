@@ -68,6 +68,7 @@ test("a written summary survives the round trip to a file and back", () => {
   assert.equal(data.source.authors, "Person A, Person B");
   assert.equal(data.source.openAccess, true);
   assert.equal(data.study.basis, "full-text");
+  assert.equal(data.study.tables, true, "the full text now includes the tables, and the file says so");
   assert.equal(data.study.participants, "40 adults");
   assert.equal(data.study.conflicts, "None declared");
   assert.equal(data.generated, true);
@@ -85,6 +86,7 @@ test("a missing study fact is recorded as missing, and says where we looked", ()
   const md = renderMarkdown(candidate, output, "2026-12-09", { basis: "abstract" });
   const { data } = matter(md);
   assert.equal(data.study.basis, "abstract");
+  assert.equal(data.study.tables, undefined, "an abstract has no tables");
   assert.equal(data.study.funding, "Not stated in the abstract, which is all we could read");
   assert.equal(data.accuracyCheck, undefined);
 });
@@ -103,7 +105,7 @@ test("what was read is recorded honestly: abstract, whole text, or a text that w
   const short = fullTextFromXml(`<article><body><sec><title>Methods</title><p>${"Forty people took part. ".repeat(60)}</p></sec></body></article>`);
   assert.ok(short);
   assert.equal(basisOf(short), "full-text");
-  const long = fullTextFromXml(`<article><body><p>${"Forty people took part. ".repeat(3000)}</p></body></article>`);
+  const long = fullTextFromXml(`<article><body><p>${"Forty people took part. ".repeat(3000)}</p></body></article>`, 40_000);
   assert.ok(long);
   assert.equal(basisOf(long), "full-text-cut");
 });
@@ -172,7 +174,7 @@ test("funding and competing interests are found where PLOS-style papers keep the
 <fn id="coi001"><p><bold>Competing Interests: </bold>The authors have declared that no competing interests exist.</p></fn></author-notes></article-meta></front>
 <body><sec id="sec001"><title>Introduction</title><p>${filler}</p></sec>
 <sec id="funding-statement1" disp-level="1"><title>Funding Statement</title><p>The author(s) received no specific funding for this work.</p></sec></body></article>`;
-  const text = fullTextFromXml(xml);
+  const text = fullTextFromXml(xml, 40_000);
   assert.ok(text);
   assert.ok(text.includes("[Full text truncated]"), "the sample is long enough to be cut");
   assert.ok(text.includes("no competing interests exist"), "the interests note beside the author list is kept");
@@ -233,4 +235,48 @@ test("an empty account stops the run, and the cost of a call is worked out from 
   // 10,000 tokens read and 2,000 written on Opus 5.5: 10,000 x $4 + 2,000 x $20, per million.
   assert.equal(costOf("claude-opus-5-5", { input_tokens: 10_000, output_tokens: 2_000 })?.toFixed(3), "0.080");
   assert.equal(costOf("a-model-with-no-price", { input_tokens: 1, output_tokens: 1 }), null);
+});
+
+test("tables are read as rows, figures as captions, and a picture table says it could not be read", () => {
+  const xml = `<article><body><sec><title>Results</title><p>${"Strength rose in both groups. ".repeat(40)}</p>
+<table-wrap id="t1"><label>Table 1</label><caption><title>Change in strength after 12 weeks</title></caption>
+<table><thead><tr><th>Group</th><th>n</th><th>Change, kg (95% CI)</th></tr></thead>
+<tbody><tr><td>Training</td><td>30</td><td>8.2 (5.1&#x2013;11.3)</td></tr><tr><td>Control</td><td>30</td><td>0.4 (&#x2212;1.9 to 2.7)</td></tr></tbody></table>
+<table-wrap-foot><p>CI, confidence interval.</p></table-wrap-foot></table-wrap>
+<table-wrap id="t2"><label>Table 2</label><caption><p>Diet records</p></caption><graphic href="t2.png"/></table-wrap>
+<fig id="f1"><label>Figure 1</label><caption><p>Strength over time in the two groups.</p></caption><graphic href="f1.png"/></fig>
+</sec></body></article>`;
+  const text = fullTextFromXml(xml);
+  assert.ok(text);
+  assert.ok(text.includes("[Table 1. Change in strength after 12 weeks]"), text);
+  assert.ok(text.includes("Group | n | Change, kg (95% CI)"));
+  assert.ok(text.includes("Training | 30 | 8.2 (5.1\u201311.3)"), "numbers and character codes in cells survive");
+  assert.ok(text.includes("Notes: CI, confidence interval."));
+  assert.ok(text.includes("[End of Table 1]"));
+  assert.ok(text.includes("[Table 2. Diet records. This table is a picture and could not be read.]"));
+  assert.ok(text.includes("[Figure 1, not shown. Its caption: Strength over time in the two groups.]"));
+  assert.ok(!/<t[dhr]/.test(text));
+});
+
+test("a table published as both a picture and rows is read from its rows, and counts in the paper's header are left alone", () => {
+  // The shape PLOS uses: the picture and the real table side by side, with processing notes in between.
+  const xml = `<article><front><counts><fig-count count="1"/><table-count count="1"/></counts></front>
+<body><sec><title>Methods</title><p>${"Adults were recruited from two clinics. ".repeat(30)}</p>
+<table-wrap position="float" id="t001"><object-id pub-id-type="doi">10.1371/example.t001</object-id><label>Table 1</label><caption><title>Who took part.</title></caption>
+<alternatives><graphic id="t001g" xlink:href="t001.webp"><?image-name t001.webp?><?image-size 223540?></graphic>
+<table frame="hsides"><colgroup span="1"><col align="left" span="1"/></colgroup><thead><tr><th align="left" rowspan="1" colspan="1">Group</th><th align="left">Age, years</th></tr></thead>
+<tbody><tr><td align="left">Training</td><td align="left">41 &lt; 65</td></tr></tbody></table></alternatives></table-wrap>
+<p>The sentence after the table is still there.</p>
+<fig id="f1"><label>Fig 1</label><caption><title>Flow of participants.</title></caption><graphic xlink:href="f1.webp"/></fig>
+</sec></body></article>`;
+  const text = fullTextFromXml(xml);
+  assert.ok(text);
+  assert.ok(text.includes("[Table 1. Who took part.]"), text);
+  assert.ok(text.includes("Group | Age, years"));
+  assert.ok(text.includes("Training | 41 < 65"));
+  assert.ok(!text.includes("could not be read"));
+  assert.ok(!text.includes("10.1371/example.t001"), "the table's own id is not part of its text");
+  assert.ok(text.includes("The sentence after the table is still there."));
+  assert.ok(text.includes("[Fig 1, not shown. Its caption: Flow of participants.]"));
+  assert.ok(text.includes("Adults were recruited from two clinics."));
 });
