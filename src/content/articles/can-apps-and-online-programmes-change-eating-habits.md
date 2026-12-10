@@ -28,6 +28,8 @@ terms:
   - meta-analysis
   - randomised-controlled-trial
   - effect-size
+  - confidence-interval
+  - certainty-of-evidence
 takeaways:
   - "Apps and online weight programmes may help a little with eating in response to emotions or feeling out of control around food, on average."
   - "The effect was small and differed between studies, so results may not be the same in every setting or with every tool."
@@ -37,6 +39,9 @@ generated: true
 accuracyCheck:
   date: "2026-12-09"
   claims: 26
+corrections:
+  - date: "2026-12-10"
+    note: "The results were rewritten in plainer words after feedback that the numbers were hard to follow, and a guide on how to read the numbers was added. No figure changed."
 ---
 
 ## The research question
@@ -51,14 +56,28 @@ They compared digital health interventions with very little support, no active p
 
 ## What they found
 
-Fifteen trials were included, but each eating habit was measured in only a few of them. Results are given as a standardised effect size, where about -0.2 counts as a small effect.
+Fifteen trials were included, but each eating habit was measured in only a few of them.
 
-- **Emotional eating** (5 trials, 606 people): a small drop on average, -0.22. The true effect probably lies somewhere between -0.41 and -0.03. Certainty was rated moderate.
-- **Uncontrolled eating** (4 trials, 613 people): also a small drop, -0.28, with a likely range from -0.50 to -0.07. Certainty was rated low.
-- **Cognitive restraint** (4 trials, 526 people): no clear effect. The range was very wide, from -1.31 to 0.90, and the trials disagreed a lot. Certainty was very low.
-- **Binge eating** (2 trials, 80 people): the two trials had differing results, so they were described rather than combined. Certainty was very low.
+**The short version:** people who used apps or online programmes scored a little lower on emotional eating and on uncontrolled eating than people in the comparison groups, who got little or no programme or their usual care. The difference was small. For the other two habits, nobody can say yet.
 
-For emotional and uncontrolled eating, the authors also worked out the range where a new, similar study would probably land. Both of these ranges included zero, meaning some future studies might find no benefit. Both results also changed when single trials were taken out. How long the programme lasted did not seem to change the effect on emotional eating.
+**How to read the numbers**
+
+The trials used different questionnaires, so the researchers put every result on one shared scale.
+
+- **0** means the digital tools made no difference.
+- **A minus number** means the habit went down in the people who used the tools.
+- **The distance from 0** shows how big the difference is. As a common rule of thumb, about 0.2 is small, 0.5 is medium and 0.8 is large.
+- **The range** is there because a study never gives one exact answer. It is where the real answer most likely lies. If the range reaches 0, the tools may have made no difference at all.
+- **Certainty** is how much the researchers themselves trust the result. They used a system with four levels: high, moderate, low and very low.
+
+**The results**
+
+- **Emotional eating**, which means eating when upset (5 trials, 606 people): a small drop. The score was -0.22, with a range from -0.41 to -0.03. So the drop may be a bit bigger than small, or it may be close to nothing. The whole range is below 0, which suggests the drop is real. Certainty: moderate.
+- **Uncontrolled eating**, which means feeling unable to stop (4 trials, 613 people): also a small drop. The score was -0.28, with a range from -0.50 to -0.07. That is somewhere between a medium drop and a very small one. Certainty: low.
+- **Cognitive restraint**, which means deliberately holding back from eating (4 trials, 526 people): no clear effect. The range ran from -1.31 to 0.90. That stretches from a large drop, past 0, to a large rise, so it tells us very little. The trials also disagreed a lot with each other. Certainty: very low.
+- **Binge eating** (2 trials, 80 people): the two trials had differing results, so the researchers described each one and did not add them up into one number. Certainty: very low.
+
+For emotional and uncontrolled eating, the researchers also worked out where a new, similar study would probably land. Both of those ranges reached past 0. In plain words: on average the tools helped a little, but a future study might find no benefit. Both results also changed when a single trial was taken out, which is a sign that they are fragile. How long the programme lasted did not seem to change the effect on emotional eating.
 
 ## What this means in practice
 

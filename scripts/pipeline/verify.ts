@@ -49,6 +49,8 @@ Method:
 ${evidenceOrder.map((e) => `   - ${e}: ${evidenceLabel[e].criteria}`).join("\n")}
    A meta-analysis of weak or very varied studies is not strong. If the authors grade their own certainty as low or very low, the rating cannot be higher than limited, or mixed when results conflict. Older summaries may use the word "early", which means the same as limited.
 
+7. The summary is written for readers who know no statistics, so it explains how to read its numbers. A general explanation of a kind of number is not a claim about this study, and you do not mark it "no" because the source lacks it. This covers: what zero means on a shared scale, the common rule of thumb that about 0.2 is a small, 0.5 a medium and 0.8 a large standardised difference, that 1 means no difference for a ratio, what a confidence interval is, and what the levels of a certainty rating such as GRADE mean. Do check that each explanation is correct and is applied correctly to this study's numbers. Calling 0.22 large, saying a range rules out "no difference" when it includes it, or turning a score into a real-world unit the source does not give, is a serious issue.
+
 Be strict but fair. Plain everyday wording is wanted, so do not flag simplification that keeps the meaning. Fair rounding is fine ("about 30%" for 31.2%). Give "serious_issues" only when a reader could be misled.`;
 
 export function summaryAsText(a: ArticleOutputType): string {

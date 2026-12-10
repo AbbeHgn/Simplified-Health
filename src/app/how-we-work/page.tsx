@@ -173,6 +173,11 @@ export default function MethodologyPage() {
               <li>Write in our own words. Nothing is copied from the paper.</li>
               <li>The headline is a question. A line below says what this one study found.</li>
               <li>Give absolute effects and the plausible range where the paper reports them.</li>
+              <li>
+                Explain every number so that a reader who knows no statistics can follow it: the finding in words
+                first, then the number, then what it means. This rule was added on 10 December 2026, and summaries
+                written before then may not follow it yet.
+              </li>
               <li>Say plainly when a study found nothing, or when the evidence is weak.</li>
               <li>Give no medical advice.</li>
             </ul>
