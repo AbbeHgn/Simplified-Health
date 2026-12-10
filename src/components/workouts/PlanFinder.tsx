@@ -3,18 +3,25 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import PlanView from "./PlanView";
 import PrintButton from "./PrintButton";
+import ExportButtons from "./ExportButtons";
+import { planFileName, planToText } from "@/lib/workouts/export";
+import { site } from "@/lib/site";
 import {
   buildPlan,
+  cleanSwaps,
   equipmentHint,
   equipmentLabel,
   goalHint,
   goalLabel,
+  isMuscle,
   isValidInput,
   levelHint,
   levelLabel,
+  muscleLabel,
   options,
+  toggleSwap,
 } from "@/lib/workouts/plan";
-import type { Days, Equipment, Goal, Level, Minutes, PlanInput } from "@/lib/workouts/types";
+import type { Days, Equipment, Goal, Level, Minutes, Muscle, PlanInput } from "@/lib/workouts/types";
 
 /* ------------------------------------------------------------------ */
 /* Answers are kept in this browser only, so a returning visitor finds  */
@@ -32,6 +39,10 @@ type Answers = {
   level: Level;
   minutes: Minutes;
   equipment: Equipment;
+  /** A muscle to give extra sets, or "none" */
+  priority: Muscle | "none";
+  /** Exercises swapped for their alternative (see PlannedExercise.key) */
+  swaps: string[];
   units: Units;
   weight: string;
   heightCm: string;
@@ -46,6 +57,8 @@ const defaults: Answers = {
   level: "beginner",
   minutes: 45,
   equipment: "gym",
+  priority: "none",
+  swaps: [],
   units: "metric",
   weight: "",
   heightCm: "",
@@ -85,7 +98,13 @@ function parseStored(raw: string | null): Answers | null {
   if (!raw) return null;
   try {
     const parsed = { ...defaults, ...(JSON.parse(raw) as Partial<Answers>) };
-    return isValidInput(parsed) ? parsed : null;
+    if (!isValidInput(parsed)) return null;
+    // Plans saved before these two answers existed, or edited by hand, fall back to the standard plan.
+    return {
+      ...parsed,
+      priority: isMuscle(parsed.priority) ? parsed.priority : "none",
+      swaps: cleanSwaps(parsed.swaps),
+    };
   } catch {
     return null;
   }
@@ -113,6 +132,8 @@ function toInput(a: Answers): { input: PlanInput; errors: Errors } {
     minutes: a.minutes,
     equipment: a.equipment,
   };
+  if (a.priority !== "none") input.priority = a.priority;
+  if (a.swaps.length > 0) input.swaps = a.swaps;
 
   const w = num(a.weight);
   if (w !== undefined) {
@@ -273,6 +294,7 @@ export default function PlanFinder() {
   const [editing, setEditing] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [scrollTick, setScrollTick] = useState(0);
+  const [swapNote, setSwapNote] = useState("");
   const resultRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -295,7 +317,10 @@ export default function PlanFinder() {
     const result = toInput(draft);
     setErrors(result.errors);
     if (Object.keys(result.errors).length > 0) return;
-    writeStored(draft);
+    // Swaps point at a place in the week, so they only carry over while the week keeps its shape.
+    const sameWeek = saved !== null && saved.days === draft.days && saved.equipment === draft.equipment;
+    writeStored({ ...draft, swaps: sameWeek ? draft.swaps : [] });
+    setSwapNote("");
     setEditing(false);
     setScrollTick((t) => t + 1);
   }
@@ -306,15 +331,29 @@ export default function PlanFinder() {
     setScrollTick((t) => t + 1);
   }
 
+  function swap(key: string, from: string, to: string) {
+    if (!saved) return;
+    writeStored({ ...saved, swaps: toggleSwap(saved.swaps, key) });
+    setSwapNote(`${from} swapped for ${to}.`);
+  }
+
+  function resetSwaps() {
+    if (!saved) return;
+    writeStored({ ...saved, swaps: [] });
+    setSwapNote("All swaps undone.");
+  }
+
   function startOver() {
     writeStored(null);
     setDraft(defaults);
     setErrors({});
+    setSwapNote("");
     setEditing(false);
     setScrollTick((t) => t + 1);
   }
 
   if (showPlan && plan) {
+    const swapCount = plan.days.reduce((n, d) => n + d.exercises.filter((e) => e.swapped).length, 0);
     return (
       <div ref={resultRef} tabIndex={-1} className="scroll-mt-6 outline-none">
         <div className="no-print mb-8 flex flex-wrap items-center gap-3 rounded-xl bg-tint p-4 md:px-6">
@@ -330,6 +369,16 @@ export default function PlanFinder() {
             Change my answers
           </button>
           <PrintButton />
+          <ExportButtons text={planToText(plan, site.url)} fileName={planFileName(plan)} />
+          {swapCount > 0 && (
+            <button
+              type="button"
+              onClick={resetSwaps}
+              className="rounded-md px-3 py-2 text-base font-semibold text-ink-soft underline underline-offset-4 hover:text-ink"
+            >
+              Undo {swapCount === 1 ? "my swap" : `my ${swapCount} swaps`}
+            </button>
+          )}
           <button
             type="button"
             onClick={startOver}
@@ -338,7 +387,10 @@ export default function PlanFinder() {
             Start over
           </button>
         </div>
-        <PlanView plan={plan} />
+        <p role="status" className="sr-only">
+          {swapNote}
+        </p>
+        <PlanView plan={plan} onSwap={swap} />
       </div>
     );
   }
@@ -434,6 +486,32 @@ export default function PlanFinder() {
 
       <Question
         step={6}
+        title="Is there a muscle you want to put first? (optional)"
+        hint="It gets one more set on the exercises that mainly train it. Where a session is already full, a smaller exercise for another muscle makes room. The big lifts always stay, so in 30-minute sessions there is often no room."
+      >
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 max-w-2xl">
+          <Choice
+            name="priority"
+            compact
+            checked={draft.priority === "none"}
+            onChange={() => set("priority", "none")}
+            label="No priority"
+          />
+          {options.muscles.map((m) => (
+            <Choice
+              key={m}
+              name="priority"
+              compact
+              checked={draft.priority === m}
+              onChange={() => set("priority", m)}
+              label={muscleLabel[m]}
+            />
+          ))}
+        </div>
+      </Question>
+
+      <Question
+        step={7}
         title="A little about you (optional)"
         hint="Your weight and height set your protein target. Your age adjusts the step goal and safety notes. Skip anything you'd rather not share."
       >

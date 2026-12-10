@@ -89,7 +89,7 @@ export default async function TopicPage({ params }: PageProps<"/topics/[slug]">)
             <div className="mr-auto max-w-2xl">
               <h2 className="mb-2 text-2xl">Put it into practice</h2>
               <p className="text-ink-soft">
-                See the research turned into a training week, or answer six questions and get a plan that fits yours.
+                See the research turned into a training week, or answer a few questions and get a plan that fits yours.
               </p>
             </div>
             <Link href="/workouts/plan-finder" className="btn btn-primary">

@@ -13,6 +13,7 @@ import type {
   PlanInput,
   PlannedDay,
   PlannedExercise,
+  PriorityNote,
   Slot,
 } from "./types";
 
@@ -58,7 +59,7 @@ export const equipmentHint: Record<Equipment, string> = {
   bodyweight: "Just your body, a chair and a backpack.",
 };
 
-const muscleLabel: Record<Muscle, string> = {
+export const muscleLabel: Record<Muscle, string> = {
   chest: "Chest",
   back: "Back",
   shoulders: "Shoulders",
@@ -71,7 +72,7 @@ const muscleLabel: Record<Muscle, string> = {
   core: "Core",
 };
 
-const muscleOrder: Muscle[] = [
+export const muscleOrder: Muscle[] = [
   "chest",
   "back",
   "shoulders",
@@ -323,37 +324,172 @@ function exerciseMinutes(sets: number, restMinutes: number): number {
   return sets * (MINUTES_PER_WORK_SET + restMinutes);
 }
 
-function buildDay(template: DayTemplate, weekday: string, input: PlanInput): PlannedDay {
-  const exercises: PlannedExercise[] = [];
-  let minutes = WARM_UP_MINUTES;
+/** The most sets one exercise gets, priority or not. */
+const MAX_SETS = 5;
 
+export function swapKey(dayIndex: number, slot: Slot): string {
+  return `${dayIndex}-${slot}`;
+}
+
+type Candidate = { exercise: PlannedExercise; restMinutes: number };
+
+function cost(c: Candidate): number {
+  return exerciseMinutes(c.exercise.sets, c.restMinutes);
+}
+
+/** Every exercise the day's template could hold, in order, before the session length cuts the list. */
+function candidates(template: DayTemplate, input: PlanInput, dayIndex: number): Candidate[] {
+  const list: Candidate[] = [];
+  const swaps = input.swaps ?? [];
   for (const [slot, variant] of template.picks) {
-    const option = library[input.equipment][slot][variant];
+    const key = swapKey(dayIndex, slot);
+    const standard = library[input.equipment][slot][variant];
+    const other = library[input.equipment][slot][variant === 0 ? 1 : 0];
+    const taken = (name: string) => list.some((c) => c.exercise.name === name);
+    // A swap only counts when the other exercise is not already in this session.
+    const swapped = swaps.includes(key) && other.name !== standard.name && !taken(other.name);
+    const option = swapped ? other : standard;
     // Skip an exercise that is already in this session (some home options repeat).
-    if (exercises.some((e) => e.name === option.name)) continue;
+    if (taken(option.name)) continue;
     const compound = compoundSlots.includes(slot);
     const p = prescription(input.goal, input.level, input.equipment, compound, option.name, input.minutes);
-    const cost = exerciseMinutes(p.sets, p.restMinutes);
-    // Always keep at least three exercises so a short session is still worth doing.
-    if (exercises.length >= 3 && minutes + cost > input.minutes + 2) break;
-    minutes += cost;
-    exercises.push({
-      slot,
-      name: option.name,
-      cue: option.cue,
-      sets: p.sets,
-      reps: p.reps,
-      rest: p.rest,
-      compound,
+    list.push({
+      restMinutes: p.restMinutes,
+      exercise: {
+        key,
+        slot,
+        name: option.name,
+        cue: option.cue,
+        sets: p.sets,
+        reps: p.reps,
+        rest: p.rest,
+        compound,
+        ...(swapped ? { swapped: true } : {}),
+      },
     });
+  }
+  return list;
+}
+
+/** The standard session: the top of the list, as far as the session length reaches. */
+function fill(all: Candidate[], input: PlanInput): { chosen: Candidate[]; minutes: number } {
+  const chosen: Candidate[] = [];
+  let minutes = WARM_UP_MINUTES;
+  for (const c of all) {
+    // Always keep at least three exercises so a short session is still worth doing.
+    if (chosen.length >= 3 && minutes + cost(c) > input.minutes + 2) break;
+    minutes += cost(c);
+    chosen.push(c);
+  }
+  return { chosen, minutes };
+}
+
+/**
+ * The session with a priority muscle. The big lifts of the standard session always stay, so no
+ * muscle group loses its main exercise. Then exercises that mainly train the priority muscle
+ * get their place and one more set each, and the rest of the session is filled from the top of
+ * the list as before. The session never gets longer than the standard one is allowed to be.
+ */
+function fillWithPriority(
+  all: Candidate[],
+  standard: Candidate[],
+  priority: Muscle,
+  limit: number,
+): { chosen: Candidate[]; minutes: number } {
+  const main = (c: Candidate) => slotMuscles[c.exercise.slot][priority] === 1;
+  const picked = new Set<Candidate>();
+  let minutes = WARM_UP_MINUTES;
+
+  for (const c of standard) {
+    if (c.exercise.compound) {
+      minutes += cost(c);
+      picked.add(c);
+    }
+  }
+  for (const c of all.filter(main)) {
+    const kept = picked.has(c);
+    const boosted: Candidate | null =
+      c.exercise.sets < MAX_SETS
+        ? { ...c, exercise: { ...c.exercise, sets: c.exercise.sets + 1, extraSet: true } }
+        : null;
+    const already = kept ? cost(c) : 0;
+    const choice =
+      boosted && minutes - already + cost(boosted) <= limit
+        ? boosted
+        : kept || minutes + cost(c) <= limit
+          ? c
+          : null;
+    if (!choice) continue;
+    minutes += cost(choice) - already;
+    picked.delete(c);
+    picked.add(choice);
+    all = all.map((x) => (x === c ? choice : x));
+  }
+  for (const c of all) {
+    if (picked.has(c)) continue;
+    if (picked.size >= 3 && minutes + cost(c) > limit) break;
+    minutes += cost(c);
+    picked.add(c);
+  }
+  // The three-exercise minimum can push a short session over. Take added sets back, last one first.
+  let chosen = all.filter((c) => picked.has(c));
+  for (let i = chosen.length - 1; i >= 0 && minutes > limit; i--) {
+    const c = chosen[i];
+    if (!c.exercise.extraSet) continue;
+    const plain: Candidate = { ...c, exercise: { ...c.exercise, sets: c.exercise.sets - 1 } };
+    delete plain.exercise.extraSet;
+    minutes -= cost(c) - cost(plain);
+    chosen = chosen.map((x) => (x === c ? plain : x));
+  }
+  // Keep the template's order: big lifts first.
+  return { chosen, minutes };
+}
+
+function daySets(chosen: Candidate[], muscle: Muscle): number {
+  return chosen.reduce((sum, c) => sum + c.exercise.sets * (slotMuscles[c.exercise.slot][muscle] ?? 0), 0);
+}
+
+type BuiltDay = { day: PlannedDay; dropped: string[]; added: string[] };
+
+function buildDay(template: DayTemplate, weekday: string, input: PlanInput, dayIndex: number): BuiltDay {
+  const all = candidates(template, input, dayIndex);
+  const standard = fill(all, input);
+  let result = standard;
+
+  if (input.priority) {
+    const limit = Math.max(input.minutes + 2, standard.minutes);
+    const withPriority = fillWithPriority(all, standard.chosen, input.priority, limit);
+    // Only use it when the muscle really ends up with more work that day.
+    if (
+      withPriority.minutes <= limit &&
+      daySets(withPriority.chosen, input.priority) > daySets(standard.chosen, input.priority)
+    ) {
+      result = withPriority;
+    }
+  }
+
+  const exercises = result.chosen.map((c) => ({ ...c.exercise }));
+  const has = (list: Candidate[], key: string) => list.some((c) => c.exercise.key === key);
+
+  /* The other exercise for the same movement, offered when this session does not already hold it. */
+  for (const ex of exercises) {
+    const [a, b] = library[input.equipment][ex.slot];
+    const alt = ex.name === a.name ? b : a;
+    if (alt.name !== ex.name && !exercises.some((e) => e.name === alt.name)) {
+      ex.alternative = { name: alt.name, cue: alt.cue };
+    }
   }
 
   return {
-    name: template.name,
-    weekday,
-    focus: template.focus,
-    exercises,
-    estimatedMinutes: Math.round(minutes / 5) * 5,
+    day: {
+      name: template.name,
+      weekday,
+      focus: template.focus,
+      exercises,
+      estimatedMinutes: Math.round(result.minutes / 5) * 5,
+    },
+    dropped: standard.chosen.filter((c) => !has(result.chosen, c.exercise.key)).map((c) => c.exercise.name),
+    added: result.chosen.filter((c) => !has(standard.chosen, c.exercise.key)).map((c) => c.exercise.name),
   };
 }
 
@@ -463,8 +599,27 @@ const evidence: Record<string, EvidenceNote> = {
 
 export function buildPlan(input: PlanInput): Plan {
   const split = splits[input.days];
-  const days = split.days.map((t, i) => buildDay(t, split.weekdays[i], input));
+  const built = split.days.map((t, i) => buildDay(t, split.weekdays[i], input, i));
+  const days = built.map((b) => b.day);
   const volume = weeklyVolume(days);
+
+  let priority: PriorityNote | undefined;
+  if (input.priority) {
+    const muscle = input.priority;
+    const plain = weeklyVolume(
+      split.days.map((t, i) => buildDay(t, split.weekdays[i], { ...input, priority: undefined }, i).day),
+    );
+    const sets = volume.find((v) => v.muscle === muscle)?.sets ?? 0;
+    const before = plain.find((v) => v.muscle === muscle)?.sets ?? 0;
+    priority = {
+      muscle,
+      label: muscleLabel[muscle],
+      sets,
+      extraSets: sets - before,
+      dropped: [...new Set(built.flatMap((b) => b.dropped))],
+      added: [...new Set(built.flatMap((b) => b.added))],
+    };
+  }
   const { goal, level, equipment } = input;
   const b = bmi(input.weightKg, input.heightCm);
 
@@ -626,6 +781,7 @@ export function buildPlan(input: PlanInput): Plan {
     summary,
     days,
     volume,
+    ...(priority ? { priority } : {}),
     effort,
     progression,
     nutrition,
@@ -714,7 +870,23 @@ const equipments: Equipment[] = ["gym", "dumbbells", "bodyweight"];
 const dayOptions: Days[] = [2, 3, 4, 5, 6];
 const minuteOptions: Minutes[] = [30, 45, 60, 75];
 
-export const options = { goals, levels, equipments, dayOptions, minuteOptions };
+export const options = { goals, levels, equipments, dayOptions, minuteOptions, muscles: muscleOrder };
+
+export function isMuscle(value: unknown): value is Muscle {
+  return muscleOrder.includes(value as Muscle);
+}
+
+/** Keeps only swap keys of the right shape, so a damaged saved plan cannot break the page. */
+export function cleanSwaps(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const keys = value.filter((v): v is string => typeof v === "string" && /^[0-5]-[a-z-]{3,12}$/.test(v));
+  return [...new Set(keys)].slice(0, 60);
+}
+
+/** Adds the key to the list, or takes it out when it is already there. */
+export function toggleSwap(swaps: string[], key: string): string[] {
+  return swaps.includes(key) ? swaps.filter((k) => k !== key) : [...swaps, key];
+}
 
 /** Checks that the five required answers are ones the planner knows. */
 export function isValidInput(i: {

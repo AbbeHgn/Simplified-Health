@@ -149,7 +149,7 @@ export default async function WorkoutsPage() {
           <div>
             <h2 className="text-2xl mb-2">Want one made for you?</h2>
             <p className="text-ink-soft max-w-2xl">
-              Answer six quick questions: your goal, how many days you can train, your experience,
+              Answer a few quick questions: your goal, how many days you can train, your experience,
               your time, your equipment and, if you like, your weight, height and age. You get a full
               week with exercises, sets, reps and a protein target.
             </p>

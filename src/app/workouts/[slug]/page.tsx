@@ -6,6 +6,9 @@ import { notFound } from "next/navigation";
 import { buildPlan, getPreset, presets } from "@/lib/workouts/plan";
 import PlanView from "@/components/workouts/PlanView";
 import PrintButton from "@/components/workouts/PrintButton";
+import ExportButtons from "@/components/workouts/ExportButtons";
+import { planFileName, planToText } from "@/lib/workouts/export";
+import { site } from "@/lib/site";
 import PresetCard from "@/components/workouts/PresetCard";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -61,6 +64,7 @@ export default async function PresetPlanPage({ params }: PageProps<"/workouts/[s
             Adjust it to me
           </Link>
           <PrintButton />
+          <ExportButtons text={planToText(plan, site.url)} fileName={planFileName(plan)} />
         </div>
 
         <PlanView plan={plan} />
