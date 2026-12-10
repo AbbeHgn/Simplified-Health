@@ -70,7 +70,7 @@ export default function PrivacyPage() {
         The site is hosted by Vercel. Like every web host, it handles the technical details of each
         request, such as your IP address and browser type, in order to deliver pages and stop abuse.
         We do not use those records to identify or follow anyone. Vercel describes its handling in
-        its <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>.
+        its <a href="https://vercel.com/legal/privacy-notice">privacy notice</a>.
       </p>
 
       <h2>Links to other sites</h2>
