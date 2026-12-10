@@ -11,6 +11,7 @@ import { reportUrl, site } from "@/lib/site";
 import ArticleActions from "@/components/ArticleActions";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import StudyChart from "@/components/charts/StudyChart";
 import EvidenceBadge from "@/components/EvidenceBadge";
 import JsonLd from "@/components/JsonLd";
 import ReadingProgress from "@/components/ReadingProgress";
@@ -98,6 +99,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
   const toc = [
     { id: "short-version", text: "The short version" },
     { id: "evidence-rating", text: "Evidence rating" },
+    ...(article.charts.length > 0 ? [{ id: "key-numbers", text: "The key numbers" }] : []),
     ...article.headings,
     { id: "original-study", text: "The original study" },
     { id: "review-heading", text: "How it was checked" },
@@ -242,6 +244,27 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
                 </Link>
               </p>
             </section>
+
+            {article.charts.length > 0 && (
+              <section id="key-numbers" aria-labelledby="key-numbers-h" className="scroll-mt-24">
+                <h2 id="key-numbers-h" className="mb-2 text-[1.35rem]">
+                  The key numbers
+                </h2>
+                <p className="mb-5 text-ink-soft">
+                  {article.charts.length === 1 ? "This chart shows" : "These charts show"} numbers the study itself
+                  reported. The text below explains what they do and do not mean.
+                </p>
+                <div className="space-y-6">
+                  {article.charts.map((chart) => (
+                    <StudyChart
+                      key={chart.title}
+                      chart={chart}
+                      sourceHref={source.doi ? `https://doi.org/${source.doi}` : source.url}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
 
             <div className="prose-cozy" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
 

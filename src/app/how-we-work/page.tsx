@@ -183,6 +183,18 @@ export default function MethodologyPage() {
               the paper, the first part of a very long paper, or the abstract only.
             </p>
 
+            <h3 id="charts">Charts</h3>
+            <p>
+              Some summaries have a chart under the heading &quot;The key numbers&quot;. A chart only shows numbers
+              the study itself reported, copied digit for digit. We do not estimate, round again, read values off a
+              figure or work out numbers of our own. Every number in a chart must also be stated in the text of
+              the summary, which is the text the accuracy check goes through, and our build refuses a chart where
+              that is not the case. A range is drawn when the study reports one. Each chart says who the numbers
+              describe, comes with the same information as a sentence and as a table, and links to the study.
+              Most summaries have no chart, because most results are not a handful of numbers that can fairly be
+              set side by side.
+            </p>
+
             <h2 id="accuracy">5. How accuracy is checked</h2>
             <p>
               A second, separate AI pass then acts as a fact-checker. It starts from the study, not from the

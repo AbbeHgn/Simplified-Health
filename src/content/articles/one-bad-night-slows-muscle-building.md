@@ -36,6 +36,23 @@ corrections:
     note: "The publication date on this page was wrong. It showed 28 November 2026, which is before this site went live. The summary was first published on 7 December 2026 and the date now says so."
   - date: "2026-12-09"
     note: "The text under the evidence heading began with the word Early. Our scale now calls that level Limited evidence, as the label at the top of the page says. The text now uses the same words. The rating itself did not change."
+  - date: "2026-12-10"
+    note: "Added a chart of numbers that were already in the text. No wording and no number in the summary was changed."
+charts:
+  - kind: bars
+    title: "Muscle building after normal sleep and after a night awake"
+    measure: "Muscle protein synthesis, which is how fast the body builds new muscle protein"
+    unit: "% per hour"
+    population: "13 healthy adults aged 18 to 35, each tested both ways"
+    period: "Measured between 13:00 and 15:00 on the day after each night"
+    alt: "Muscle protein synthesis was 0.072% per hour after normal sleep and 0.059% per hour after a night with no sleep, which is about 18% lower."
+    note: "A small study of one night with no sleep at all. The main result was only just past the usual cut-off for statistical significance."
+    source: "results of the paper"
+    rows:
+      - label: "After normal sleep"
+        value: "0.072"
+      - label: "After a night with no sleep"
+        value: "0.059"
 ---
 
 ## What they studied

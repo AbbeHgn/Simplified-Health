@@ -34,6 +34,8 @@
   --on-primary: #ffffff;
   --link: #2a6650;
   --lime: #c6f0b5;
+  /* Marks in charts: a little stronger than the brand green, so a thin bar or a dot stays clear */
+  --chart-mark: #2e8b63;
 
   /* evidence ratings: background and text pairs */
   --ev-strong-bg: #dcefd8;
@@ -71,6 +73,7 @@
     --on-primary: #112b24;
     --link: #a5dcbd;
     --lime: #c6f0b5;
+    --chart-mark: #4fb585;
     --ev-strong-bg: #173a2a;
     --ev-strong: #a8e0b8;
     --ev-moderate-bg: #15343d;
@@ -88,6 +91,7 @@
 
 @theme inline {
   --color-canvas: var(--canvas);
+  --color-chart-mark: var(--chart-mark);
   --color-surface: var(--surface);
   --color-sunk: var(--sunk);
   --color-tint: var(--tint);
