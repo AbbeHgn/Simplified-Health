@@ -6,6 +6,7 @@ import PrintButton from "./PrintButton";
 import ExportButtons from "./ExportButtons";
 import { planFileName, planToText } from "@/lib/workouts/export";
 import { site } from "@/lib/site";
+import { track } from "@/lib/analytics";
 import {
   buildPlan,
   cleanSwaps,
@@ -320,6 +321,15 @@ export default function PlanFinder() {
     // Swaps point at a place in the week, so they only carry over while the week keeps its shape.
     const sameWeek = saved !== null && saved.days === draft.days && saved.equipment === draft.equipment;
     writeStored({ ...draft, swaps: sameWeek ? draft.swaps : [] });
+    // Counted only if visitor statistics are ever switched on. Weight, height and age are never part of it.
+    track("plan_built", {
+      goal: draft.goal,
+      days: String(draft.days),
+      level: draft.level,
+      minutes: String(draft.minutes),
+      equipment: draft.equipment,
+      priority: draft.priority !== "none",
+    });
     setSwapNote("");
     setEditing(false);
     setScrollTick((t) => t + 1);
@@ -334,6 +344,7 @@ export default function PlanFinder() {
   function swap(key: string, from: string, to: string) {
     if (!saved) return;
     writeStored({ ...saved, swaps: toggleSwap(saved.swaps, key) });
+    track("exercise_swapped");
     setSwapNote(`${from} swapped for ${to}.`);
   }
 
@@ -368,8 +379,8 @@ export default function PlanFinder() {
           >
             Change my answers
           </button>
-          <PrintButton />
-          <ExportButtons text={planToText(plan, site.url)} fileName={planFileName(plan)} />
+          <PrintButton from="finder" />
+          <ExportButtons text={planToText(plan, site.url)} fileName={planFileName(plan)} from="finder" />
           {swapCount > 0 && (
             <button
               type="button"

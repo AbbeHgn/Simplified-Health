@@ -2,18 +2,29 @@
 
 import { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
+import { track } from "@/lib/analytics";
 
 /**
  * Copy a plan as text, or save it as a text file. Both happen in the browser:
  * the plan is not sent anywhere.
  */
-export default function ExportButtons({ text, fileName }: { text: string; fileName: string }) {
+export default function ExportButtons({
+  text,
+  fileName,
+  from = "ready-made",
+}: {
+  text: string;
+  fileName: string;
+  /** Which page the buttons are on. Only used for visitor statistics, which are switched off today. */
+  from?: "finder" | "ready-made";
+}) {
   const [status, setStatus] = useState<"" | "copied" | "failed">("");
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
       setStatus("copied");
+      track("plan_exported", { how: "copy", from });
     } catch {
       // No clipboard access (an old browser or a blocked permission). The file download still works.
       setStatus("failed");
@@ -30,6 +41,7 @@ export default function ExportButtons({ text, fileName }: { text: string; fileNa
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+    track("plan_exported", { how: "file", from });
   };
 
   return (
