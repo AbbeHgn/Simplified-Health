@@ -11,6 +11,12 @@
     "slug": "which-warm-up-works-best-before-sprint-swimming-training",
     "title": "Acute Effects of Two Warm-Up Protocols on Sprint Interval Swimming Performance and Physiological Responses in Trained Athletes: Implications for Swimming Training Practice"
   },
+  "43070368": {
+    "status": "published",
+    "date": "2026-12-15",
+    "slug": "grip-squeezes-or-weights-which-helps-blood-pressure-after-60",
+    "title": "Comparative Effects of Isometric and Dynamic Resistance Training on Blood Pressure in Older Adults With Hypertension: A Systematic Review and Meta-Analysis"
+  },
   "43077153": {
     "date": "2026-12-07",
     "slug": "brain-training-may-sharpen-working-memory-but-benefits-rarely-spread",
@@ -64,6 +70,12 @@
     "date": "2026-12-10",
     "reason": "This review is mainly about depressive symptoms and mental health in students, with general physical activity measured by questionnaire. It fits the stress-mood section better than cardio and fitness, so it does not genuinely fit the section given.",
     "title": "Mediating roles of sleep quality and psychological resilience in the relationship between physical activity and depressive symptoms in college students: A systematic review and meta-analytic structural equation modeling study"
+  },
+  "43158818": {
+    "status": "skipped",
+    "date": "2026-12-15",
+    "reason": "This trial is about blood markers of muscle damage and 'oxidative stress' (a chemical process in the body) after running. It is not about everyday stress or mood, so it does not fit the stress-mood section. It is also a very small study that only measured lab markers.",
+    "title": "Milk thistle silymarin supplementation reduces exercise-induced muscle damage and oxidative stress: a randomized controlled trial"
   },
   "43165638": {
     "status": "published",
