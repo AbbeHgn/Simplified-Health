@@ -83,10 +83,22 @@
     "slug": "does-family-help-with-app-based-exercise-keep-older-people-active",
     "title": "Family Involvement in Mobile Health-Based Physical Activity Interventions for Improving Physical Performance Among Community-Dwelling Older Adults: Systematic Review"
   },
+  "43175024": {
+    "status": "published",
+    "date": "2026-12-17",
+    "slug": "does-time-restricted-eating-help-people-with-metabolic-syndrome",
+    "title": "The Effects of Time-Restricted Eating for Metabolic Syndrome: A Systematic Review"
+  },
   "43175065": {
     "status": "published",
     "date": "2026-12-16",
     "slug": "do-your-genes-change-how-diet-affects-blood-pressure",
     "title": "Synthesising Evidence on the Relationship Between Genetics, Diet and Blood Pressure: A Systematic Review of Observational and Intervention Studies"
+  },
+  "43175081": {
+    "status": "skipped",
+    "date": "2026-12-17",
+    "reason": "This review is about treating diagnosed major depression, a clinical illness, with omega-3 supplements. Many participants were also on antidepressants or had serious conditions such as multiple sclerosis, diabetes or heart disease. It is a disease-treatment question rather than everyday nutrition.",
+    "title": "The Role of Omega-3 Fatty Acids in Depression: From Biological Mechanisms to Clinical Targets and Evidence in Randomized Controlled Studies"
   }
 }
