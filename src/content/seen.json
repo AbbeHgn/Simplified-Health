@@ -101,6 +101,12 @@
     "slug": "does-exercise-or-diet-help-older-adults-stay-strong-and-mobile",
     "title": "Effects of Exercise and Dietary Interventions on Metabolic Health and Physical Function in Older Adults: A Systematic Review and Meta-Analysis of Randomized Controlled Trials"
   },
+  "43174997": {
+    "status": "skipped",
+    "date": "2026-12-29",
+    "reason": "This review is about how well care-home kitchens and food services perform, using malnutrition and food waste as markers. It describes how common malnutrition is among care-home residents, but it is not about everyday habits linked to living longer, so it does not fit the longevity section. It gives readers little they can act on themselves.",
+    "title": "Nutritional Status and Food Waste in Long-Term Care Facilities: A Systematic Review of Food Service Performance in Institutionalized Older Adults"
+  },
   "43175024": {
     "status": "published",
     "date": "2026-12-17",
@@ -166,5 +172,17 @@
     "date": "2026-12-27",
     "slug": "does-extra-leucine-help-keep-muscle-while-dieting",
     "title": "Dose-response of leucine intake on body composition and blood health markers during weight loss in young adult men-a randomized controlled trial"
+  },
+  "43244632": {
+    "status": "skipped",
+    "date": "2026-12-29",
+    "reason": "This review is about exercise as a treatment for postpartum depression, a diagnosed mental illness. That is clinical treatment rather than everyday food or habits for brain health, so it does not fit the brain-foods section. Under the site rules it would also be excluded from stress-mood.",
+    "title": "The role of exercise-based interventions in the treatment of postpartum depression - A review of meta-analyses"
+  },
+  "43245867": {
+    "status": "published",
+    "date": "2026-12-29",
+    "slug": "do-people-with-overweight-stick-with-eccentric-exercise",
+    "title": "Adherence and tolerability of eccentric exercise in adults with overweight or obesity: a systematic review. "
   }
 }
